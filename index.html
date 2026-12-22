@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nader Soliman — Full-Stack Business Systems Developer</title>
+  <meta name="description" content="Full-stack developer building Arabic RTL and English management systems, dashboards, and ordering apps for clinics, restaurants, gyms, and tutoring centers." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Signature Brand Palette — Deep Forest Teal & Warm Brass Gold (Default Dark) + Warm Cream (Light) */
+    :root {
+      --bg: #071718;
+      --bg-elevated: #0b2022;
+      --bg-card: #0d2426;
+      --bg-card-hover: #102d30;
+      --bg-glass: rgba(7, 23, 24, 0.84);
+      --border: #193638;
+      --border-strong: #264d50;
+      --gold: #cfA564;
+      --gold-bright: #e0ba7d;
+      --gold-soft: rgba(207, 165, 100, 0.12);
+      --gold-border: rgba(207, 165, 100, 0.36);
+      --gold-text: #091718;
+      --text: #f3f2ed;
+      --text-secondary: #bcc8c5;
+      --text-muted: #7f9491;
+      --sage: #7f9b92;
+      --sage-soft: rgba(127, 155, 146, 0.14);
+      --ok: #58c28b;
+      --ok-soft: rgba(88, 194, 139, 0.14);
+      --warn: #e2a452;
+      --warn-soft: rgba(226, 164, 82, 0.14);
+      --mockup-canvas: #f5f1e8;
+      --mockup-card: #ffffff;
+      --mockup-text: #162828;
+      --mockup-muted: #627572;
+      --mockup-border: #e4ded1;
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.48);
+      --shadow-gold: 0 12px 30px rgba(207, 165, 100, 0.18);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f3ec;
+      --bg-elevated: #ece7dc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #fbf9f4;
+      --bg-glass: rgba(246, 243, 236, 0.88);
+      --border: #ddd6c7;
+      --border-strong: #c8beaa;
+      --gold: #a67833;
+      --gold-bright: #8f6526;
+      --gold-soft: rgba(166, 120, 51, 0.10);
+      --gold-border: rgba(166, 120, 51, 0.35);
+      --gold-text: #ffffff;
+      --text: #102526;
+      --text-secondary: #374e4d;
+      --text-muted: #647876;
+      --sage: #5c7d73;
+      --sage-soft: rgba(92, 125, 115, 0.12);
+      --ok: #1f8a57;
+      --ok-soft: rgba(31, 138, 87, 0.11);
+      --warn: #b8731a;
+      --warn-soft: rgba(184, 115, 26, 0.12);
+      --mockup-canvas: #f3eee4;
+      --mockup-card: #ffffff;
+      --mockup-text: #162828;
+      --mockup-muted: #627572;
+      --mockup-border: #dfd8ca;
+      --shadow-lg: 0 24px 54px rgba(16, 37, 38, 0.14);
+      --shadow-gold: 0 12px 26px rgba(166, 120, 51, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      max-width: 100%;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    main, section, header, footer {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3 {
+      line-height: 1.32;
+      letter-spacing: 0;
+    }
+    p, li, span, a, h1, h2, h3, button {
+      overflow-wrap: break-word;
+    }
+
+    /* Subtle architectural noise / radial depth without grid lines */
+    .hero-glow {
+      background:
+        radial-gradient(ellipse 65% 50% at 80% 15%, rgba(207, 165, 100, 0.09), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 15% 60%, rgba(45, 106, 104, 0.14), transparent 70%);
+    }
+    html[data-theme="light"] .hero-glow {
+      background:
+        radial-gradient(ellipse 65% 50% at 80% 15%, rgba(166, 120, 51, 0.08), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 15% 60%, rgba(92, 125, 115, 0.10), transparent 70%);
+    }
+
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .surface-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .gold-btn {
+      background: var(--gold);
+      color: var(--gold-text);
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .outline-gold-btn {
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      background: transparent;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .outline-gold-btn:hover {
+      background: var(--gold);
+      color: var(--gold-text);
+      border-color: var(--gold);
+    }
+
+    .nav-glass {
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mockup-frame {
+      background: var(--mockup-canvas);
+      color: var(--mockup-text);
+      border: 1px solid var(--mockup-border);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .tab-pill[data-active="true"] {
+      background: var(--gold);
+      color: var(--gold-text);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .filter-chip[data-active="true"] {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .tech-badge {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all 0.16s ease;
+    }
+    .tech-badge:hover,
+    .tech-badge[data-active="true"] {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .project-card[data-highlight="true"] {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold-border), var(--shadow-lg);
+    }
+
+    .step-card[data-active="true"] {
+      background: var(--gold);
+      color: var(--gold-text);
+      border-color: var(--gold);
+    }
+    .step-card[data-active="true"] .step-sub {
+      color: rgba(9, 23, 24, 0.80);
+    }
+    html[data-theme="light"] .step-card[data-active="true"] .step-sub {
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .step-card[data-active="true"] .step-num {
+      background: rgba(9, 23, 24, 0.14);
+      color: var(--gold-text);
+    }
+
+    /* Smooth reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal backdrop */
+    .modal-backdrop {
+      background: rgba(4, 12, 13, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .bar-col {
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, transform 0.18s ease;
+    }
+    .bar-col:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Keep tabular numbers crisp */
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Sticky Header -->
+  <header class="nav-glass sticky top-0 z-40">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 min-w-0">
+      <a href="#top" class="flex items-center gap-2.5 group min-w-0">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0" style="background: var(--gold-soft); border: 1px solid var(--gold-border); color: var(--gold);">NS</span>
+        <span id="brand-name" class="font-semibold text-[15px] tracking-tight truncate" style="color: var(--text);">Nader Soliman</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-[13.5px]" style="color: var(--text-secondary);">
+        <a href="#work" class="hover:opacity-100 opacity-85 transition-opacity" data-i18n="nav_work">Work</a>
+        <a href="#approach" class="hover:opacity-100 opacity-85 transition-opacity" data-i18n="nav_approach">Approach</a>
+        <a href="#skills" class="hover:opacity-100 opacity-85 transition-opacity" data-i18n="nav_skills">Skills</a>
+        <a href="#contact" class="font-medium transition-opacity hover:opacity-80" style="color: var(--gold);" data-i18n="nav_upwork">Upwork</a>
+      </nav>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle dark/light theme"
+          class="w-9 h-9 rounded-lg flex items-center justify-center border transition-colors cursor-pointer"
+          style="border-color: var(--border); color: var(--text-secondary); background: var(--bg-elevated);">
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="theme-icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button id="lang-toggle" type="button"
+          class="outline-gold-btn px-3.5 py-1.5 rounded-lg text-[13px] font-semibold cursor-pointer">
+          العربية
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu"
+          class="md:hidden w-9 h-9 rounded-lg flex items-center justify-center border cursor-pointer"
+          style="border-color: var(--border); color: var(--text-secondary); background: var(--bg-elevated);">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t px-5 py-3 flex flex-col gap-2 text-sm" style="border-color: var(--border); background: var(--bg-elevated);">
+      <a href="#work" class="py-1.5 mobile-link" style="color: var(--text-secondary);" data-i18n="nav_work">Work</a>
+      <a href="#approach" class="py-1.5 mobile-link" style="color: var(--text-secondary);" data-i18n="nav_approach">Approach</a>
+      <a href="#skills" class="py-1.5 mobile-link" style="color: var(--text-secondary);" data-i18n="nav_skills">Skills</a>
+      <a href="#contact" class="py-1.5 font-semibold mobile-link" style="color: var(--gold);" data-i18n="nav_upwork">Upwork</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-glow border-b" style="border-color: var(--border);">
+      <div class="max-w-[1140px] mx-auto px-5 sm:px-8 pt-12 pb-16 md:pt-16 md:pb-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Hero Copy -->
+          <div class="lg:col-span-6 space-y-6 min-w-0">
+            <h1 class="text-[32px] sm:text-[42px] lg:text-[46px] font-bold leading-[1.16] tracking-[-0.025em]"
+                style="color: var(--gold);" data-i18n="hero_title">
+              I build the systems small businesses run on
+            </h1>
+
+            <p class="text-[16px] sm:text-[17px] leading-[1.65]" style="color: var(--text-secondary);" data-i18n="hero_lead">
+              Full-stack developer. I turn the paper files, WhatsApp chats and spreadsheets a business depends on into one clear system: management systems, owner dashboards and ordering apps, in Arabic right-to-left or English.
+            </p>
+
+            <p class="text-[14px]" style="color: var(--text-muted);" data-i18n="hero_sub">
+              Built so far for clinics, restaurants, gyms and training centers.
+            </p>
+
+            <!-- Category Pills -->
+            <div class="flex flex-wrap gap-2 pt-1" id="hero-pills"></div>
+
+            <!-- CTAs -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#contact" class="gold-btn px-5 py-2.5 rounded-lg text-[14px] font-semibold inline-flex items-center gap-2">
+                <span data-i18n="hero_cta_primary">Hire me on Upwork</span>
+                <svg class="w-4 h-4 rtl:rotate-180 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <a href="#work" class="px-5 py-2.5 rounded-lg text-[14px] font-medium border transition-colors"
+                 style="border-color: var(--border-strong); color: var(--text); background: var(--bg-elevated);"
+                 data-i18n="hero_cta_secondary">
+                Explore projects
+              </a>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t min-w-0" style="border-color: var(--border);" id="hero-metrics"></div>
+          </div>
+
+          <!-- Interactive Live Product Showcase -->
+          <div class="lg:col-span-6 space-y-3 min-w-0">
+            <!-- Switcher tabs for interactive preview -->
+            <div class="flex items-center justify-between gap-2 flex-wrap min-w-0">
+              <div class="inline-flex items-center gap-1 p-1 rounded-xl border overflow-x-auto max-w-full min-w-0"
+                   style="border-color: var(--border); background: var(--bg-elevated);" role="tablist">
+                <button type="button" class="tab-pill px-3 py-1.5 rounded-lg text-[12px] border border-transparent cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+                        data-demo="clinic" data-active="true" data-i18n="demo_tab_clinic">Clinic System</button>
+                <button type="button" class="tab-pill px-3 py-1.5 rounded-lg text-[12px] border border-transparent cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+                        data-demo="ordering" data-active="false" data-i18n="demo_tab_ordering">Ordering App</button>
+                <button type="button" class="tab-pill px-3 py-1.5 rounded-lg text-[12px] border border-transparent cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+                        data-demo="gym" data-active="false" data-i18n="demo_tab_gym">Gym Front-Desk</button>
+              </div>
+              <span class="text-[12px] shrink-0" style="color: var(--text-muted);" data-i18n="demo_interactive_hint">Interactive preview</span>
+            </div>
+
+            <!-- Mockup Container -->
+            <div class="mockup-frame rounded-2xl overflow-hidden max-w-full">
+              <!-- Fake Window Chrome -->
+              <div class="flex items-center justify-between gap-2 px-4 py-2.5 border-b min-w-0" style="border-color: var(--mockup-border); background: #ece6d9;">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background: #d97a6c;"></span>
+                  <span class="w-2.5 h-2.5 rounded-full" style="background: #dfb264;"></span>
+                  <span class="w-2.5 h-2.5 rounded-full" style="background: #77a88d;"></span>
+                </div>
+                <span id="demo-window-label" class="text-[12px] font-medium truncate min-w-0" style="color: #556664;">clinic-system.local</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded shrink-0" style="background: rgba(16, 40, 40, 0.08); color: #36504e;">RTL / LTR</span>
+              </div>
+
+              <!-- Dynamic Demo Body -->
+              <div id="demo-canvas" class="p-3.5 sm:p-5 min-h-[340px] max-w-full overflow-x-hidden"></div>
+            </div>
+
+            <p class="text-[12px] text-center" style="color: var(--text-muted);" data-i18n="hero_caption">
+              Interactive preview of the kinds of screens I build, using sample data. Try switching tabs or clicking inside.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work Section -->
+    <section id="work" class="border-b" style="border-color: var(--border);">
+      <div class="max-w-[1140px] mx-auto px-5 sm:px-8 py-16 md:py-20 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="max-w-[620px] space-y-3">
+            <p class="text-[12.5px] font-semibold tracking-wider uppercase" style="color: var(--gold);" data-i18n="work_eyebrow">Selected Work</p>
+            <h2 class="text-[28px] sm:text-[34px] font-bold tracking-tight" style="color: var(--text);" data-i18n="work_title">
+              Real systems built for real workflows
+            </h2>
+            <p class="text-[15px] leading-relaxed" style="color: var(--text-secondary);" data-i18n="work_intro">
+              Each project below is real code I wrote and shipped. Where a live demo isn't public yet, it's marked, and I'm happy to walk you through the system on a call.
+            </p>
+          </div>
+
+          <!-- Active Tech Filter Banner (appears when a skill is clicked) -->
+          <div id="active-tech-banner" class="hidden items-center gap-2 px-3 py-1.5 rounded-lg border text-[12.5px]"
+               style="border-color: var(--gold-border); background: var(--gold-soft); color: var(--gold);">
+            <span id="active-tech-text"></span>
+            <button id="clear-tech-filter" type="button" class="underline font-semibold cursor-pointer" data-i18n="clear_filter">Clear</button>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="flex flex-wrap items-center gap-2" id="work-filters"></div>
+
+        <!-- Projects Grid / List -->
+        <div id="projects-container" class="space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- Approach Section (With Before / After Toggle + Interactive 5-Step Process) -->
+    <section id="approach" class="border-b" style="border-color: var(--border);">
+      <div class="max-w-[1140px] mx-auto px-5 sm:px-8 py-16 md:py-20 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="max-w-[650px] space-y-3">
+            <p class="text-[12.5px] font-semibold tracking-wider uppercase" style="color: var(--gold);" data-i18n="approach_eyebrow">Approach</p>
+            <h2 class="text-[28px] sm:text-[34px] font-bold tracking-tight" style="color: var(--text);" data-i18n="approach_title">
+              How I build a system
+            </h2>
+            <p class="text-[15px] leading-relaxed" style="color: var(--text-secondary);" data-i18n="approach_intro">
+              Small businesses lose money in the gaps between paper, WhatsApp and spreadsheets. I start from how the owner actually works and turn it into one system the whole team uses.
+            </p>
+          </div>
+
+          <!-- Before / After Switcher -->
+          <div class="inline-flex items-center p-1 rounded-xl border shrink-0 self-start"
+               style="border-color: var(--border); background: var(--bg-elevated);">
+            <button type="button" id="ba-before" class="tab-pill px-3.5 py-1.5 rounded-lg text-[12.5px] border border-transparent cursor-pointer"
+                    data-active="false" data-i18n="ba_before_btn">Before</button>
+            <button type="button" id="ba-after" class="tab-pill px-3.5 py-1.5 rounded-lg text-[12.5px] border border-transparent cursor-pointer"
+                    data-active="true" data-i18n="ba_after_btn">After</button>
+          </div>
+        </div>
+
+        <!-- Before / After Visual Comparison Card -->
+        <div id="ba-panel" class="surface-card rounded-2xl p-6 grid md:grid-cols-3 gap-5"></div>
+
+        <!-- 5-Step Process Strip -->
+        <div class="space-y-4">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3" id="process-steps"></div>
+          <div id="step-detail-bar" class="rounded-xl px-4 sm:px-5 py-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0"
+               style="border-color: var(--gold-border); background: var(--gold-soft);">
+            <div class="space-y-0.5 min-w-0">
+              <p id="step-detail-title" class="font-semibold text-[14.5px]" style="color: var(--gold);"></p>
+              <p id="step-detail-body" class="text-[13.5px]" style="color: var(--text-secondary);"></p>
+            </div>
+            <span id="step-detail-deliverable" class="text-[12px] font-medium px-3 py-1 rounded-full self-start sm:self-center shrink-0 max-w-full border"
+                  style="border-color: var(--gold-border); color: var(--gold); background: var(--bg-card);"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section (Click any technology to highlight matching projects) -->
+    <section id="skills" class="border-b" style="border-color: var(--border);">
+      <div class="max-w-[1140px] mx-auto px-5 sm:px-8 py-16 md:py-20 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2 min-w-0">
+            <p class="text-[12.5px] font-semibold tracking-wider uppercase" style="color: var(--gold);" data-i18n="skills_eyebrow">Tech Stack</p>
+            <h2 class="text-[26px] sm:text-[32px] font-bold tracking-tight" style="color: var(--text);" data-i18n="skills_title">
+              Tools I ship production systems with
+            </h2>
+          </div>
+          <p class="text-[13px]" style="color: var(--text-muted);" data-i18n="skills_hint">
+            Click any skill to highlight matching projects above
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA & Quick Brief Builder -->
+    <section id="contact" class="hero-glow">
+      <div class="max-w-[1140px] mx-auto px-5 sm:px-8 py-16 md:py-24">
+        <div class="surface-card rounded-2xl p-5 sm:p-10 grid lg:grid-cols-12 gap-8 items-center min-w-0">
+          <div class="lg:col-span-7 space-y-4 min-w-0">
+            <h2 class="text-[28px] sm:text-[36px] font-bold tracking-tight leading-tight" style="color: var(--text);" data-i18n="cta_title">
+              Have a business system in mind?
+            </h2>
+            <p class="text-[15.5px] leading-relaxed max-w-[540px]" style="color: var(--text-secondary);" data-i18n="cta_sub">
+              Available for new projects on Upwork. Based in Egypt (UTC+2), working in Arabic and English.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" id="copy-brief-btn" class="gold-btn px-6 py-3 rounded-lg text-[14.5px] font-semibold cursor-pointer inline-flex items-center gap-2">
+                <span data-i18n="cta_btn_copy">Copy project brief for Upwork</span>
+              </button>
+              <a href="https://www.upwork.com" target="_blank" rel="noopener noreferrer"
+                 class="outline-gold-btn px-5 py-3 rounded-lg text-[14.5px] font-semibold inline-flex items-center gap-2">
+                <span data-i18n="cta_btn">Hire me on Upwork</span>
+                <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+            <p id="copy-toast" class="text-[13px] font-medium h-5" style="color: var(--ok);"></p>
+          </div>
+
+          <!-- Quick Brief Selector -->
+          <div class="lg:col-span-5 rounded-xl p-5 border space-y-4" style="border-color: var(--border); background: var(--bg-elevated);">
+            <p class="text-[13px] font-semibold" style="color: var(--text);" data-i18n="brief_heading">Quick project scope builder</p>
+            <div class="space-y-3 text-[13px]">
+              <div>
+                <label class="block mb-1.5" style="color: var(--text-muted);" data-i18n="brief_type_label">What kind of system?</label>
+                <select id="brief-type" class="w-full rounded-lg px-3 py-2 border text-[13px] outline-none"
+                        style="background: var(--bg-card); border-color: var(--border-strong); color: var(--text);">
+                </select>
+              </div>
+              <div>
+                <label class="block mb-1.5" style="color: var(--text-muted);" data-i18n="brief_lang_label">Interface language</label>
+                <select id="brief-lang" class="w-full rounded-lg px-3 py-2 border text-[13px] outline-none"
+                        style="background: var(--bg-card); border-color: var(--border-strong); color: var(--text);">
+                </select>
+              </div>
+              <div class="p-3 rounded-lg text-[12px] leading-relaxed border"
+                   style="background: var(--bg-card); border-color: var(--border); color: var(--text-secondary);"
+                   id="brief-preview"></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-10 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[12.5px]"
+                style="border-color: var(--border); color: var(--text-muted);">
+          <p data-i18n="footer_left">© 2026 Nader Soliman · Full-Stack Developer · Egypt (UTC+2)</p>
+          <p data-i18n="footer_right">Enhanced interactive edition · Arabic RTL & English LTR</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Case Study Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="surface-card rounded-2xl max-w-[740px] w-full max-h-[88vh] overflow-y-auto shadow-2xl"
+         style="background: var(--bg-card); border-color: var(--border-strong);">
+      <div class="sticky top-0 flex items-start justify-between gap-4 p-5 sm:p-6 border-b z-10"
+           style="background: var(--bg-card); border-color: var(--border);">
+        <div class="space-y-1">
+          <p id="modal-category" class="text-[12px] font-semibold uppercase tracking-wider" style="color: var(--gold);"></p>
+          <h3 id="modal-title" class="text-[22px] sm:text-[25px] font-bold" style="color: var(--text);"></h3>
+        </div>
+        <button id="modal-close" type="button" aria-label="Close modal"
+                class="w-9 h-9 rounded-lg flex items-center justify-center border cursor-pointer shrink-0"
+                style="border-color: var(--border); color: var(--text-secondary); background: var(--bg-elevated);">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 sm:p-6 space-y-6"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       STATE & BILINGUAL CONTENT (English LTR + Arabic RTL)
+    ===================================================================== */
+    const state = {
+      lang: 'en',
+      theme: 'dark',
+      demoTab: 'clinic',
+      clinicMenu: 'owner',
+      orderingMode: 'delivery',
+      orderingBranch: 0,
+      orderingStep: 2,
+      gymCheckedIn: {},
+      workFilter: 'all',
+      activeTech: null,
+      baMode: 'after',
+      activeStep: 4, // 0-indexed (step 5 highlighted like original)
+    };
+
+    const COPY = {
+      en: {
+        brand: 'Nader Soliman',
+        nav_work: 'Work',
+        nav_approach: 'Approach',
+        nav_skills: 'Skills',
+        nav_upwork: 'Upwork',
+        lang_btn: 'العربية',
+        hero_title: 'I build the systems small businesses run on',
+        hero_lead: 'Full-stack developer. I turn the paper files, WhatsApp chats and spreadsheets a business depends on into one clear system: management systems, owner dashboards and ordering apps, in Arabic right-to-left or English.',
+        hero_sub: 'Built so far for clinics, restaurants, gyms and training centers.',
+        hero_pills: ['Management systems', 'Dashboards', 'Ordering and delivery apps', 'Arabic RTL and English'],
+        hero_cta_primary: 'Hire me on Upwork',
+        hero_cta_secondary: 'Explore projects',
+        hero_metrics: [
+          { num: '278', label: 'automated tests in the clinic system' },
+          { num: '4 apps', label: 'in one ordering platform' },
+          { num: 'RTL', label: 'Arabic interfaces in every project' }
+        ],
+        demo_tab_clinic: 'Clinic System',
+        demo_tab_ordering: 'Ordering App',
+        demo_tab_gym: 'Gym Front-Desk',
+        demo_interactive_hint: 'Interactive preview',
+        hero_caption: 'Interactive preview of the kinds of screens I build, using sample data. Try switching tabs or clicking inside.',
+        work_eyebrow: 'Selected Work',
+        work_title: 'Real systems built for real workflows',
+        work_intro: "Each project below is real code I wrote and shipped. Where a live demo isn't public yet, it's marked, and I'm happy to walk you through the system on a call.",
+        clear_filter: 'Clear',
+        filters: [
+          { id: 'all', label: 'All' },
+          { id: 'shipped', label: 'Case Studies' },
+          { id: 'prototype', label: 'Prototypes' },
+          { id: 'healthcare', label: 'Healthcare' },
+          { id: 'food', label: 'Restaurants' },
+          { id: 'gym', label: 'Gyms' },
+          { id: 'education', label: 'Training Centers' }
+        ],
+        view_details: 'View case study',
+        highlights_label: 'Key capabilities',
+        problem_label: 'The problem before',
+        solution_label: 'The system built',
+        roles_label: 'Roles supported',
+        stack_label: 'Technology stack',
+        modal_cta: 'Request a live walkthrough',
+        approach_eyebrow: 'Approach',
+        approach_title: 'How I build a system',
+        approach_intro: 'Small businesses lose money in the gaps between paper, WhatsApp and spreadsheets. I start from how the owner actually works and turn it into one system the whole team uses.',
+        ba_before_btn: 'Before',
+        ba_after_btn: 'After',
+        ba_before: [
+          { title: 'Paper files & lost history', desc: 'Patient charts, receipts and attendance live in notebooks. Finding last month’s balance takes hours.' },
+          { title: 'WhatsApp chaos', desc: 'Bookings, renewals and order changes get buried in chats with no single source of truth.' },
+          { title: 'Blind cashflow', desc: 'Owners only discover missing payments, late fees or commission gaps at the end of the month.' }
+        ],
+        ba_after: [
+          { title: 'One reliable database', desc: 'Every patient, member, student, session and order is logged once with an instant audit trail.' },
+          { title: 'Role-specific screens', desc: 'Owners, reception, doctors, drivers and parents each see a clean screen built for their exact job.' },
+          { title: 'Protected money logic', desc: 'Subscriptions, payouts, late fees and duplicate-order guards verified by automated tests.' }
+        ],
+        steps: [
+          { title: 'Map the workflow', short: 'Who does what, what gets paid, what goes wrong today.', detail: 'We start with a focused walkthrough of your real day-to-day operations so the system fits how your team actually works — not the other way around.', deliverable: 'Flowchart & scope' },
+          { title: 'Model the data and roles', short: 'Owner, staff and customer each see only what they need.', detail: 'Clean relational database schema, permission boundaries, financial ledger rules and audit logging designed before writing screens.', deliverable: 'Schema & role matrix' },
+          { title: 'Build the screens', short: 'Arabic RTL or English, made for phones and front-desk laptops.', detail: 'Responsive interfaces with proper Arabic typography, keyboard-friendly front-desk forms and fast mobile ordering flows.', deliverable: 'Interactive build' },
+          { title: 'Test the money logic', short: 'Payments, credits and payouts covered by automated tests.', detail: 'Edge cases like partial refunds, expired packages, network drops and duplicate submissions are locked down with automated tests.', deliverable: 'Automated test suite' },
+          { title: 'Deploy and hand over', short: 'Docker or cloud hosting, backups and a clear handover.', detail: 'One-command deployment for offline clinic laptops or cloud servers, encrypted automatic backups and clean documentation for your team.', deliverable: 'Live system + backups' }
+        ],
+        skills_eyebrow: 'Tech Stack',
+        skills_title: 'Tools I ship production systems with',
+        skills_hint: 'Click any skill to highlight matching projects',
+        skills: [
+          {
+            group: 'Front end',
+            items: ['React', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS', 'Material UI', 'React Query']
+          },
+          {
+            group: 'Mobile',
+            items: ['React Native', 'Expo']
+          },
+          {
+            group: 'Back end and data',
+            items: ['Django', 'Django REST Framework', 'PostgreSQL', 'Supabase']
+          },
+          {
+            group: 'Delivery',
+            items: ['Docker', 'Nginx', 'Cloudflare Workers', 'Git & GitHub', 'Arabic RTL / English']
+          }
+        ],
+        cta_title: 'Have a business system in mind?',
+        cta_sub: 'Available for new projects on Upwork. Based in Egypt (UTC+2), working in Arabic and English.',
+        cta_btn: 'Hire me on Upwork',
+        cta_btn_copy: 'Copy project brief for Upwork',
+        copied_msg: 'Brief copied — ready to paste into your Upwork message!',
+        brief_heading: 'Quick project scope builder',
+        brief_type_label: 'What kind of system?',
+        brief_lang_label: 'Interface language',
+        brief_types: ['Clinic / Medical management system', 'Restaurant ordering & delivery platform', 'Gym front-desk & renewals app', 'Tutoring / Training center system', 'Custom business dashboard'],
+        brief_langs: ['Arabic (RTL) & English', 'Arabic (RTL) only', 'English only'],
+        footer_left: '© 2026 Nader Soliman · Full-Stack Developer · Egypt (UTC+2)',
+        footer_right: 'Enhanced interactive edition · Arabic RTL & English LTR'
+      },
+      ar: {
+        brand: 'نادر سليمان',
+        nav_work: 'الأعمال',
+        nav_approach: 'طريقة العمل',
+        nav_skills: 'المهارات',
+        nav_upwork: 'أب وورك',
+        lang_btn: 'English',
+        hero_title: 'أبني الأنظمة التي تدير بها المشاريع الصغيرة عملها اليومي',
+        hero_lead: 'مطور Full-Stack. أحوّل الدفاتر الورقية، رسائل واتساب، وملفات الإكسل إلى نظام واحد واضح: أنظمة إدارة، لوحات متابعة للمالك، وتطبيقات طلبات — بالعربية RTL أو الإنجليزية.',
+        hero_sub: 'أنظمة مبنية بالفعل لعيادات، مطاعم، جيمات، ومراكز تدريب.',
+        hero_pills: ['أنظمة إدارة متكاملة', 'لوحات تحكم وتقارير', 'تطبيقات طلبات وتوصيل', 'عربي RTL وإنجليزي'],
+        hero_cta_primary: 'تواصل عبر Upwork',
+        hero_cta_secondary: 'استعرض المشاريع',
+        hero_metrics: [
+          { num: '278', label: 'اختبار آلي في نظام العيادة' },
+          { num: '4 تطبيقات', label: 'في منصة طلبات واحدة' },
+          { num: 'RTL', label: 'واجهات عربية في كل مشروع' }
+        ],
+        demo_tab_clinic: 'نظام العيادة',
+        demo_tab_ordering: 'تطبيق الطلبات',
+        demo_tab_gym: 'استقبال الجيم',
+        demo_interactive_hint: 'معاينة تفاعلية',
+        hero_caption: 'معاينة تفاعلية لشكل الشاشات التي أبنيها ببيانات تجريبية. جرّب التبديل بين التبويبات والضغط بالداخل.',
+        work_eyebrow: 'أعمال مختارة',
+        work_title: 'أنظمة حقيقية مبنية لاحتياجات عمل فعلية',
+        work_intro: 'كل مشروع هنا هو كود حقيقي قمت بكتابته وتنفيذه. المشاريع التي لم يُنشر لها رابط عام بعد موضّحة، ويسعدني عرض النظام مباشرًة خلال مكالمة.',
+        clear_filter: 'إلغاء',
+        filters: [
+          { id: 'all', label: 'الكل' },
+          { id: 'shipped', label: 'دراسات حالة' },
+          { id: 'prototype', label: 'نماذج أولية' },
+          { id: 'healthcare', label: 'عيادات' },
+          { id: 'food', label: 'مطاعم وتوصيل' },
+          { id: 'gym', label: 'جيم' },
+          { id: 'education', label: 'مراكز تعليمية' }
+        ],
+        view_details: 'تفاصيل المشروع',
+        highlights_label: 'أبرز المميزات',
+        problem_label: 'المشكلة قبل النظام',
+        solution_label: 'الحل الذي تم بناؤه',
+        roles_label: 'الصلاحيات والأدوار',
+        stack_label: 'التقنيات المستخدمة',
+        modal_cta: 'اطلب عرضًا مباشرًا للنظام',
+        approach_eyebrow: 'طريقة العمل',
+        approach_title: 'كيف أبني النظام؟',
+        approach_intro: 'المشاريع الصغيرة تخسر وقتًا ومالًا في الفجوات بين الورق وواتساب والإكسل. أبدأ بفهم طريقة عمل المالك الفعلية ثم أحوّلها لنظام واحد يستخدمه الفريق كله.',
+        ba_before_btn: 'قبل النظام',
+        ba_after_btn: 'بعد النظام',
+        ba_before: [
+          { title: 'دفاتر ورقية وبيانات ضائعة', desc: 'ملفات المرضى والإيصالات والحضور في كراسات. مراجعة حسابات الشهر الماضي تستغرق ساعات.' },
+          { title: 'فوضى رسائل واتساب', desc: 'الحجوزات والتجديدات وتعديلات الطلبات تتوه داخل المحادثات بدون مرجع واحد موثوق.' },
+          { title: 'رؤية ضبابية للتدفق المالي', desc: 'المالك يكتشف المتأخرات أو أخطاء الحسابات والعمولات في نهاية الشهر فقط.' }
+        ],
+        ba_after: [
+          { title: 'قاعدة بيانات واحدة موثوقة', desc: 'كل مريض أو عضو أو طالب أو طلب يُسجّل مرة واحدة مع سجل كامل لكل تعديل.' },
+          { title: 'شاشات مخصصة لكل دور', desc: 'المالك والاستقبال والأطباء والمندوبون وأولياء الأمور يرى كلٌ منهم ما يحتاجه فقط.' },
+          { title: 'حماية دقيقة للحسابات', desc: 'الاشتراكات والمستحقات والغرامات ومنع التكرار محمية باختبارات آلية.' }
+        ],
+        steps: [
+          { title: 'تحليل سير العمل', short: 'من يفعل ماذا، كيف يتم الدفع، وأين تحدث الأخطاء اليوم.', detail: 'نبدأ بمراجعة سريعة ليوم العمل الحقيقي لديك حتى يلائم النظام طريقة فريقك الفعلية بدلًا من العكس.', deliverable: 'خريطة عمل ونطاق' },
+          { title: 'تصميم البيانات والصلاحيات', short: 'المالك والموظف والعميل يرى كل منهم ما يخصه فقط.', detail: 'بناء هيكل قاعدة بيانات متين، حدود صلاحيات واضحة، وقواعد مالية وسجل تدقيق قبل البدء في الشاشات.', deliverable: 'هيكل البيانات والأدوار' },
+          { title: 'بناء الواجهات', short: 'عربي RTL أو إنجليزي، مناسب للموبايل ولابتوب الاستقبال.', detail: 'تصميم متجاوب بخط عربي واضح، شاشات إدخال سريعة للاستقبال، وتجربة طلب سلسة على الهاتف.', deliverable: 'نسخة تفاعلية' },
+          { title: 'اختبار المنطق المالي', short: 'المدفوعات والأرصدة والمستحقات مغطاة باختبارات آلية.', detail: 'التعامل مع حالات مثل الاسترداد الجزئي، انتهاء الباقات، انقطاع الإنترنت ومنع تكرار الطلبات.', deliverable: 'اختبارات آلية شاملة' },
+          { title: 'التشغيل والتسليم', short: 'Docker أو استضافة سحابية، نسخ احتياطي وتسليم واضح.', detail: 'تثبيت سهل على جهاز العيادة دون إنترنت أو على السحابة، مع نسخ احتياطي مشفّر وتوثيق واضح للفريق.', deliverable: 'نظام جاهز + نسخ احتياطي' }
+        ],
+        skills_eyebrow: 'التقنيات',
+        skills_title: 'الأدوات التي أبني بها الأنظمة الفعلية',
+        skills_hint: 'اضغط على أي مهارة لتمييز المشاريع التي تستخدمها',
+        skills: [
+          {
+            group: 'الواجهة الأمامية',
+            items: ['React', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS', 'Material UI', 'React Query']
+          },
+          {
+            group: 'تطبيقات الموبايل',
+            items: ['React Native', 'Expo']
+          },
+          {
+            group: 'الخلفية والبيانات',
+            items: ['Django', 'Django REST Framework', 'PostgreSQL', 'Supabase']
+          },
+          {
+            group: 'التشغيل والنشر',
+            items: ['Docker', 'Nginx', 'Cloudflare Workers', 'Git & GitHub', 'Arabic RTL / English']
+          }
+        ],
+        cta_title: 'هل لديك فكرة نظام لمشروعك؟',
+        cta_sub: 'متاح لمشاريع جديدة عبر Upwork. مقيم في مصر (UTC+2) وأعمل بالعربية والإنجليزية.',
+        cta_btn: 'توظيف عبر Upwork',
+        cta_btn_copy: 'نسخ وصف المشروع لـ Upwork',
+        copied_msg: 'تم نسخ الرسالة — جاهزة للصق في Upwork!',
+        brief_heading: 'مولّد سريع لوصف المشروع',
+        brief_type_label: 'ما نوع النظام المطلوب؟',
+        brief_lang_label: 'لغة الواجهة',
+        brief_types: ['نظام إدارة عيادة / مركز طبي', 'منصة طلبات وتوصيل مطاعم', 'تطبيق استقبال وتجديدات جيم', 'نظام سنتر تعليمي / مركز تدريب', 'لوحة تحكم مخصصة للأعمال'],
+        brief_langs: ['عربي (RTL) وإنجليزي', 'عربي (RTL) فقط', 'إنجليزي فقط'],
+        footer_left: '© 2026 نادر سليمان · مطور Full-Stack · مصر (UTC+2)',
+        footer_right: 'نسخة محسّنة تفاعلية · عربي RTL وإنجليزي LTR'
+      }
+    };
+
+    let PROJECTS = [
+      {
+        id: 'clinic',
+        type: 'shipped',
+        categoryKey: 'healthcare',
+        isLiveDot: true,
+        category: { en: 'Healthcare', ar: 'الرعاية الصحية' },
+        title: { en: 'Clinic management system', ar: 'نظام إدارة عيادة علاج طبيعي' },
+        status: { en: 'Case study · live walkthrough on request', ar: 'دراسة حالة · عرض مباشر عند الطلب' },
+        metrics: [
+          { num: '278', label: { en: 'automated tests', ar: 'اختبار آلي' } },
+          { num: '17', label: { en: 'screens', ar: 'شاشة' } },
+          { num: '3', label: { en: 'staff roles', ar: 'صلاحيات' } }
+        ],
+        description: {
+          en: "A full management system for a private physical-therapy clinic, built for a real client. It replaces paper files and manual payment tracking with one Arabic system for the owner, reception and doctors. It runs on the clinic's own network without internet and can also be hosted online.",
+          ar: 'نظام إدارة متكامل لعيادة علاج طبيعي خاصة مبني لعميل حقيقي. يستبدل الملفات الورقية ومتابعة المدفوعات اليدوية بنظام عربي واحد للمالك والاستقبال والأطباء. يعمل على شبكة العيادة المحلية بدون إنترنت ويمكن استضافته أونلاين.'
+        },
+        problem: {
+          en: 'Patient histories, session credits, late payments and doctor commissions were scattered across paper notebooks and spreadsheets — slow to reconcile and vulnerable to mistakes.',
+          ar: 'ملفات المرضى وأرصدة الجلسات والمتأخرات ومستحقات الأطباء كانت موزعة بين دفاتر ورقية وملفات إكسل مما يسبب بطء المراجعة وأخطاء الحسابات.'
+        },
+        solution: {
+          en: 'Built an offline-first Django + React RTL platform with encrypted automated backups, full audit trail on every edit, and 278 automated tests protecting all billing and payout logic.',
+          ar: 'تم بناء نظام يعمل بدون إنترنت باستخدام Django و React RTL مع نسخ احتياطي آلي مشفّر وسجل تدقيق كامل لكل تعديل و278 اختبارًا آليًا لحماية الحسابات والمستحقات.'
+        },
+        roles: { en: ['Owner', 'Reception', 'Doctors'], ar: ['المالك', 'الاستقبال', 'الأطباء'] },
+        features: {
+          en: [
+            'Patient files and assessments',
+            'Session booking',
+            'Subscription packages and session credits',
+            'Payments, late fees and doctor payouts',
+            'Owner dashboard with daily and monthly figures',
+            'Audit log of every change',
+            'Encrypted automatic backups',
+            'Offline install for the clinic laptop'
+          ],
+          ar: [
+            'ملفات المرضى والتقييمات الطبية',
+            'حجز وجدولة الجلسات',
+            'باقات الاشتراك ورصيد الجلسات',
+            'المدفوعات وغرامات التأخير ومستحقات الأطباء',
+            'لوحة المالك بالأرقام اليومية والشهرية',
+            'سجل تدقيق لكل تعديل داخل النظام',
+            'نسخ احتياطي آلي مشفّر',
+            'تثبيت محلي على لابتوب العيادة بدون إنترنت'
+          ]
+        },
+        stack: ['Django', 'Django REST Framework', 'PostgreSQL', 'React', 'TypeScript', 'Material UI', 'Docker', 'Nginx']
+      },
+      {
+        id: 'bagour',
+        type: 'shipped',
+        categoryKey: 'food',
+        isLiveDot: true,
+        category: { en: 'Restaurants and delivery', ar: 'المطاعم والتوصيل' },
+        title: { en: 'Bagour food ordering platform', ar: 'منصة طلب الطعام — الباجور' },
+        status: { en: 'Case study · live demo coming', ar: 'دراسة حالة · عرض حي قريبًا' },
+        metrics: [
+          { num: '4', label: { en: 'connected apps', ar: 'تطبيقات متصلة' } },
+          { num: '2', label: { en: 'ways to order', ar: 'طرق للطلب' } }
+        ],
+        description: {
+          en: 'A multi-restaurant ordering platform for one city: a customer mobile app plus separate dashboards for restaurants, drivers and the platform admin, all sharing one live database.',
+          ar: 'منصة طلب طعام متعددة المطاعم لمدينة واحدة: تطبيق موبايل للعميل بالإضافة إلى لوحات تحكم منفصلة للمطاعم والمندوبين وإدارة المنصة — جميعها متصلة بقاعدة بيانات حية واحدة.'
+        },
+        problem: {
+          en: 'Local restaurants relied on phone calls and chat messages, causing missed orders, duplicate submissions on weak mobile networks, and unclear delivery status.',
+          ar: 'المطاعم المحلية كانت تعتمد على المكالمات ورسائل الدردشة، مما يؤدي لضياع الطلبات وتكرارها عند ضعف الشبكة وعدم وضوح حالة التوصيل.'
+        },
+        solution: {
+          en: 'Designed a 4-app real-time ecosystem powered by Supabase + PostgreSQL with idempotent order protection, branch-aware pickup, driver assignment and commission tracking.',
+          ar: 'تم تصميم منظومة من 4 تطبيقات متصلة لحظيًا عبر Supabase و PostgreSQL مع حماية ضد تكرار الطلبات عند انقطاع الشبكة وتتبع مباشر وإدارة للعمولات.'
+        },
+        roles: { en: ['Customer', 'Restaurant', 'Driver', 'Platform Admin'], ar: ['العميل', 'المطعم', 'المندوب', 'مدير المنصة'] },
+        features: {
+          en: [
+            'Delivery or pickup, with the pickup branch chosen in the app',
+            'Restaurant menus, offers and featured picks',
+            'Live order tracking',
+            'Driver assignment and delivery status',
+            'Protection against duplicate orders and duplicate charges when the network drops',
+            'Admin control over restaurants and commissions'
+          ],
+          ar: [
+            'توصيل أو استلام من الفرع مع اختيار الفرع من التطبيق',
+            'قوائم الطعام والعروض والمطاعم المميزة',
+            'تتبع مباشر لحالة الطلب',
+            'تعيين المندوبين ومتابعة حالة التوصيل',
+            'حماية ضد تكرار الطلبات والخصم عند ضعف الشبكة',
+            'تحكم الإدارة في المطاعم والعمولات'
+          ]
+        },
+        stack: ['React Native', 'Expo', 'Next.js', 'React', 'Supabase', 'PostgreSQL', 'Cloudflare Workers']
+      },
+      {
+        id: 'gym',
+        type: 'prototype',
+        categoryKey: 'gym',
+        isLiveDot: false,
+        category: { en: 'Gyms', ar: 'الأندية الرياضية' },
+        title: { en: 'Gym front-desk app', ar: 'تطبيق استقبال الجيم' },
+        status: { en: 'Prototype · demo after final polish', ar: 'نموذج أولي · عرض بعد اللمسات النهائية' },
+        metrics: [
+          { num: '1-tap', label: { en: 'check-in flow', ar: 'تسجيل حضور فوري' } },
+          { num: 'WA', label: { en: 'ready reminders', ar: 'تذكير واتساب جاهز' } }
+        ],
+        description: {
+          en: 'An Arabic front-desk tool for a gym: check members in, see who is about to expire and send renewal reminders. Built mobile-first for the reception phone or tablet.',
+          ar: 'أداة عربية لاستقبال الجيم: تسجيل حضور الأعضاء، معرفة الاشتراكات التي أوشكت على الانتهاء، وإرسال تذكيرات التجديد. مصممة أولًا للهاتف والتابلت.'
+        },
+        problem: {
+          en: 'Reception staff struggled to catch expiring memberships on busy evenings and manually typed renewal messages every week.',
+          ar: 'موظفو الاستقبال يواجهون صعوبة في متابعة الاشتراكات المنتهية وقت الذروة ويكتبون رسائل التذكير يدويًا كل أسبوع.'
+        },
+        solution: {
+          en: 'A snappy mobile-first RTL interface with instant member lookup, visual monthly attendance calendar, revenue breakdown and one-click prepared WhatsApp reminders.',
+          ar: 'واجهة عربية سريعة للهاتف مع بحث فوري وتسجيل حضور وتقويم شهري وملخص للإيرادات ورسائل واتساب جاهزة للتجديد بضغطة واحدة.'
+        },
+        roles: { en: ['Reception', 'Gym Owner'], ar: ['الاستقبال', 'مالك الجيم'] },
+        features: {
+          en: [
+            'Quick check-in and member search',
+            'Packages and single sessions',
+            'Monthly attendance calendar per member',
+            'Expiring memberships with prepared WhatsApp reminders',
+            'Collected, late and expected income'
+          ],
+          ar: [
+            'تسجيل حضور سريع وبحث عن الأعضاء',
+            'دعم الباقات والحصص الفردية',
+            'تقويم حضور شهري لكل عضو',
+            'الاشتراكات القريبة من الانتهاء مع تذكيرات واتساب جاهزة',
+            'عرض الإيرادات المحصّلة والمتأخرة والمتوقعة'
+          ]
+        },
+        stack: ['React', 'Tailwind CSS', 'Cloudflare Workers', 'Arabic RTL / English']
+      },
+      {
+        id: 'tutoring',
+        type: 'prototype',
+        categoryKey: 'education',
+        isLiveDot: false,
+        category: { en: 'Training centers', ar: 'مراكز التدريب والتعليم' },
+        title: { en: 'Tutoring center system', ar: 'نظام سنتر تعليمي' },
+        status: { en: 'Prototype · demo after final polish', ar: 'نموذج أولي · عرض بعد اللمسات النهائية' },
+        metrics: [
+          { num: 'QR', label: { en: 'session attendance', ar: 'حضور بالـ QR' } },
+          { num: '3', label: { en: 'portal views', ar: 'واجهات منفصلة' } }
+        ],
+        description: {
+          en: 'An Arabic system for a private tutoring center that tracks students, groups, teachers, attendance and monthly subscriptions, with a separate view for parents.',
+          ar: 'نظام عربي لسنتر تعليمي يتابع الطلاب والمجموعات والمعلمين والحضور والاشتراكات الشهرية مع بوابة منفصلة لأولياء الأمور.'
+        },
+        problem: {
+          en: 'Taking attendance for large student groups took valuable class time, and parents had no easy way to verify attendance or payment status.',
+          ar: 'أخذ حضور المجموعات الكبيرة يستهلك وقت الحصة، ولا توجد طريقة سهلة لولي الأمر لمتابعة الحضور وحالة المصروفات.'
+        },
+        solution: {
+          en: 'Fast QR-based check-in, receipt tracking, printable/Excel monthly reports, dedicated parent view, and modular themes/features toggled per center.',
+          ar: 'حضور سريع برمز QR، متابعة الإيصالات، تقارير شهرية للطباعة وExcel، بوابة لولي الأمر، وإمكانية تفعيل الوحدات والثيمات حسب المركز.'
+        },
+        roles: { en: ['Manager', 'Teacher', 'Parent'], ar: ['الإدارة', 'المعلم', 'ولي الأمر'] },
+        features: {
+          en: [
+            'Students, groups, teachers and subjects',
+            'Attendance per session with QR codes',
+            'Subscriptions, receipts and payment reminders',
+            'Monthly report for print or Excel',
+            'Parent portal',
+            'Manager and teacher logins, switchable modules and themes'
+          ],
+          ar: [
+            'إدارة الطلاب والمجموعات والمعلمين والمواد',
+            'تسجيل حضور كل حصة برمز QR',
+            'الاشتراكات والإيصالات وتذكيرات الدفع',
+            'تقرير شهري جاهز للطباعة أو التصدير لـ Excel',
+            'بوابة خاصة لولي الأمر',
+            'دخول للإدارة والمعلم مع وحدات وثيمات قابلة للتبديل'
+          ]
+        },
+        stack: ['React', 'Tailwind CSS', 'Cloudflare Workers', 'Arabic RTL / English']
+      }
+    ];
+
+    /* =====================================================================
+       RENDER FUNCTIONS
+    ===================================================================== */
+    function setText(el, str) { if (el) el.textContent = str; }
+
+    function applyLanguage() {
+      const t = COPY[state.lang];
+      const isAr = state.lang === 'ar';
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+      setText(document.getElementById('brand-name'), t.brand);
+      setText(document.getElementById('lang-toggle'), t.lang_btn);
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (typeof t[key] === 'string') el.textContent = t[key];
+      });
+
+      // Hero Pills
+      document.getElementById('hero-pills').innerHTML = t.hero_pills.map(p =>
+        `<span class="px-3 py-1 rounded-full text-[12.5px] border" style="border-color: var(--border-strong); color: var(--text-secondary); background: var(--bg-elevated);">${p}</span>`
+      ).join('');
+
+      // Hero Metrics
+      document.getElementById('hero-metrics').innerHTML = t.hero_metrics.map(m => `
+        <div class="space-y-1">
+          <p class="text-[22px] sm:text-[26px] font-bold tabular-nums tracking-tight" style="color: var(--text);">${m.num}</p>
+          <p class="text-[12px] leading-snug" style="color: var(--text-muted);">${m.label}</p>
+        </div>
+      `).join('');
+
+      renderDemo();
+      renderWorkFilters();
+      renderProjects();
+      renderBeforeAfter();
+      renderProcessSteps();
+      renderSkills();
+      renderBriefBuilder();
+    }
+
+    /* Interactive Hero Demo */
+    function renderDemo() {
+      const isAr = state.lang === 'ar';
+      document.querySelectorAll('[data-demo]').forEach(btn => {
+        btn.dataset.active = String(btn.dataset.demo === state.demoTab);
+      });
+
+      const winLabel = document.getElementById('demo-window-label');
+      const canvas = document.getElementById('demo-canvas');
+
+      if (state.demoTab === 'clinic') {
+        winLabel.textContent = 'clinic-system.local';
+        const menuItems = isAr
+          ? [
+              { id: 'owner', label: 'لوحة المالك' },
+              { id: 'patients', label: 'المرضى' },
+              { id: 'bookings', label: 'الحجوزات' },
+              { id: 'subs', label: 'الاشتراكات' },
+              { id: 'payments', label: 'المدفوعات' }
+            ]
+          : [
+              { id: 'owner', label: 'Owner board' },
+              { id: 'patients', label: 'Patients' },
+              { id: 'bookings', label: 'Bookings' },
+              { id: 'subs', label: 'Packages' },
+              { id: 'payments', label: 'Payments' }
+            ];
+
+        const bars = [
+          { day: isAr ? 'س' : 'S', h: 42, val: '6,200' },
+          { day: isAr ? 'ح' : 'S', h: 58, val: '8,100' },
+          { day: isAr ? 'ن' : 'M', h: 48, val: '7,050' },
+          { day: isAr ? 'ث' : 'T', h: 92, val: '12,400', active: true },
+          { day: isAr ? 'ر' : 'W', h: 64, val: '8,950' },
+          { day: isAr ? 'خ' : 'T', h: 52, val: '5,800' }
+        ];
+
+        const tabView = {
+          owner: `
+            <div class="grid grid-cols-3 gap-2 min-w-0">
+              <div class="bg-white rounded-xl p-2 sm:p-2.5 border min-w-0" style="border-color: var(--mockup-border);">
+                <p class="text-[10.5px] sm:text-[11px] truncate" style="color: var(--mockup-muted);">${isAr ? 'جلسات اليوم' : "Today's sessions"}</p>
+                <p class="text-[16px] sm:text-[18px] font-bold tabular-nums mt-0.5">18</p>
+              </div>
+              <div class="bg-white rounded-xl p-2 sm:p-2.5 border min-w-0" style="border-color: var(--mockup-border);">
+                <p class="text-[10.5px] sm:text-[11px] truncate" style="color: var(--mockup-muted);">${isAr ? 'مرضى نشطين' : 'Active patients'}</p>
+                <p class="text-[16px] sm:text-[18px] font-bold tabular-nums mt-0.5">142</p>
+              </div>
+              <div class="bg-white rounded-xl p-2 sm:p-2.5 border min-w-0" style="border-color: var(--mockup-border);">
+                <p class="text-[10.5px] sm:text-[11px] truncate" style="color: var(--mockup-muted);">${isAr ? 'تحصيل الشهر' : 'Monthly total'}</p>
+                <p class="text-[14px] sm:text-[17px] font-bold tabular-nums mt-0.5">48,500</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border space-y-2 min-w-0" style="border-color: var(--mockup-border);">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <p class="text-[11.5px] font-semibold">${isAr ? 'التحصيل الأسبوعي' : 'Weekly collections'}</p>
+                <span class="text-[11px] px-2 py-0.5 rounded-full shrink-0" style="background: #f5ecdc; color: #8c6321;">${isAr ? 'ذروة: 12,400' : 'Peak: 12,400'}</span>
+              </div>
+              <div class="h-24 flex items-end gap-2 pt-2">
+                ${bars.map(b => `
+                  <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end min-w-0">
+                    <div class="bar-col w-full rounded-t-md cursor-pointer" title="${b.val}"
+                         style="height:${b.h}%; background:${b.active ? '#c99c52' : '#9ab0a7'};"></div>
+                    <span class="text-[10.5px]" style="color: var(--mockup-muted);">${b.day}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <div class="bg-white rounded-xl px-3 py-2 border flex items-center justify-between gap-2 text-[12px] min-w-0" style="border-color: var(--mockup-border);">
+                <span class="min-w-0">${isAr ? 'جلسة تقييم · ١٠:٠٠ ص' : 'Assessment session · 10:00 AM'}</span>
+                <span class="font-semibold px-2 py-0.5 rounded-full text-[11px] shrink-0" style="background:#e5f4ec; color:#1f7a4d;">${isAr ? 'مؤكدة' : 'Confirmed'}</span>
+              </div>
+              <div class="bg-white rounded-xl px-3 py-2 border flex items-center justify-between gap-2 text-[12px] min-w-0" style="border-color: var(--mockup-border);">
+                <span class="min-w-0">${isAr ? 'تجديد اشتراك · ١٢ جلسة' : 'Package renewal · 12 sessions'}</span>
+                <span class="font-semibold px-2 py-0.5 rounded-full text-[11px] shrink-0" style="background:#e5f4ec; color:#1f7a4d;">${isAr ? 'مدفوع' : 'Paid'}</span>
+              </div>
+            </div>
+          `,
+          patients: `
+            <div class="bg-white rounded-xl p-3 border space-y-2" style="border-color: var(--mockup-border);">
+              <p class="text-[12px] font-semibold">${isAr ? 'أحدث ملفات المرضى' : 'Recent patient records'}</p>
+              ${[
+                { n: isAr ? 'أحمد محمود' : 'Ahmed Mahmoud', p: isAr ? 'علاج طبيعي للركبة' : 'Knee rehab', rem: isAr ? 'متبقي 5 جلسات' : '5 sessions left' },
+                { n: isAr ? 'سارة حسن' : 'Sara Hassan', p: isAr ? 'آلام أسفل الظهر' : 'Lower back therapy', rem: isAr ? 'متبقي 2 جلسات' : '2 sessions left' },
+                { n: isAr ? 'كريم علي' : 'Karim Ali', p: isAr ? 'تأهيل كتف' : 'Shoulder recovery', rem: isAr ? 'باقة جديدة' : 'New package' }
+              ].map(r => `
+                <div class="flex items-center justify-between py-2 border-t text-[12px]" style="border-color: var(--mockup-border);">
+                  <div><p class="font-semibold">${r.n}</p><p class="text-[11px]" style="color: var(--mockup-muted);">${r.p}</p></div>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full" style="background:#f2eee6; color:#3d5351;">${r.rem}</span>
+                </div>
+              `).join('')}
+            </div>
+          `,
+          bookings: `
+            <div class="bg-white rounded-xl p-3 border space-y-2" style="border-color: var(--mockup-border);">
+              <p class="text-[12px] font-semibold">${isAr ? 'جدول جلسات اليوم' : "Today's schedule"}</p>
+              ${[
+                { t: '10:00', d: isAr ? 'د. منى · تقييم' : 'Dr. Mona · Assessment', st: isAr ? 'مؤكدة' : 'Confirmed', c: '#e5f4ec', tc: '#1f7a4d' },
+                { t: '11:30', d: isAr ? 'د. طارق · علاج كهربائي' : 'Dr. Tarek · Electrotherapy', st: isAr ? 'قيد الانتظار' : 'Waiting', c: '#fcf2df', tc: '#9a6518' },
+                { t: '13:00', d: isAr ? 'د. منى · متابعة' : 'Dr. Mona · Follow-up', st: isAr ? 'مؤكدة' : 'Confirmed', c: '#e5f4ec', tc: '#1f7a4d' }
+              ].map(b => `
+                <div class="flex items-center justify-between py-2 border-t text-[12px]" style="border-color: var(--mockup-border);">
+                  <div class="flex items-center gap-2.5"><span class="font-mono font-semibold text-[11px]">${b.t}</span><span>${b.d}</span></div>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full font-medium" style="background:${b.c}; color:${b.tc};">${b.st}</span>
+                </div>
+              `).join('')}
+            </div>
+          `,
+          subs: `
+            <div class="bg-white rounded-xl p-3 border space-y-2" style="border-color: var(--mockup-border);">
+              <p class="text-[12px] font-semibold">${isAr ? 'الباقات النشطة' : 'Active packages'}</p>
+              ${[
+                { name: isAr ? 'باقة 12 جلسة' : '12-session pack', count: '64', pct: 78 },
+                { name: isAr ? 'باقة 6 جلسات' : '6-session pack', count: '41', pct: 52 },
+                { name: isAr ? 'جلسات فردية' : 'Single sessions', count: '37', pct: 34 }
+              ].map(s => `
+                <div class="space-y-1 pt-2 border-t" style="border-color: var(--mockup-border);">
+                  <div class="flex justify-between text-[12px]"><span>${s.name}</span><span class="font-semibold tabular-nums">${s.count}</span></div>
+                  <div class="h-2 rounded-full overflow-hidden" style="background:#ece6d9;"><div class="h-full rounded-full" style="width:${s.pct}%; background:#c99c52;"></div></div>
+                </div>
+              `).join('')}
+            </div>
+          `,
+          payments: `
+            <div class="bg-white rounded-xl p-3 border space-y-2" style="border-color: var(--mockup-border);">
+              <p class="text-[12px] font-semibold">${isAr ? 'ملخص المدفوعات ومستحقات الأطباء' : 'Payments & doctor payouts'}</p>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <div class="p-2.5 rounded-lg" style="background:#e5f4ec;"><p class="text-[11px]" style="color:#1f7a4d;">${isAr ? 'محصّل' : 'Collected'}</p><p class="font-bold text-[16px] tabular-nums" style="color:#144d31;">48,500</p></div>
+                <div class="p-2.5 rounded-lg" style="background:#fcf2df;"><p class="text-[11px]" style="color:#9a6518;">${isAr ? 'متأخرات' : 'Pending'}</p><p class="font-bold text-[16px] tabular-nums" style="color:#6d450d;">4,200</p></div>
+              </div>
+              <p class="text-[11px] pt-2" style="color: var(--mockup-muted);">${isAr ? 'جميع التعديلات المالية مسجلة في سجل التدقيق الآلي.' : 'Every financial change is logged in the audit trail.'}</p>
+            </div>
+          `
+        };
+
+        canvas.innerHTML = `
+          <div class="grid sm:grid-cols-12 gap-3.5 min-w-0">
+            <div class="sm:col-span-4 space-y-1 min-w-0">
+              <p class="text-[11px] font-medium px-2 pb-1" style="color: var(--mockup-muted);">${isAr ? 'صباح الخير، ملخص اليوم' : "Good morning, today's view"}</p>
+              <div class="flex sm:flex-col gap-1 overflow-x-auto pb-1 max-w-full">
+                ${menuItems.map(item => `
+                  <button type="button" data-clinic-menu="${item.id}"
+                    class="text-start px-3 py-1.5 rounded-lg text-[12px] whitespace-nowrap shrink-0 cursor-pointer transition-colors ${state.clinicMenu === item.id ? 'font-semibold' : ''}"
+                    style="${state.clinicMenu === item.id ? 'background:#c99c52; color:#0b1c1d;' : 'color:#3a504e; background:rgba(255,255,255,0.55);'}">
+                    ${item.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="sm:col-span-8 space-y-2.5 min-w-0">
+              ${tabView[state.clinicMenu] || tabView.owner}
+            </div>
+          </div>
+        `;
+
+        canvas.querySelectorAll('[data-clinic-menu]').forEach(btn => {
+          btn.onclick = () => { state.clinicMenu = btn.dataset.clinicMenu; renderDemo(); };
+        });
+      }
+
+      if (state.demoTab === 'ordering') {
+        winLabel.textContent = 'bagour-food.app';
+        const steps = isAr ? ['تم الاستلام', 'في المطبخ', 'مع المندوب', 'تم التوصيل'] : ['Received', 'In kitchen', 'With driver', 'Delivered'];
+        const restaurants = [
+          { name: isAr ? 'مطعم الفرن' : 'Al-Forn Kitchen', time: isAr ? '٢٥ د' : '25 min', grad: 'linear-gradient(135deg,#c99c52,#e4c488)' },
+          { name: isAr ? 'بيت المشويات' : 'Grill House', time: isAr ? '٣٠ د' : '30 min', grad: 'linear-gradient(135deg,#6f8e83,#a7bdb4)' }
+        ];
+        canvas.innerHTML = `
+          <div class="max-w-[390px] mx-auto space-y-3.5">
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-white border" style="border-color: var(--mockup-border);">
+              <button type="button" data-ord-mode="delivery" class="py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer"
+                style="${state.orderingMode === 'delivery' ? 'background:#102728; color:#f3f2ed;' : 'color:#4a605e;'}">${isAr ? 'توصيل' : 'Delivery'}</button>
+              <button type="button" data-ord-mode="pickup" class="py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer"
+                style="${state.orderingMode === 'pickup' ? 'background:#102728; color:#f3f2ed;' : 'color:#4a605e;'}">${isAr ? 'استلام من الفرع' : 'Branch pickup'}</button>
+            </div>
+
+            ${state.orderingMode === 'pickup' ? `
+              <div class="bg-white rounded-xl p-2.5 border flex items-center justify-between text-[12px]" style="border-color: var(--mockup-border);">
+                <span style="color: var(--mockup-muted);">${isAr ? 'فرع الاستلام:' : 'Pickup branch:'}</span>
+                <button type="button" id="branch-switch" class="font-semibold underline cursor-pointer" style="color:#8c6321;">
+                  ${state.orderingBranch === 0 ? (isAr ? 'الفرع الرئيسي — شارع الجيش' : 'Main St. Branch') : (isAr ? 'فرع المحطة' : 'Station Branch')}
+                </button>
+              </div>
+            ` : ''}
+
+            <div class="grid grid-cols-2 gap-2.5">
+              ${restaurants.map(r => `
+                <div class="rounded-xl p-3 text-white shadow-sm flex flex-col justify-between h-24" style="background:${r.grad};">
+                  <span class="self-end text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:rgba(0,0,0,0.22);">${r.time}</span>
+                  <p class="font-bold text-[13.5px]">${r.name}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="bg-white rounded-xl p-3.5 border space-y-2.5" style="border-color: var(--mockup-border);">
+              <div class="flex items-center justify-between">
+                <p class="text-[12.5px] font-semibold">${steps[state.orderingStep - 1]}</p>
+                <button type="button" id="advance-order" class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer"
+                  style="background:#f5ecdc; color:#8c6321;">${isAr ? 'تحديث الحالة' : 'Next step'}</button>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                ${[1,2,3,4].map(i => `
+                  <div class="h-2 rounded-full transition-colors" style="background:${i <= state.orderingStep ? '#c99c52' : '#e5dfd2'};"></div>
+                `).join('')}
+              </div>
+              <p class="text-[11px]" style="color: var(--mockup-muted);">
+                ${isAr ? 'محمي ضد تكرار الطلبات عند انقطاع الإنترنت.' : 'Protected against duplicate orders when the network drops.'}
+              </p>
+            </div>
+          </div>
+        `;
+        canvas.querySelectorAll('[data-ord-mode]').forEach(btn => {
+          btn.onclick = () => { state.orderingMode = btn.dataset.ordMode; renderDemo(); };
+        });
+        const br = document.getElementById('branch-switch');
+        if (br) br.onclick = () => { state.orderingBranch = state.orderingBranch === 0 ? 1 : 0; renderDemo(); };
+        document.getElementById('advance-order').onclick = () => {
+          state.orderingStep = state.orderingStep >= 4 ? 1 : state.orderingStep + 1;
+          renderDemo();
+        };
+      }
+
+      if (state.demoTab === 'gym') {
+        winLabel.textContent = 'gym-frontdesk.app';
+        const members = [
+          { id: 'm1', name: isAr ? 'يوسف عادل' : 'Youssef Adel', exp: isAr ? 'ينتهي خلال 3 أيام' : 'Expires in 3 days', warn: true },
+          { id: 'm2', name: isAr ? 'عمر خالد' : 'Omar Khaled', exp: isAr ? 'نشط · باقة 3 شهور' : 'Active · 3-month plan', warn: false },
+          { id: 'm3', name: isAr ? 'مصطفى سعيد' : 'Mostafa Saeed', exp: isAr ? 'منتهي أمس' : 'Expired yesterday', warn: true }
+        ];
+        canvas.innerHTML = `
+          <div class="max-w-[420px] mx-auto space-y-2.5">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-white rounded-xl p-3 border" style="border-color: var(--mockup-border);">
+                <p class="text-[11px]" style="color: var(--mockup-muted);">${isAr ? 'حضور اليوم' : 'Checked in today'}</p>
+                <p class="text-[19px] font-bold tabular-nums">${42 + Object.values(state.gymCheckedIn).filter(Boolean).length}</p>
+              </div>
+              <div class="bg-white rounded-xl p-3 border" style="border-color: var(--mockup-border);">
+                <p class="text-[11px]" style="color: var(--mockup-muted);">${isAr ? 'قريبة من الانتهاء' : 'Expiring soon'}</p>
+                <p class="text-[19px] font-bold tabular-nums" style="color:#a16818;">11</p>
+              </div>
+            </div>
+            ${members.map(m => `
+              <div class="bg-white rounded-xl px-3.5 py-2.5 border flex items-center justify-between gap-2" style="border-color: var(--mockup-border);">
+                <div>
+                  <p class="text-[12.5px] font-semibold">${m.name}</p>
+                  <p class="text-[11px]" style="color:${m.warn ? '#a16818' : '#1f7a4d'};">${m.exp}</p>
+                </div>
+                <button type="button" data-checkin="${m.id}" class="text-[11.5px] font-semibold px-3 py-1 rounded-lg cursor-pointer transition-colors"
+                  style="${state.gymCheckedIn[m.id] ? 'background:#e5f4ec; color:#1f7a4d;' : 'background:#102728; color:#f3f2ed;'}">
+                  ${state.gymCheckedIn[m.id] ? (isAr ? '✓ تم الحضور' : '✓ Checked in') : (isAr ? 'تسجيل حضور' : 'Check in')}
+                </button>
+              </div>
+            `).join('')}
+            <div class="rounded-xl p-2.5 text-[11.5px] flex items-center justify-between" style="background:#e5f4ec; color:#1b6641;">
+              <span>${isAr ? 'رسائل واتساب لتجديد الاشتراك جاهزة بضغطة واحدة.' : 'Prepared WhatsApp renewal reminders ready in 1 tap.'}</span>
+            </div>
+          </div>
+        `;
+        canvas.querySelectorAll('[data-checkin]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.checkin;
+            state.gymCheckedIn[id] = !state.gymCheckedIn[id];
+            renderDemo();
+          };
+        });
+      }
+    }
+
+    /* Work Filters & Projects */
+    function renderWorkFilters() {
+      const t = COPY[state.lang];
+      document.getElementById('work-filters').innerHTML = t.filters.map(f => `
+        <button type="button" data-filter="${f.id}" data-active="${state.workFilter === f.id}"
+          class="filter-chip px-3.5 py-1.5 rounded-full text-[12.5px] border cursor-pointer transition-colors"
+          style="border-color: var(--border-strong); color: var(--text-secondary); background: var(--bg-elevated);">
+          ${f.id === 'all' ? `${f.label} (${PROJECTS.length})` : f.label}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.onclick = () => { state.workFilter = btn.dataset.filter; renderWorkFilters(); renderProjects(); };
+      });
+    }
+
+    function renderProjects() {
+      const t = COPY[state.lang];
+      const lang = state.lang;
+      const banner = document.getElementById('active-tech-banner');
+      if (state.activeTech) {
+        banner.classList.remove('hidden');
+        banner.classList.add('inline-flex');
+        document.getElementById('active-tech-text').textContent =
+          lang === 'ar' ? `تمييز مشاريع: ${state.activeTech}` : `Highlighting: ${state.activeTech}`;
+      } else {
+        banner.classList.add('hidden');
+        banner.classList.remove('inline-flex');
+      }
+
+      const filtered = PROJECTS.filter(p => {
+        if (state.workFilter === 'all') return true;
+        if (state.workFilter === 'shipped' || state.workFilter === 'prototype') return p.type === state.workFilter;
+        return p.categoryKey === state.workFilter;
+      });
+
+      document.getElementById('projects-container').innerHTML = filtered.map(p => {
+        const matchesTech = state.activeTech && p.stack.some(s => s.toLowerCase().includes(state.activeTech.toLowerCase()));
+        return `
+          <article class="project-card surface-card rounded-2xl p-5 sm:p-7 grid lg:grid-cols-12 gap-6 lg:gap-8 items-start min-w-0"
+                   data-highlight="${matchesTech ? 'true' : 'false'}">
+            <!-- Left Meta Column -->
+            <div class="lg:col-span-4 space-y-4 min-w-0">
+              <div class="space-y-1.5">
+                <p class="text-[12px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">${p.category[lang]}</p>
+                <h3 class="text-[21px] sm:text-[24px] font-bold tracking-tight" style="color: var(--text);">${p.title[lang]}</h3>
+              </div>
+
+              <div class="inline-flex items-center gap-2 text-[12px] sm:text-[12.5px] px-3 py-1.5 rounded-full border max-w-full"
+                   style="border-color: ${p.isLiveDot ? 'var(--gold-border)' : 'var(--border-strong)'}; color: ${p.isLiveDot ? 'var(--gold)' : 'var(--text-muted)'}; background: ${p.isLiveDot ? 'var(--gold-soft)' : 'var(--bg-elevated)'};">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background: ${p.isLiveDot ? 'var(--gold)' : 'transparent'}; border: 1.5px solid ${p.isLiveDot ? 'var(--gold)' : 'var(--text-muted)'};"></span>
+                <span class="min-w-0">${p.status[lang]}</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 pt-2 border-t min-w-0" style="border-color: var(--border);">
+                ${p.metrics.map(m => `
+                  <div class="min-w-0">
+                    <p class="text-[18px] sm:text-[20px] font-bold tabular-nums" style="color: var(--text);">${m.num}</p>
+                    <p class="text-[11.5px] leading-snug" style="color: var(--text-muted);">${m.label[lang]}</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <button type="button" data-open-project="${p.id}"
+                class="outline-gold-btn px-4 py-2 rounded-lg text-[13px] font-semibold cursor-pointer inline-flex items-center gap-2 max-w-full">
+                <span>${t.view_details}</span>
+                <svg class="w-3.5 h-3.5 rtl:rotate-180 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+            </div>
+
+            <!-- Right Detail Column -->
+            <div class="lg:col-span-8 space-y-5 min-w-0">
+              <p class="text-[15px] leading-relaxed" style="color: var(--text-secondary);">${p.description[lang]}</p>
+
+              <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[13.5px]" style="color: var(--text-secondary);">
+                ${p.features[lang].map(f => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--gold);"></span>
+                    <span>${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                ${p.stack.map(s => {
+                  const isActive = state.activeTech && s.toLowerCase().includes(state.activeTech.toLowerCase());
+                  return `<span class="tech-badge px-2.5 py-1 rounded-md text-[12px]" data-active="${isActive ? 'true' : 'false'}">${s}</span>`;
+                }).join('')}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-open-project]').forEach(btn => {
+        btn.onclick = () => openProjectModal(btn.dataset.openProject);
+      });
+    }
+
+    /* Before / After Panel */
+    function renderBeforeAfter() {
+      const t = COPY[state.lang];
+      document.getElementById('ba-before').dataset.active = String(state.baMode === 'before');
+      document.getElementById('ba-after').dataset.active = String(state.baMode === 'after');
+      const items = state.baMode === 'before' ? t.ba_before : t.ba_after;
+      const accent = state.baMode === 'before' ? 'var(--warn)' : 'var(--ok)';
+      const bgSoft = state.baMode === 'before' ? 'var(--warn-soft)' : 'var(--ok-soft)';
+
+      document.getElementById('ba-panel').innerHTML = items.map((item, idx) => `
+        <div class="space-y-2">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[12px] font-bold"
+                style="background:${bgSoft}; color:${accent};">0${idx + 1}</span>
+          <h3 class="text-[15.5px] font-semibold" style="color: var(--text);">${item.title}</h3>
+          <p class="text-[13.5px] leading-relaxed" style="color: var(--text-secondary);">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    /* 5-Step Interactive Process */
+    function renderProcessSteps() {
+      const t = COPY[state.lang];
+      document.getElementById('process-steps').innerHTML = t.steps.map((s, idx) => `
+        <button type="button" data-step="${idx}" data-active="${state.activeStep === idx}"
+          class="step-card surface-card rounded-xl p-4 text-start space-y-2.5 cursor-pointer flex flex-col justify-between min-h-[140px]">
+          <span class="step-num inline-flex items-center justify-center w-7 h-7 rounded-md text-[12px] font-bold tabular-nums"
+                style="background: var(--gold-soft); color: var(--gold);">0${idx + 1}</span>
+          <div class="space-y-1">
+            <p class="font-bold text-[14.5px] leading-snug">${s.title}</p>
+            <p class="step-sub text-[12.5px] leading-relaxed" style="color: var(--text-muted);">${s.short}</p>
+          </div>
+        </button>
+      `).join('');
+
+      const active = t.steps[state.activeStep];
+      setText(document.getElementById('step-detail-title'), `0${state.activeStep + 1} — ${active.title}`);
+      setText(document.getElementById('step-detail-body'), active.detail);
+      setText(document.getElementById('step-detail-deliverable'), active.deliverable);
+
+      document.querySelectorAll('[data-step]').forEach(btn => {
+        btn.onclick = () => { state.activeStep = Number(btn.dataset.step); renderProcessSteps(); };
+      });
+    }
+
+    /* Skills Matrix */
+    function renderSkills() {
+      const t = COPY[state.lang];
+      document.getElementById('skills-grid').innerHTML = t.skills.map(g => `
+        <div class="surface-card rounded-2xl p-5 space-y-3.5">
+          <h3 class="text-[14px] font-bold" style="color: var(--gold);">${g.group}</h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${g.items.map(item => `
+              <button type="button" data-skill="${item}" data-active="${state.activeTech === item}"
+                class="tech-badge px-2.5 py-1 rounded-md text-[12.5px] cursor-pointer">
+                ${item}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-skill]').forEach(btn => {
+        btn.onclick = () => {
+          const skill = btn.dataset.skill;
+          state.activeTech = state.activeTech === skill ? null : skill;
+          state.workFilter = 'all';
+          renderSkills();
+          renderWorkFilters();
+          renderProjects();
+          if (state.activeTech) {
+            document.getElementById('work').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        };
+      });
+    }
+
+    /* Project Case Study Modal */
+    function openProjectModal(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      const t = COPY[state.lang];
+      const lang = state.lang;
+
+      setText(document.getElementById('modal-category'), p.category[lang]);
+      setText(document.getElementById('modal-title'), p.title[lang]);
+
+      document.getElementById('modal-body').innerHTML = `
+        <p class="text-[15px] leading-relaxed" style="color: var(--text-secondary);">${p.description[lang]}</p>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="rounded-xl p-4 border space-y-1.5" style="border-color: var(--border); background: var(--bg-elevated);">
+            <p class="text-[12px] font-semibold uppercase tracking-wider" style="color: var(--warn);">${t.problem_label}</p>
+            <p class="text-[13.5px] leading-relaxed" style="color: var(--text-secondary);">${p.problem[lang]}</p>
+          </div>
+          <div class="rounded-xl p-4 border space-y-1.5" style="border-color: var(--gold-border); background: var(--gold-soft);">
+            <p class="text-[12px] font-semibold uppercase tracking-wider" style="color: var(--gold);">${t.solution_label}</p>
+            <p class="text-[13.5px] leading-relaxed" style="color: var(--text);">${p.solution[lang]}</p>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="text-[12.5px] font-semibold uppercase tracking-wider" style="color: var(--gold);">${t.roles_label}</p>
+          <div class="flex flex-wrap gap-2">
+            ${p.roles[lang].map(r => `<span class="px-3 py-1 rounded-full text-[12.5px] border" style="border-color: var(--border-strong); color: var(--text); background: var(--bg-elevated);">${r}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="text-[12.5px] font-semibold uppercase tracking-wider" style="color: var(--gold);">${t.highlights_label}</p>
+          <ul class="grid sm:grid-cols-2 gap-2 text-[13.5px]" style="color: var(--text-secondary);">
+            ${p.features[lang].map(f => `<li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--gold);"></span><span>${f}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="space-y-2.5 pt-2 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="border-color: var(--border);">
+          <div class="flex flex-wrap gap-1.5">
+            ${p.stack.map(s => `<span class="tech-badge px-2.5 py-1 rounded-md text-[12px]">${s}</span>`).join('')}
+          </div>
+          <a href="#contact" id="modal-cta-link" class="gold-btn px-5 py-2.5 rounded-lg text-[13.5px] font-semibold shrink-0 text-center">
+            ${t.modal_cta}
+          </a>
+        </div>
+      `;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('modal-cta-link').onclick = () => closeProjectModal();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* Quick Upwork Brief Builder */
+    function renderBriefBuilder() {
+      const t = COPY[state.lang];
+      const typeSel = document.getElementById('brief-type');
+      const langSel = document.getElementById('brief-lang');
+
+      typeSel.innerHTML = t.brief_types.map(v => `<option value="${v}">${v}</option>`).join('');
+      langSel.innerHTML = t.brief_langs.map(v => `<option value="${v}">${v}</option>`).join('');
+
+      updateBriefPreview();
+      typeSel.onchange = updateBriefPreview;
+      langSel.onchange = updateBriefPreview;
+    }
+
+    function updateBriefPreview() {
+      const typeVal = document.getElementById('brief-type').value;
+      const langVal = document.getElementById('brief-lang').value;
+      const msg = state.lang === 'ar'
+        ? `مرحبًا نادر، أحتاج بناء ${typeVal} بواجهة (${langVal}). هل يمكنك مشاركة عرض قريب والخطوات المقترحة؟`
+        : `Hi Nader, I need a ${typeVal} (${langVal}). Could we schedule a quick walkthrough of your similar work and discuss timeline?`;
+      document.getElementById('brief-preview').textContent = msg;
+    }
+
+    /* =====================================================================
+       EVENT LISTENERS
+    ===================================================================== */
+    document.getElementById('lang-toggle').onclick = () => {
+      state.lang = state.lang === 'en' ? 'ar' : 'en';
+      applyLanguage();
+    };
+
+    document.getElementById('theme-toggle').onclick = () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('theme-icon-sun').classList.toggle('hidden', state.theme === 'dark');
+      document.getElementById('theme-icon-moon').classList.toggle('hidden', state.theme === 'light');
+    };
+
+    document.getElementById('mobile-menu-btn').onclick = () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    };
+    document.querySelectorAll('.mobile-link').forEach(a => {
+      a.onclick = () => document.getElementById('mobile-menu').classList.add('hidden');
+    });
+
+    document.querySelectorAll('[data-demo]').forEach(btn => {
+      btn.onclick = () => { state.demoTab = btn.dataset.demo; renderDemo(); };
+    });
+
+    document.getElementById('ba-before').onclick = () => { state.baMode = 'before'; renderBeforeAfter(); };
+    document.getElementById('ba-after').onclick = () => { state.baMode = 'after'; renderBeforeAfter(); };
+
+    document.getElementById('clear-tech-filter').onclick = () => {
+      state.activeTech = null;
+      renderSkills();
+      renderProjects();
+    };
+
+    document.getElementById('modal-close').onclick = closeProjectModal;
+    document.getElementById('project-modal').onclick = (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    };
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    document.getElementById('copy-brief-btn').onclick = async () => {
+      const text = document.getElementById('brief-preview').textContent;
+      const toast = document.getElementById('copy-toast');
+      try {
+        await navigator.clipboard.writeText(text);
+        toast.textContent = COPY[state.lang].copied_msg;
+      } catch {
+        toast.textContent = text;
+      }
+      setTimeout(() => { toast.textContent = ''; }, 3200);
+    };
+
+    // Initial render (uses inline fallback if opened via file://)
+    applyLanguage();
+
+    // Load live project catalog from projects.json when served over HTTP/HTTPS
+    async function loadProjectsCatalog() {
+      try {
+        const res = await fetch('./projects.json', { cache: 'no-cache' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          PROJECTS = data;
+          renderWorkFilters();
+          renderProjects();
+        }
+      } catch (_) {
+        // Silently keep inline fallback when offline or opened directly from disk
+      }
+    }
+    loadProjectsCatalog();
+  </script>
+</body>
+</html>
