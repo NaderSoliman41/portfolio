@@ -25,3 +25,9 @@ Edit `projects.json` and append/update an entry following the existing schema:
 `index.html` keeps an inline copy of the catalog as a fallback for `file://`; keep it in sync with `projects.json`.
 
 Push to `main` and GitHub Pages updates automatically.
+
+## Two versions, one source
+- **Upwork version:** `https://nadersoliman41.github.io/portfolio/` (this repo). No phone number here, ever.
+- **Contact version (WhatsApp / call):** `https://nadersoliman41.github.io/contact/` (repo `NaderSoliman41/contact`). It loads this page when it opens and only swaps the Upwork button for WhatsApp and call.
+
+So a new project goes in this repo only (`projects.json` plus the inline copy in `index.html`), and both versions show it.
