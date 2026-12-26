@@ -479,17 +479,6 @@
                 <span data-i18n="cta_btn">Hire me on Upwork</span>
                 <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
               </a>
-              <!-- Local-client contact buttons (shown only with ?local in the URL) -->
-              <a id="whatsapp-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" style="display: none;"
-                 class="outline-gold-btn px-5 py-3 rounded-lg text-[14.5px] font-semibold inline-flex items-center gap-2">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.65-4.95A8.5 8.5 0 1 1 8 19.4L3 21Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2L9 9.5Z"/></svg>
-                <span data-i18n="cta_whatsapp">WhatsApp</span>
-              </a>
-              <a id="call-btn" href="tel:+" style="display: none;"
-                 class="outline-gold-btn px-5 py-3 rounded-lg text-[14.5px] font-semibold inline-flex items-center gap-2">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
-                <span data-i18n="cta_call">Call me</span>
-              </a>
             </div>
             <p id="copy-toast" class="text-[13px] font-medium h-5" style="color: var(--ok);"></p>
           </div>
@@ -1194,35 +1183,6 @@
     ===================================================================== */
     function setText(el, str) { if (el) el.textContent = str; }
 
-    /* Local-client mode: ?local in the URL swaps Upwork for WhatsApp / Call */
-    const IS_LOCAL = new URLSearchParams(window.location.search).has('local');
-    const COPY_LOCAL = {
-      en: {
-        nav_upwork: 'Contact',
-        hero_cta_primary: 'Hire me',
-        cta_sub: 'Available for new projects. Based in Egypt (UTC+2), working in Arabic and English.',
-        cta_btn_copy: 'Copy project brief',
-        copied_msg: 'Brief copied — ready to paste into your message!',
-        cta_whatsapp: 'WhatsApp',
-        cta_call: 'Call me',
-      },
-      ar: {
-        nav_upwork: 'تواصل',
-        hero_cta_primary: 'تواصل معايا',
-        cta_sub: 'متاح لمشاريع جديدة. مقيم في مصر (UTC+2) وأعمل بالعربية والإنجليزية.',
-        cta_btn_copy: 'نسخ وصف المشروع',
-        copied_msg: 'تم نسخ الرسالة — جاهزة للصق!',
-        cta_whatsapp: 'واتساب',
-        cta_call: 'اتصل بيا',
-      },
-    };
-    if (IS_LOCAL) {
-      Object.assign(COPY.en, COPY_LOCAL.en);
-      Object.assign(COPY.ar, COPY_LOCAL.ar);
-      document.getElementById('upwork-hire-btn').style.display = 'none';
-      document.getElementById('whatsapp-btn').style.display = '';
-      document.getElementById('call-btn').style.display = '';
-    }
 
     function applyLanguage() {
       const t = COPY[state.lang];
