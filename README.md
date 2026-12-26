@@ -28,6 +28,6 @@ Push to `main` and GitHub Pages updates automatically.
 
 ## Two versions, one source
 - **Upwork version:** `https://nadersoliman41.github.io/portfolio/` (this repo). No phone number here, ever.
-- **Contact version (WhatsApp / call):** `https://nadersoliman41.github.io/contact/` (repo `NaderSoliman41/contact`). It loads this page when it opens and only swaps the Upwork button for WhatsApp and call.
+- **Contact version (WhatsApp / call):** `https://nadersoliman41.github.io/Contact/` (repo `NaderSoliman41/Contact`). It loads this page when it opens and only swaps the Upwork button for WhatsApp and call.
 
 So a new project goes in this repo only (`projects.json` plus the inline copy in `index.html`), and both versions show it.
