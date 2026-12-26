@@ -52,8 +52,16 @@
       "ar": "تم بناء نظام يعمل بدون إنترنت باستخدام Django و React RTL مع نسخ احتياطي آلي مشفّر وسجل تدقيق كامل لكل تعديل و278 اختبارًا آليًا لحماية الحسابات والمستحقات."
     },
     "roles": {
-      "en": ["Owner", "Reception", "Doctors"],
-      "ar": ["المالك", "الاستقبال", "الأطباء"]
+      "en": [
+        "Owner",
+        "Reception",
+        "Doctors"
+      ],
+      "ar": [
+        "المالك",
+        "الاستقبال",
+        "الأطباء"
+      ]
     },
     "features": {
       "en": [
@@ -86,6 +94,146 @@
       "Material UI",
       "Docker",
       "Nginx"
+    ]
+  },
+  {
+    "id": "educore",
+    "type": "shipped",
+    "categoryKey": "education",
+    "isLiveDot": true,
+    "category": {
+      "en": "Training centers",
+      "ar": "مراكز التدريب والتعليم"
+    },
+    "title": {
+      "en": "EduCore: tutoring centre management",
+      "ar": "EduCore: نظام إدارة السناتر التعليمية"
+    },
+    "status": {
+      "en": "Live demo · sample data, no sign-up",
+      "ar": "عرض حي · بيانات وهمية بدون تسجيل"
+    },
+    "liveUrl": "https://educore-demo.nadersoliman41.workers.dev/",
+    "metrics": [
+      {
+        "num": "387+",
+        "label": {
+          "en": "automated tests",
+          "ar": "اختبار آلي"
+        }
+      },
+      {
+        "num": "15",
+        "label": {
+          "en": "modules",
+          "ar": "وحدة في النظام"
+        }
+      },
+      {
+        "num": "5",
+        "label": {
+          "en": "switchable designs",
+          "ar": "تصميمات قابلة للتبديل"
+        }
+      }
+    ],
+    "description": {
+      "en": "A complete Arabic management system for private tutoring centres: students, groups, teachers, attendance, monthly fees, payments, teacher pay and reports. One platform serves many centres, each on its own domain with its own data, plan and design.",
+      "ar": "نظام عربي متكامل لإدارة السناتر التعليمية: الطلاب والمجموعات والمدرسين والحضور والاشتراكات الشهرية والمدفوعات ومرتبات المدرسين والتقارير. منصة واحدة تخدم أكثر من سنتر، لكل سنتر دومين وبيانات وباقة وتصميم خاص به."
+    },
+    "problem": {
+      "en": "Centres tracked fees in notebooks and WhatsApp, lost track of who still owed money from past months, and worked out each teacher's share by hand at the end of the month.",
+      "ar": "كانت السناتر تتابع الاشتراكات في دفاتر وعلى واتساب، ولا تعرف بسهولة من عليه متأخرات من الشهور السابقة، وتحسب نصيب كل مدرس يدويًا في آخر الشهر."
+    },
+    "solution": {
+      "en": "An ASP.NET Core + SQL Server back end with an Angular front end. Every centre's data is isolated at the database level, money rules are enforced by the database itself, every change is audited, and features are switched on per plan.",
+      "ar": "خلفية ASP.NET Core و SQL Server مع واجهة Angular. بيانات كل سنتر معزولة على مستوى قاعدة البيانات، وقواعد الحسابات تفرضها قاعدة البيانات نفسها، وكل تعديل مسجّل، والخصائص تُفعَّل حسب باقة السنتر."
+    },
+    "roles": {
+      "en": [
+        "Manager",
+        "Secretary",
+        "Teacher",
+        "Platform admin"
+      ],
+      "ar": [
+        "المدير",
+        "السكرتارية",
+        "المدرس",
+        "إدارة المنصة"
+      ]
+    },
+    "features": {
+      "en": [
+        "Daily dashboard: today's groups, money collected and what is still owed",
+        "Students and groups, with import and export to Excel",
+        "Attendance by student card, scanned with a camera or typed",
+        "Weekly timetable by teacher, grade and subject, ready to print",
+        "Monthly fees, payments and numbered receipts",
+        "Overdue report by age, with one-tap WhatsApp reminders",
+        "Teacher pay by percentage or per session",
+        "Exams, expenses and net profit",
+        "Staff accounts with roles and a full audit log",
+        "Many centres on one platform, each with its own domain, plan and design"
+      ],
+      "ar": [
+        "لوحة يومية: مجموعات اليوم والمحصّل والمتبقي",
+        "الطلاب والمجموعات مع استيراد وتصدير Excel",
+        "الحضور بكارت الطالب بالكاميرا أو بإدخال الكود",
+        "جدول أسبوعي حسب المدرس والصف والمادة جاهز للطباعة",
+        "الاشتراكات الشهرية والمدفوعات والإيصالات المرقّمة",
+        "تقرير المتأخرات حسب المدة مع تذكير واتساب بضغطة",
+        "مرتبات المدرسين بالنسبة أو بالحصة",
+        "الامتحانات والمصروفات وصافي الربح",
+        "حسابات الموظفين بالصلاحيات وسجل كامل لكل عملية",
+        "أكثر من سنتر على منصة واحدة، لكل سنتر دومين وباقة وتصميم"
+      ]
+    },
+    "screenshots": [
+      {
+        "src": "assets/projects/educore/dashboard.webp",
+        "caption": {
+          "en": "Manager dashboard",
+          "ar": "لوحة المدير"
+        }
+      },
+      {
+        "src": "assets/projects/educore/timetable.webp",
+        "caption": {
+          "en": "Weekly timetable",
+          "ar": "الجدول الأسبوعي"
+        }
+      },
+      {
+        "src": "assets/projects/educore/overdue.webp",
+        "caption": {
+          "en": "Overdue fees by age",
+          "ar": "المتأخرات حسب المدة"
+        }
+      },
+      {
+        "src": "assets/projects/educore/payroll.webp",
+        "caption": {
+          "en": "Teacher payroll",
+          "ar": "مرتبات المدرسين"
+        }
+      },
+      {
+        "src": "assets/projects/educore/students.webp",
+        "caption": {
+          "en": "Students list",
+          "ar": "قائمة الطلاب"
+        }
+      }
+    ],
+    "stack": [
+      "ASP.NET Core",
+      "C#",
+      "Entity Framework Core",
+      "SQL Server",
+      "Angular",
+      "TypeScript",
+      "Arabic RTL"
     ]
   },
   {
@@ -134,8 +282,18 @@
       "ar": "تم تصميم منظومة من 4 تطبيقات متصلة لحظيًا عبر Supabase و PostgreSQL مع حماية ضد تكرار الطلبات عند انقطاع الشبكة وتتبع مباشر وإدارة للعمولات."
     },
     "roles": {
-      "en": ["Customer", "Restaurant", "Driver", "Platform Admin"],
-      "ar": ["العميل", "المطعم", "المندوب", "مدير المنصة"]
+      "en": [
+        "Customer",
+        "Restaurant",
+        "Driver",
+        "Platform Admin"
+      ],
+      "ar": [
+        "العميل",
+        "المطعم",
+        "المندوب",
+        "مدير المنصة"
+      ]
     },
     "features": {
       "en": [
@@ -211,8 +369,14 @@
       "ar": "واجهة عربية سريعة للهاتف مع بحث فوري وتسجيل حضور وتقويم شهري وملخص للإيرادات ورسائل واتساب جاهزة للتجديد بضغطة واحدة."
     },
     "roles": {
-      "en": ["Reception", "Gym Owner"],
-      "ar": ["الاستقبال", "مالك الجيم"]
+      "en": [
+        "Reception",
+        "Gym Owner"
+      ],
+      "ar": [
+        "الاستقبال",
+        "مالك الجيم"
+      ]
     },
     "features": {
       "en": [
@@ -228,80 +392,6 @@
         "تقويم حضور شهري لكل عضو",
         "الاشتراكات القريبة من الانتهاء مع تذكيرات واتساب جاهزة",
         "عرض الإيرادات المحصّلة والمتأخرة والمتوقعة"
-      ]
-    },
-    "stack": [
-      "React",
-      "Tailwind CSS",
-      "Cloudflare Workers",
-      "Arabic RTL / English"
-    ]
-  },
-  {
-    "id": "tutoring",
-    "type": "prototype",
-    "categoryKey": "education",
-    "isLiveDot": false,
-    "category": {
-      "en": "Training centers",
-      "ar": "مراكز التدريب والتعليم"
-    },
-    "title": {
-      "en": "Tutoring center system",
-      "ar": "نظام سنتر تعليمي"
-    },
-    "status": {
-      "en": "Prototype · demo after final polish",
-      "ar": "نموذج أولي · عرض بعد اللمسات النهائية"
-    },
-    "metrics": [
-      {
-        "num": "QR",
-        "label": {
-          "en": "session attendance",
-          "ar": "حضور بالـ QR"
-        }
-      },
-      {
-        "num": "3",
-        "label": {
-          "en": "portal views",
-          "ar": "واجهات منفصلة"
-        }
-      }
-    ],
-    "description": {
-      "en": "An Arabic system for a private tutoring center that tracks students, groups, teachers, attendance and monthly subscriptions, with a separate view for parents.",
-      "ar": "نظام عربي لسنتر تعليمي يتابع الطلاب والمجموعات والمعلمين والحضور والاشتراكات الشهرية مع بوابة منفصلة لأولياء الأمور."
-    },
-    "problem": {
-      "en": "Taking attendance for large student groups took valuable class time, and parents had no easy way to verify attendance or payment status.",
-      "ar": "أخذ حضور المجموعات الكبيرة يستهلك وقت الحصة، ولا توجد طريقة سهلة لولي الأمر لمتابعة الحضور وحالة المصروفات."
-    },
-    "solution": {
-      "en": "Fast QR-based check-in, receipt tracking, printable/Excel monthly reports, dedicated parent view, and modular themes/features toggled per center.",
-      "ar": "حضور سريع برمز QR، متابعة الإيصالات، تقارير شهرية للطباعة وExcel، بوابة لولي الأمر، وإمكانية تفعيل الوحدات والثيمات حسب المركز."
-    },
-    "roles": {
-      "en": ["Manager", "Teacher", "Parent"],
-      "ar": ["الإدارة", "المعلم", "ولي الأمر"]
-    },
-    "features": {
-      "en": [
-        "Students, groups, teachers and subjects",
-        "Attendance per session with QR codes",
-        "Subscriptions, receipts and payment reminders",
-        "Monthly report for print or Excel",
-        "Parent portal",
-        "Manager and teacher logins, switchable modules and themes"
-      ],
-      "ar": [
-        "إدارة الطلاب والمجموعات والمعلمين والمواد",
-        "تسجيل حضور كل حصة برمز QR",
-        "الاشتراكات والإيصالات وتذكيرات الدفع",
-        "تقرير شهري جاهز للطباعة أو التصدير لـ Excel",
-        "بوابة خاصة لولي الأمر",
-        "دخول للإدارة والمعلم مع وحدات وثيمات قابلة للتبديل"
       ]
     },
     "stack": [

@@ -546,6 +546,18 @@
     </div>
   </div>
 
+  <!-- Screenshot Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-6 modal-backdrop" role="dialog" aria-modal="true" aria-label="Screenshot">
+    <figure class="max-w-[1180px] w-full space-y-3">
+      <img id="lightbox-img" class="w-full h-auto max-h-[78vh] object-contain rounded-xl border shadow-2xl" style="border-color: var(--border-strong); background: var(--bg-card);" alt="" />
+      <figcaption class="flex items-center justify-between gap-3 text-[14px] font-medium" style="color: #fff;">
+        <button id="lightbox-prev" type="button" aria-label="Previous screenshot" class="w-10 h-10 rounded-lg border cursor-pointer shrink-0" style="border-color: rgba(255,255,255,.35); color:#fff;">&#8249;</button>
+        <span id="lightbox-caption" class="text-center min-w-0"></span>
+        <button id="lightbox-next" type="button" aria-label="Next screenshot" class="w-10 h-10 rounded-lg border cursor-pointer shrink-0" style="border-color: rgba(255,255,255,.35); color:#fff;">&#8250;</button>
+      </figcaption>
+    </figure>
+  </div>
+
   <script>
     /* =====================================================================
        STATE & BILINGUAL CONTENT (English LTR + Arabic RTL)
@@ -603,6 +615,9 @@
           { id: 'education', label: 'Training Centers' }
         ],
         view_details: 'View case study',
+        live_demo: 'Open live demo',
+        screenshots_label: 'Screenshots',
+        shot_hint: 'Real screens from the live demo. Click to enlarge.',
         highlights_label: 'Key capabilities',
         problem_label: 'The problem before',
         solution_label: 'The system built',
@@ -637,7 +652,7 @@
         skills: [
           {
             group: 'Front end',
-            items: ['React', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS', 'Material UI', 'React Query']
+            items: ['React', 'Angular', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS', 'Material UI', 'React Query']
           },
           {
             group: 'Mobile',
@@ -645,7 +660,7 @@
           },
           {
             group: 'Back end and data',
-            items: ['Django', 'Django REST Framework', 'PostgreSQL', 'Supabase']
+            items: ['ASP.NET Core', 'C#', 'Entity Framework Core', 'SQL Server', 'Django', 'Django REST Framework', 'PostgreSQL', 'Supabase']
           },
           {
             group: 'Delivery',
@@ -702,6 +717,9 @@
           { id: 'education', label: 'مراكز تعليمية' }
         ],
         view_details: 'تفاصيل المشروع',
+        live_demo: 'جرّب العرض الحي',
+        screenshots_label: 'لقطات من النظام',
+        shot_hint: 'شاشات حقيقية من العرض الحي. اضغط للتكبير.',
         highlights_label: 'أبرز المميزات',
         problem_label: 'المشكلة قبل النظام',
         solution_label: 'الحل الذي تم بناؤه',
@@ -736,7 +754,7 @@
         skills: [
           {
             group: 'الواجهة الأمامية',
-            items: ['React', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS', 'Material UI', 'React Query']
+            items: ['React', 'Angular', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS', 'Material UI', 'React Query']
           },
           {
             group: 'تطبيقات الموبايل',
@@ -744,7 +762,7 @@
           },
           {
             group: 'الخلفية والبيانات',
-            items: ['Django', 'Django REST Framework', 'PostgreSQL', 'Supabase']
+            items: ['ASP.NET Core', 'C#', 'Entity Framework Core', 'SQL Server', 'Django', 'Django REST Framework', 'PostgreSQL', 'Supabase']
           },
           {
             group: 'التشغيل والنشر',
@@ -768,187 +786,406 @@
 
     let PROJECTS = [
       {
-        id: 'clinic',
-        type: 'shipped',
-        categoryKey: 'healthcare',
-        isLiveDot: true,
-        category: { en: 'Healthcare', ar: 'الرعاية الصحية' },
-        title: { en: 'Clinic management system', ar: 'نظام إدارة عيادة علاج طبيعي' },
-        status: { en: 'Case study · live walkthrough on request', ar: 'دراسة حالة · عرض مباشر عند الطلب' },
-        metrics: [
-          { num: '278', label: { en: 'automated tests', ar: 'اختبار آلي' } },
-          { num: '17', label: { en: 'screens', ar: 'شاشة' } },
-          { num: '3', label: { en: 'staff roles', ar: 'صلاحيات' } }
+        "id": "clinic",
+        "type": "shipped",
+        "categoryKey": "healthcare",
+        "isLiveDot": true,
+        "category": {
+          "en": "Healthcare",
+          "ar": "الرعاية الصحية"
+        },
+        "title": {
+          "en": "Clinic management system",
+          "ar": "نظام إدارة عيادة علاج طبيعي"
+        },
+        "status": {
+          "en": "Case study · live walkthrough on request",
+          "ar": "دراسة حالة · عرض مباشر عند الطلب"
+        },
+        "metrics": [
+          {
+            "num": "278",
+            "label": {
+              "en": "automated tests",
+              "ar": "اختبار آلي"
+            }
+          },
+          {
+            "num": "17",
+            "label": {
+              "en": "screens",
+              "ar": "شاشة"
+            }
+          },
+          {
+            "num": "3",
+            "label": {
+              "en": "staff roles",
+              "ar": "صلاحيات"
+            }
+          }
         ],
-        description: {
-          en: "A full management system for a private physical-therapy clinic, built for a real client. It replaces paper files and manual payment tracking with one Arabic system for the owner, reception and doctors. It runs on the clinic's own network without internet and can also be hosted online.",
-          ar: 'نظام إدارة متكامل لعيادة علاج طبيعي خاصة مبني لعميل حقيقي. يستبدل الملفات الورقية ومتابعة المدفوعات اليدوية بنظام عربي واحد للمالك والاستقبال والأطباء. يعمل على شبكة العيادة المحلية بدون إنترنت ويمكن استضافته أونلاين.'
+        "description": {
+          "en": "A full management system for a private physical-therapy clinic, built for a real client. It replaces paper files and manual payment tracking with one Arabic system for the owner, reception and doctors. It runs on the clinic's own network without internet and can also be hosted online.",
+          "ar": "نظام إدارة متكامل لعيادة علاج طبيعي خاصة مبني لعميل حقيقي. يستبدل الملفات الورقية ومتابعة المدفوعات اليدوية بنظام عربي واحد للمالك والاستقبال والأطباء. يعمل على شبكة العيادة المحلية بدون إنترنت ويمكن استضافته أونلاين."
         },
-        problem: {
-          en: 'Patient histories, session credits, late payments and doctor commissions were scattered across paper notebooks and spreadsheets — slow to reconcile and vulnerable to mistakes.',
-          ar: 'ملفات المرضى وأرصدة الجلسات والمتأخرات ومستحقات الأطباء كانت موزعة بين دفاتر ورقية وملفات إكسل مما يسبب بطء المراجعة وأخطاء الحسابات.'
+        "problem": {
+          "en": "Patient histories, session credits, late payments and doctor commissions were scattered across paper notebooks and spreadsheets — slow to reconcile and vulnerable to mistakes.",
+          "ar": "ملفات المرضى وأرصدة الجلسات والمتأخرات ومستحقات الأطباء كانت موزعة بين دفاتر ورقية وملفات إكسل مما يسبب بطء المراجعة وأخطاء الحسابات."
         },
-        solution: {
-          en: 'Built an offline-first Django + React RTL platform with encrypted automated backups, full audit trail on every edit, and 278 automated tests protecting all billing and payout logic.',
-          ar: 'تم بناء نظام يعمل بدون إنترنت باستخدام Django و React RTL مع نسخ احتياطي آلي مشفّر وسجل تدقيق كامل لكل تعديل و278 اختبارًا آليًا لحماية الحسابات والمستحقات.'
+        "solution": {
+          "en": "Built an offline-first Django + React RTL platform with encrypted automated backups, full audit trail on every edit, and 278 automated tests protecting all billing and payout logic.",
+          "ar": "تم بناء نظام يعمل بدون إنترنت باستخدام Django و React RTL مع نسخ احتياطي آلي مشفّر وسجل تدقيق كامل لكل تعديل و278 اختبارًا آليًا لحماية الحسابات والمستحقات."
         },
-        roles: { en: ['Owner', 'Reception', 'Doctors'], ar: ['المالك', 'الاستقبال', 'الأطباء'] },
-        features: {
-          en: [
-            'Patient files and assessments',
-            'Session booking',
-            'Subscription packages and session credits',
-            'Payments, late fees and doctor payouts',
-            'Owner dashboard with daily and monthly figures',
-            'Audit log of every change',
-            'Encrypted automatic backups',
-            'Offline install for the clinic laptop'
+        "roles": {
+          "en": [
+            "Owner",
+            "Reception",
+            "Doctors"
           ],
-          ar: [
-            'ملفات المرضى والتقييمات الطبية',
-            'حجز وجدولة الجلسات',
-            'باقات الاشتراك ورصيد الجلسات',
-            'المدفوعات وغرامات التأخير ومستحقات الأطباء',
-            'لوحة المالك بالأرقام اليومية والشهرية',
-            'سجل تدقيق لكل تعديل داخل النظام',
-            'نسخ احتياطي آلي مشفّر',
-            'تثبيت محلي على لابتوب العيادة بدون إنترنت'
+          "ar": [
+            "المالك",
+            "الاستقبال",
+            "الأطباء"
           ]
         },
-        stack: ['Django', 'Django REST Framework', 'PostgreSQL', 'React', 'TypeScript', 'Material UI', 'Docker', 'Nginx']
+        "features": {
+          "en": [
+            "Patient files and assessments",
+            "Session booking",
+            "Subscription packages and session credits",
+            "Payments, late fees and doctor payouts",
+            "Owner dashboard with daily and monthly figures",
+            "Audit log of every change",
+            "Encrypted automatic backups",
+            "Offline install for the clinic laptop"
+          ],
+          "ar": [
+            "ملفات المرضى والتقييمات الطبية",
+            "حجز وجدولة الجلسات",
+            "باقات الاشتراك ورصيد الجلسات",
+            "المدفوعات وغرامات التأخير ومستحقات الأطباء",
+            "لوحة المالك بالأرقام اليومية والشهرية",
+            "سجل تدقيق لكل تعديل داخل النظام",
+            "نسخ احتياطي آلي مشفّر",
+            "تثبيت محلي على لابتوب العيادة بدون إنترنت"
+          ]
+        },
+        "stack": [
+          "Django",
+          "Django REST Framework",
+          "PostgreSQL",
+          "React",
+          "TypeScript",
+          "Material UI",
+          "Docker",
+          "Nginx"
+        ]
       },
       {
-        id: 'bagour',
-        type: 'shipped',
-        categoryKey: 'food',
-        isLiveDot: true,
-        category: { en: 'Restaurants and delivery', ar: 'المطاعم والتوصيل' },
-        title: { en: 'Bagour food ordering platform', ar: 'منصة طلب الطعام — الباجور' },
-        status: { en: 'Case study · live demo coming', ar: 'دراسة حالة · عرض حي قريبًا' },
-        metrics: [
-          { num: '4', label: { en: 'connected apps', ar: 'تطبيقات متصلة' } },
-          { num: '2', label: { en: 'ways to order', ar: 'طرق للطلب' } }
+        "id": "educore",
+        "type": "shipped",
+        "categoryKey": "education",
+        "isLiveDot": true,
+        "category": {
+          "en": "Training centers",
+          "ar": "مراكز التدريب والتعليم"
+        },
+        "title": {
+          "en": "EduCore: tutoring centre management",
+          "ar": "EduCore: نظام إدارة السناتر التعليمية"
+        },
+        "status": {
+          "en": "Live demo · sample data, no sign-up",
+          "ar": "عرض حي · بيانات وهمية بدون تسجيل"
+        },
+        "liveUrl": "https://educore-demo.nadersoliman41.workers.dev/",
+        "metrics": [
+          {
+            "num": "387+",
+            "label": {
+              "en": "automated tests",
+              "ar": "اختبار آلي"
+            }
+          },
+          {
+            "num": "15",
+            "label": {
+              "en": "modules",
+              "ar": "وحدة في النظام"
+            }
+          },
+          {
+            "num": "5",
+            "label": {
+              "en": "switchable designs",
+              "ar": "تصميمات قابلة للتبديل"
+            }
+          }
         ],
-        description: {
-          en: 'A multi-restaurant ordering platform for one city: a customer mobile app plus separate dashboards for restaurants, drivers and the platform admin, all sharing one live database.',
-          ar: 'منصة طلب طعام متعددة المطاعم لمدينة واحدة: تطبيق موبايل للعميل بالإضافة إلى لوحات تحكم منفصلة للمطاعم والمندوبين وإدارة المنصة — جميعها متصلة بقاعدة بيانات حية واحدة.'
+        "description": {
+          "en": "A complete Arabic management system for private tutoring centres: students, groups, teachers, attendance, monthly fees, payments, teacher pay and reports. One platform serves many centres, each on its own domain with its own data, plan and design.",
+          "ar": "نظام عربي متكامل لإدارة السناتر التعليمية: الطلاب والمجموعات والمدرسين والحضور والاشتراكات الشهرية والمدفوعات ومرتبات المدرسين والتقارير. منصة واحدة تخدم أكثر من سنتر، لكل سنتر دومين وبيانات وباقة وتصميم خاص به."
         },
-        problem: {
-          en: 'Local restaurants relied on phone calls and chat messages, causing missed orders, duplicate submissions on weak mobile networks, and unclear delivery status.',
-          ar: 'المطاعم المحلية كانت تعتمد على المكالمات ورسائل الدردشة، مما يؤدي لضياع الطلبات وتكرارها عند ضعف الشبكة وعدم وضوح حالة التوصيل.'
+        "problem": {
+          "en": "Centres tracked fees in notebooks and WhatsApp, lost track of who still owed money from past months, and worked out each teacher's share by hand at the end of the month.",
+          "ar": "كانت السناتر تتابع الاشتراكات في دفاتر وعلى واتساب، ولا تعرف بسهولة من عليه متأخرات من الشهور السابقة، وتحسب نصيب كل مدرس يدويًا في آخر الشهر."
         },
-        solution: {
-          en: 'Designed a 4-app real-time ecosystem powered by Supabase + PostgreSQL with idempotent order protection, branch-aware pickup, driver assignment and commission tracking.',
-          ar: 'تم تصميم منظومة من 4 تطبيقات متصلة لحظيًا عبر Supabase و PostgreSQL مع حماية ضد تكرار الطلبات عند انقطاع الشبكة وتتبع مباشر وإدارة للعمولات.'
+        "solution": {
+          "en": "An ASP.NET Core + SQL Server back end with an Angular front end. Every centre's data is isolated at the database level, money rules are enforced by the database itself, every change is audited, and features are switched on per plan.",
+          "ar": "خلفية ASP.NET Core و SQL Server مع واجهة Angular. بيانات كل سنتر معزولة على مستوى قاعدة البيانات، وقواعد الحسابات تفرضها قاعدة البيانات نفسها، وكل تعديل مسجّل، والخصائص تُفعَّل حسب باقة السنتر."
         },
-        roles: { en: ['Customer', 'Restaurant', 'Driver', 'Platform Admin'], ar: ['العميل', 'المطعم', 'المندوب', 'مدير المنصة'] },
-        features: {
-          en: [
-            'Delivery or pickup, with the pickup branch chosen in the app',
-            'Restaurant menus, offers and featured picks',
-            'Live order tracking',
-            'Driver assignment and delivery status',
-            'Protection against duplicate orders and duplicate charges when the network drops',
-            'Admin control over restaurants and commissions'
+        "roles": {
+          "en": [
+            "Manager",
+            "Secretary",
+            "Teacher",
+            "Platform admin"
           ],
-          ar: [
-            'توصيل أو استلام من الفرع مع اختيار الفرع من التطبيق',
-            'قوائم الطعام والعروض والمطاعم المميزة',
-            'تتبع مباشر لحالة الطلب',
-            'تعيين المندوبين ومتابعة حالة التوصيل',
-            'حماية ضد تكرار الطلبات والخصم عند ضعف الشبكة',
-            'تحكم الإدارة في المطاعم والعمولات'
+          "ar": [
+            "المدير",
+            "السكرتارية",
+            "المدرس",
+            "إدارة المنصة"
           ]
         },
-        stack: ['React Native', 'Expo', 'Next.js', 'React', 'Supabase', 'PostgreSQL', 'Cloudflare Workers']
+        "features": {
+          "en": [
+            "Daily dashboard: today's groups, money collected and what is still owed",
+            "Students and groups, with import and export to Excel",
+            "Attendance by student card, scanned with a camera or typed",
+            "Weekly timetable by teacher, grade and subject, ready to print",
+            "Monthly fees, payments and numbered receipts",
+            "Overdue report by age, with one-tap WhatsApp reminders",
+            "Teacher pay by percentage or per session",
+            "Exams, expenses and net profit",
+            "Staff accounts with roles and a full audit log",
+            "Many centres on one platform, each with its own domain, plan and design"
+          ],
+          "ar": [
+            "لوحة يومية: مجموعات اليوم والمحصّل والمتبقي",
+            "الطلاب والمجموعات مع استيراد وتصدير Excel",
+            "الحضور بكارت الطالب بالكاميرا أو بإدخال الكود",
+            "جدول أسبوعي حسب المدرس والصف والمادة جاهز للطباعة",
+            "الاشتراكات الشهرية والمدفوعات والإيصالات المرقّمة",
+            "تقرير المتأخرات حسب المدة مع تذكير واتساب بضغطة",
+            "مرتبات المدرسين بالنسبة أو بالحصة",
+            "الامتحانات والمصروفات وصافي الربح",
+            "حسابات الموظفين بالصلاحيات وسجل كامل لكل عملية",
+            "أكثر من سنتر على منصة واحدة، لكل سنتر دومين وباقة وتصميم"
+          ]
+        },
+        "screenshots": [
+          {
+            "src": "assets/projects/educore/dashboard.webp",
+            "caption": {
+              "en": "Manager dashboard",
+              "ar": "لوحة المدير"
+            }
+          },
+          {
+            "src": "assets/projects/educore/timetable.webp",
+            "caption": {
+              "en": "Weekly timetable",
+              "ar": "الجدول الأسبوعي"
+            }
+          },
+          {
+            "src": "assets/projects/educore/overdue.webp",
+            "caption": {
+              "en": "Overdue fees by age",
+              "ar": "المتأخرات حسب المدة"
+            }
+          },
+          {
+            "src": "assets/projects/educore/payroll.webp",
+            "caption": {
+              "en": "Teacher payroll",
+              "ar": "مرتبات المدرسين"
+            }
+          },
+          {
+            "src": "assets/projects/educore/students.webp",
+            "caption": {
+              "en": "Students list",
+              "ar": "قائمة الطلاب"
+            }
+          }
+        ],
+        "stack": [
+          "ASP.NET Core",
+          "C#",
+          "Entity Framework Core",
+          "SQL Server",
+          "Angular",
+          "TypeScript",
+          "Arabic RTL"
+        ]
       },
       {
-        id: 'gym',
-        type: 'prototype',
-        categoryKey: 'gym',
-        isLiveDot: false,
-        category: { en: 'Gyms', ar: 'الأندية الرياضية' },
-        title: { en: 'Gym front-desk app', ar: 'تطبيق استقبال الجيم' },
-        status: { en: 'Prototype · demo after final polish', ar: 'نموذج أولي · عرض بعد اللمسات النهائية' },
-        metrics: [
-          { num: '1-tap', label: { en: 'check-in flow', ar: 'تسجيل حضور فوري' } },
-          { num: 'WA', label: { en: 'ready reminders', ar: 'تذكير واتساب جاهز' } }
+        "id": "bagour",
+        "type": "shipped",
+        "categoryKey": "food",
+        "isLiveDot": true,
+        "category": {
+          "en": "Restaurants and delivery",
+          "ar": "المطاعم والتوصيل"
+        },
+        "title": {
+          "en": "Bagour food ordering platform",
+          "ar": "منصة طلب الطعام — الباجور"
+        },
+        "status": {
+          "en": "Case study · live demo coming",
+          "ar": "دراسة حالة · عرض حي قريبًا"
+        },
+        "metrics": [
+          {
+            "num": "4",
+            "label": {
+              "en": "connected apps",
+              "ar": "تطبيقات متصلة"
+            }
+          },
+          {
+            "num": "2",
+            "label": {
+              "en": "ways to order",
+              "ar": "طرق للطلب"
+            }
+          }
         ],
-        description: {
-          en: 'An Arabic front-desk tool for a gym: check members in, see who is about to expire and send renewal reminders. Built mobile-first for the reception phone or tablet.',
-          ar: 'أداة عربية لاستقبال الجيم: تسجيل حضور الأعضاء، معرفة الاشتراكات التي أوشكت على الانتهاء، وإرسال تذكيرات التجديد. مصممة أولًا للهاتف والتابلت.'
+        "description": {
+          "en": "A multi-restaurant ordering platform for one city: a customer mobile app plus separate dashboards for restaurants, drivers and the platform admin, all sharing one live database.",
+          "ar": "منصة طلب طعام متعددة المطاعم لمدينة واحدة: تطبيق موبايل للعميل بالإضافة إلى لوحات تحكم منفصلة للمطاعم والمندوبين وإدارة المنصة — جميعها متصلة بقاعدة بيانات حية واحدة."
         },
-        problem: {
-          en: 'Reception staff struggled to catch expiring memberships on busy evenings and manually typed renewal messages every week.',
-          ar: 'موظفو الاستقبال يواجهون صعوبة في متابعة الاشتراكات المنتهية وقت الذروة ويكتبون رسائل التذكير يدويًا كل أسبوع.'
+        "problem": {
+          "en": "Local restaurants relied on phone calls and chat messages, causing missed orders, duplicate submissions on weak mobile networks, and unclear delivery status.",
+          "ar": "المطاعم المحلية كانت تعتمد على المكالمات ورسائل الدردشة، مما يؤدي لضياع الطلبات وتكرارها عند ضعف الشبكة وعدم وضوح حالة التوصيل."
         },
-        solution: {
-          en: 'A snappy mobile-first RTL interface with instant member lookup, visual monthly attendance calendar, revenue breakdown and one-click prepared WhatsApp reminders.',
-          ar: 'واجهة عربية سريعة للهاتف مع بحث فوري وتسجيل حضور وتقويم شهري وملخص للإيرادات ورسائل واتساب جاهزة للتجديد بضغطة واحدة.'
+        "solution": {
+          "en": "Designed a 4-app real-time ecosystem powered by Supabase + PostgreSQL with idempotent order protection, branch-aware pickup, driver assignment and commission tracking.",
+          "ar": "تم تصميم منظومة من 4 تطبيقات متصلة لحظيًا عبر Supabase و PostgreSQL مع حماية ضد تكرار الطلبات عند انقطاع الشبكة وتتبع مباشر وإدارة للعمولات."
         },
-        roles: { en: ['Reception', 'Gym Owner'], ar: ['الاستقبال', 'مالك الجيم'] },
-        features: {
-          en: [
-            'Quick check-in and member search',
-            'Packages and single sessions',
-            'Monthly attendance calendar per member',
-            'Expiring memberships with prepared WhatsApp reminders',
-            'Collected, late and expected income'
+        "roles": {
+          "en": [
+            "Customer",
+            "Restaurant",
+            "Driver",
+            "Platform Admin"
           ],
-          ar: [
-            'تسجيل حضور سريع وبحث عن الأعضاء',
-            'دعم الباقات والحصص الفردية',
-            'تقويم حضور شهري لكل عضو',
-            'الاشتراكات القريبة من الانتهاء مع تذكيرات واتساب جاهزة',
-            'عرض الإيرادات المحصّلة والمتأخرة والمتوقعة'
+          "ar": [
+            "العميل",
+            "المطعم",
+            "المندوب",
+            "مدير المنصة"
           ]
         },
-        stack: ['React', 'Tailwind CSS', 'Cloudflare Workers', 'Arabic RTL / English']
+        "features": {
+          "en": [
+            "Delivery or pickup, with the pickup branch chosen in the app",
+            "Restaurant menus, offers and featured picks",
+            "Live order tracking",
+            "Driver assignment and delivery status",
+            "Protection against duplicate orders and duplicate charges when the network drops",
+            "Admin control over restaurants and commissions"
+          ],
+          "ar": [
+            "توصيل أو استلام من الفرع مع اختيار الفرع من التطبيق",
+            "قوائم الطعام والعروض والمطاعم المميزة",
+            "تتبع مباشر لحالة الطلب",
+            "تعيين المندوبين ومتابعة حالة التوصيل",
+            "حماية ضد تكرار الطلبات والخصم عند ضعف الشبكة",
+            "تحكم الإدارة في المطاعم والعمولات"
+          ]
+        },
+        "stack": [
+          "React Native",
+          "Expo",
+          "Next.js",
+          "React",
+          "Supabase",
+          "PostgreSQL",
+          "Cloudflare Workers"
+        ]
       },
       {
-        id: 'tutoring',
-        type: 'prototype',
-        categoryKey: 'education',
-        isLiveDot: false,
-        category: { en: 'Training centers', ar: 'مراكز التدريب والتعليم' },
-        title: { en: 'Tutoring center system', ar: 'نظام سنتر تعليمي' },
-        status: { en: 'Prototype · demo after final polish', ar: 'نموذج أولي · عرض بعد اللمسات النهائية' },
-        metrics: [
-          { num: 'QR', label: { en: 'session attendance', ar: 'حضور بالـ QR' } },
-          { num: '3', label: { en: 'portal views', ar: 'واجهات منفصلة' } }
+        "id": "gym",
+        "type": "prototype",
+        "categoryKey": "gym",
+        "isLiveDot": false,
+        "category": {
+          "en": "Gyms",
+          "ar": "الأندية الرياضية"
+        },
+        "title": {
+          "en": "Gym front-desk app",
+          "ar": "تطبيق استقبال الجيم"
+        },
+        "status": {
+          "en": "Prototype · demo after final polish",
+          "ar": "نموذج أولي · عرض بعد اللمسات النهائية"
+        },
+        "metrics": [
+          {
+            "num": "1-tap",
+            "label": {
+              "en": "check-in flow",
+              "ar": "تسجيل حضور فوري"
+            }
+          },
+          {
+            "num": "WA",
+            "label": {
+              "en": "ready reminders",
+              "ar": "تذكير واتساب جاهز"
+            }
+          }
         ],
-        description: {
-          en: 'An Arabic system for a private tutoring center that tracks students, groups, teachers, attendance and monthly subscriptions, with a separate view for parents.',
-          ar: 'نظام عربي لسنتر تعليمي يتابع الطلاب والمجموعات والمعلمين والحضور والاشتراكات الشهرية مع بوابة منفصلة لأولياء الأمور.'
+        "description": {
+          "en": "An Arabic front-desk tool for a gym: check members in, see who is about to expire and send renewal reminders. Built mobile-first for the reception phone or tablet.",
+          "ar": "أداة عربية لاستقبال الجيم: تسجيل حضور الأعضاء، معرفة الاشتراكات التي أوشكت على الانتهاء، وإرسال تذكيرات التجديد. مصممة أولًا للهاتف والتابلت."
         },
-        problem: {
-          en: 'Taking attendance for large student groups took valuable class time, and parents had no easy way to verify attendance or payment status.',
-          ar: 'أخذ حضور المجموعات الكبيرة يستهلك وقت الحصة، ولا توجد طريقة سهلة لولي الأمر لمتابعة الحضور وحالة المصروفات.'
+        "problem": {
+          "en": "Reception staff struggled to catch expiring memberships on busy evenings and manually typed renewal messages every week.",
+          "ar": "موظفو الاستقبال يواجهون صعوبة في متابعة الاشتراكات المنتهية وقت الذروة ويكتبون رسائل التذكير يدويًا كل أسبوع."
         },
-        solution: {
-          en: 'Fast QR-based check-in, receipt tracking, printable/Excel monthly reports, dedicated parent view, and modular themes/features toggled per center.',
-          ar: 'حضور سريع برمز QR، متابعة الإيصالات، تقارير شهرية للطباعة وExcel، بوابة لولي الأمر، وإمكانية تفعيل الوحدات والثيمات حسب المركز.'
+        "solution": {
+          "en": "A snappy mobile-first RTL interface with instant member lookup, visual monthly attendance calendar, revenue breakdown and one-click prepared WhatsApp reminders.",
+          "ar": "واجهة عربية سريعة للهاتف مع بحث فوري وتسجيل حضور وتقويم شهري وملخص للإيرادات ورسائل واتساب جاهزة للتجديد بضغطة واحدة."
         },
-        roles: { en: ['Manager', 'Teacher', 'Parent'], ar: ['الإدارة', 'المعلم', 'ولي الأمر'] },
-        features: {
-          en: [
-            'Students, groups, teachers and subjects',
-            'Attendance per session with QR codes',
-            'Subscriptions, receipts and payment reminders',
-            'Monthly report for print or Excel',
-            'Parent portal',
-            'Manager and teacher logins, switchable modules and themes'
+        "roles": {
+          "en": [
+            "Reception",
+            "Gym Owner"
           ],
-          ar: [
-            'إدارة الطلاب والمجموعات والمعلمين والمواد',
-            'تسجيل حضور كل حصة برمز QR',
-            'الاشتراكات والإيصالات وتذكيرات الدفع',
-            'تقرير شهري جاهز للطباعة أو التصدير لـ Excel',
-            'بوابة خاصة لولي الأمر',
-            'دخول للإدارة والمعلم مع وحدات وثيمات قابلة للتبديل'
+          "ar": [
+            "الاستقبال",
+            "مالك الجيم"
           ]
         },
-        stack: ['React', 'Tailwind CSS', 'Cloudflare Workers', 'Arabic RTL / English']
+        "features": {
+          "en": [
+            "Quick check-in and member search",
+            "Packages and single sessions",
+            "Monthly attendance calendar per member",
+            "Expiring memberships with prepared WhatsApp reminders",
+            "Collected, late and expected income"
+          ],
+          "ar": [
+            "تسجيل حضور سريع وبحث عن الأعضاء",
+            "دعم الباقات والحصص الفردية",
+            "تقويم حضور شهري لكل عضو",
+            "الاشتراكات القريبة من الانتهاء مع تذكيرات واتساب جاهزة",
+            "عرض الإيرادات المحصّلة والمتأخرة والمتوقعة"
+          ]
+        },
+        "stack": [
+          "React",
+          "Tailwind CSS",
+          "Cloudflare Workers",
+          "Arabic RTL / English"
+        ]
       }
     ];
 
@@ -1360,10 +1597,17 @@
                 <span>${t.view_details}</span>
                 <svg class="w-3.5 h-3.5 rtl:rotate-180 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
               </button>
+              ${p.liveUrl ? `
+              <a href="${p.liveUrl}" target="_blank" rel="noopener"
+                class="gold-btn px-4 py-2 rounded-lg text-[13px] font-semibold inline-flex items-center gap-2 max-w-full">
+                <span>${t.live_demo}</span>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+              </a>` : ''}
             </div>
 
             <!-- Right Detail Column -->
             <div class="lg:col-span-8 space-y-5 min-w-0">
+              ${renderShotStrip(p, lang)}
               <p class="text-[15px] leading-relaxed" style="color: var(--text-secondary);">${p.description[lang]}</p>
 
               <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[13.5px]" style="color: var(--text-secondary);">
@@ -1389,6 +1633,7 @@
       document.querySelectorAll('[data-open-project]').forEach(btn => {
         btn.onclick = () => openProjectModal(btn.dataset.openProject);
       });
+      wireShotButtons(document.getElementById('projects-container'));
     }
 
     /* Before / After Panel */
@@ -1467,6 +1712,76 @@
       });
     }
 
+    /* Screenshot strip + lightbox */
+    const lightboxState = { shots: [], index: 0 };
+
+    function renderShotStrip(p, lang) {
+      if (!Array.isArray(p.screenshots) || p.screenshots.length === 0) return '';
+      const t = COPY[lang];
+      const [first, ...rest] = p.screenshots;
+      return `
+        <div class="space-y-2 min-w-0">
+          <button type="button" data-shot-project="${p.id}" data-shot-index="0"
+            class="shot-btn block w-full rounded-xl overflow-hidden border cursor-zoom-in"
+            style="border-color: var(--border-strong); background: var(--bg-elevated);">
+            <img src="${first.src}" alt="${first.caption[lang]}" loading="lazy" width="1280" height="800" class="w-full h-auto block" />
+          </button>
+          <div class="grid grid-cols-4 gap-2">
+            ${rest.map((s, i) => `
+              <button type="button" data-shot-project="${p.id}" data-shot-index="${i + 1}" title="${s.caption[lang]}"
+                class="shot-btn block rounded-lg overflow-hidden border cursor-zoom-in"
+                style="border-color: var(--border); background: var(--bg-elevated);">
+                <img src="${s.src}" alt="${s.caption[lang]}" loading="lazy" width="1280" height="800" class="w-full h-auto block" />
+              </button>
+            `).join('')}
+          </div>
+          <p class="text-[12px]" style="color: var(--text-muted);">${t.shot_hint}</p>
+        </div>
+      `;
+    }
+
+    function wireShotButtons(root) {
+      if (!root) return;
+      root.querySelectorAll('[data-shot-project]').forEach(btn => {
+        btn.onclick = () => {
+          const p = PROJECTS.find(x => x.id === btn.dataset.shotProject);
+          if (p) openLightbox(p.screenshots, Number(btn.dataset.shotIndex));
+        };
+      });
+    }
+
+    function showLightboxShot() {
+      const s = lightboxState.shots[lightboxState.index];
+      if (!s) return;
+      const img = document.getElementById('lightbox-img');
+      img.src = s.src;
+      img.alt = s.caption[state.lang];
+      setText(document.getElementById('lightbox-caption'),
+        `${s.caption[state.lang]} · ${lightboxState.index + 1} / ${lightboxState.shots.length}`);
+    }
+
+    function openLightbox(shots, index) {
+      lightboxState.shots = shots;
+      lightboxState.index = index;
+      showLightboxShot();
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    function stepLightbox(delta) {
+      const n = lightboxState.shots.length;
+      if (!n) return;
+      lightboxState.index = (lightboxState.index + delta + n) % n;
+      showLightboxShot();
+    }
+
     /* Project Case Study Modal */
     function openProjectModal(id) {
       const p = PROJECTS.find(x => x.id === id);
@@ -1478,6 +1793,7 @@
       setText(document.getElementById('modal-title'), p.title[lang]);
 
       document.getElementById('modal-body').innerHTML = `
+        ${renderShotStrip(p, lang)}
         <p class="text-[15px] leading-relaxed" style="color: var(--text-secondary);">${p.description[lang]}</p>
 
         <div class="grid sm:grid-cols-2 gap-4">
@@ -1509,9 +1825,12 @@
           <div class="flex flex-wrap gap-1.5">
             ${p.stack.map(s => `<span class="tech-badge px-2.5 py-1 rounded-md text-[12px]">${s}</span>`).join('')}
           </div>
-          <a href="#contact" id="modal-cta-link" class="gold-btn px-5 py-2.5 rounded-lg text-[13.5px] font-semibold shrink-0 text-center">
-            ${t.modal_cta}
-          </a>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener" class="outline-gold-btn px-5 py-2.5 rounded-lg text-[13.5px] font-semibold text-center">${t.live_demo}</a>` : ''}
+            <a href="#contact" id="modal-cta-link" class="gold-btn px-5 py-2.5 rounded-lg text-[13.5px] font-semibold text-center">
+              ${t.modal_cta}
+            </a>
+          </div>
         </div>
       `;
 
@@ -1519,6 +1838,7 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.getElementById('modal-cta-link').onclick = () => closeProjectModal();
+      wireShotButtons(document.getElementById('modal-body'));
     }
 
     function closeProjectModal() {
@@ -1589,7 +1909,19 @@
     document.getElementById('project-modal').onclick = (e) => {
       if (e.target.id === 'project-modal') closeProjectModal();
     };
+    document.getElementById('lightbox').onclick = (e) => {
+      if (e.target.id === 'lightbox' || e.target.tagName === 'FIGURE') closeLightbox();
+    };
+    document.getElementById('lightbox-prev').onclick = (e) => { e.stopPropagation(); stepLightbox(-1); };
+    document.getElementById('lightbox-next').onclick = (e) => { e.stopPropagation(); stepLightbox(1); };
+
     document.addEventListener('keydown', (e) => {
+      const lbOpen = !document.getElementById('lightbox').classList.contains('hidden');
+      if (lbOpen) {
+        if (e.key === 'Escape') { closeLightbox(); return; }
+        if (e.key === 'ArrowRight') { stepLightbox(state.lang === 'ar' ? -1 : 1); return; }
+        if (e.key === 'ArrowLeft') { stepLightbox(state.lang === 'ar' ? 1 : -1); return; }
+      }
       if (e.key === 'Escape') closeProjectModal();
     });
 

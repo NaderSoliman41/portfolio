@@ -19,5 +19,9 @@ Edit `projects.json` and append/update an entry following the existing schema:
 - `roles` (`{ en: [...], ar: [...] }`)
 - `features` (`{ en: [...], ar: [...] }`)
 - `stack` (array of technology names)
+- optional `liveUrl` (public demo link, shown as an "Open live demo" button)
+- optional `screenshots` (array of `{ src, caption: { en, ar } }`; images live in `assets/projects/<id>/`, 1280×800 WebP). The first one is shown large on the card, the rest as thumbnails, and all open in a lightbox.
+
+`index.html` keeps an inline copy of the catalog as a fallback for `file://`; keep it in sync with `projects.json`.
 
 Push to `main` and GitHub Pages updates automatically.
