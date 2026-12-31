@@ -1,1921 +1,464 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nader Soliman — Full-Stack Business Systems Developer</title>
-  <meta name="description" content="Full-stack developer building Arabic RTL and English management systems, dashboards, and ordering apps for clinics, restaurants, gyms, and tutoring centers." />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    /* Signature Brand Palette — Deep Forest Teal & Warm Brass Gold (Default Dark) + Warm Cream (Light) */
-    :root {
-      --bg: #071718;
-      --bg-elevated: #0b2022;
-      --bg-card: #0d2426;
-      --bg-card-hover: #102d30;
-      --bg-glass: rgba(7, 23, 24, 0.84);
-      --border: #193638;
-      --border-strong: #264d50;
-      --gold: #cfA564;
-      --gold-bright: #e0ba7d;
-      --gold-soft: rgba(207, 165, 100, 0.12);
-      --gold-border: rgba(207, 165, 100, 0.36);
-      --gold-text: #091718;
-      --text: #f3f2ed;
-      --text-secondary: #bcc8c5;
-      --text-muted: #7f9491;
-      --sage: #7f9b92;
-      --sage-soft: rgba(127, 155, 146, 0.14);
-      --ok: #58c28b;
-      --ok-soft: rgba(88, 194, 139, 0.14);
-      --warn: #e2a452;
-      --warn-soft: rgba(226, 164, 82, 0.14);
-      --mockup-canvas: #f5f1e8;
-      --mockup-card: #ffffff;
-      --mockup-text: #162828;
-      --mockup-muted: #627572;
-      --mockup-border: #e4ded1;
-      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.48);
-      --shadow-gold: 0 12px 30px rgba(207, 165, 100, 0.18);
-    }
-
-    html[data-theme="light"] {
-      --bg: #f6f3ec;
-      --bg-elevated: #ece7dc;
-      --bg-card: #ffffff;
-      --bg-card-hover: #fbf9f4;
-      --bg-glass: rgba(246, 243, 236, 0.88);
-      --border: #ddd6c7;
-      --border-strong: #c8beaa;
-      --gold: #a67833;
-      --gold-bright: #8f6526;
-      --gold-soft: rgba(166, 120, 51, 0.10);
-      --gold-border: rgba(166, 120, 51, 0.35);
-      --gold-text: #ffffff;
-      --text: #102526;
-      --text-secondary: #374e4d;
-      --text-muted: #647876;
-      --sage: #5c7d73;
-      --sage-soft: rgba(92, 125, 115, 0.12);
-      --ok: #1f8a57;
-      --ok-soft: rgba(31, 138, 87, 0.11);
-      --warn: #b8731a;
-      --warn-soft: rgba(184, 115, 26, 0.12);
-      --mockup-canvas: #f3eee4;
-      --mockup-card: #ffffff;
-      --mockup-text: #162828;
-      --mockup-muted: #627572;
-      --mockup-border: #dfd8ca;
-      --shadow-lg: 0 24px 54px rgba(16, 37, 38, 0.14);
-      --shadow-gold: 0 12px 26px rgba(166, 120, 51, 0.18);
-    }
-
-    * { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg);
-      overflow-x: hidden;
-      max-width: 100%;
-    }
-    body {
-      margin: 0;
-      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      max-width: 100%;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-    main, section, header, footer {
-      max-width: 100%;
-      overflow-x: clip;
-    }
-    html[dir="rtl"] h1,
-    html[dir="rtl"] h2,
-    html[dir="rtl"] h3 {
-      line-height: 1.32;
-      letter-spacing: 0;
-    }
-    p, li, span, a, h1, h2, h3, button {
-      overflow-wrap: break-word;
-    }
-
-    /* Subtle architectural noise / radial depth without grid lines */
-    .hero-glow {
-      background:
-        radial-gradient(ellipse 65% 50% at 80% 15%, rgba(207, 165, 100, 0.09), transparent 70%),
-        radial-gradient(ellipse 55% 45% at 15% 60%, rgba(45, 106, 104, 0.14), transparent 70%);
-    }
-    html[data-theme="light"] .hero-glow {
-      background:
-        radial-gradient(ellipse 65% 50% at 80% 15%, rgba(166, 120, 51, 0.08), transparent 70%),
-        radial-gradient(ellipse 55% 45% at 15% 60%, rgba(92, 125, 115, 0.10), transparent 70%);
-    }
-
-    .surface-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .surface-card:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-card-hover);
-    }
-
-    .gold-btn {
-      background: var(--gold);
-      color: var(--gold-text);
-      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
-    }
-    .gold-btn:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-gold);
-    }
-
-    .outline-gold-btn {
-      border: 1px solid var(--gold-border);
-      color: var(--gold);
-      background: transparent;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-    }
-    .outline-gold-btn:hover {
-      background: var(--gold);
-      color: var(--gold-text);
-      border-color: var(--gold);
-    }
-
-    .nav-glass {
-      background: var(--bg-glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .mockup-frame {
-      background: var(--mockup-canvas);
-      color: var(--mockup-text);
-      border: 1px solid var(--mockup-border);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .tab-pill[data-active="true"] {
-      background: var(--gold);
-      color: var(--gold-text);
-      border-color: var(--gold);
-      font-weight: 600;
-    }
-
-    .filter-chip[data-active="true"] {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .tech-badge {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      transition: all 0.16s ease;
-    }
-    .tech-badge:hover,
-    .tech-badge[data-active="true"] {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
-
-    .project-card[data-highlight="true"] {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 1px var(--gold-border), var(--shadow-lg);
-    }
-
-    .step-card[data-active="true"] {
-      background: var(--gold);
-      color: var(--gold-text);
-      border-color: var(--gold);
-    }
-    .step-card[data-active="true"] .step-sub {
-      color: rgba(9, 23, 24, 0.80);
-    }
-    html[data-theme="light"] .step-card[data-active="true"] .step-sub {
-      color: rgba(255, 255, 255, 0.88);
-    }
-    .step-card[data-active="true"] .step-num {
-      background: rgba(9, 23, 24, 0.14);
-      color: var(--gold-text);
-    }
-
-    /* Smooth reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Modal backdrop */
-    .modal-backdrop {
-      background: rgba(4, 12, 13, 0.72);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-
-    .bar-col {
-      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, transform 0.18s ease;
-    }
-    .bar-col:hover {
-      transform: translateY(-2px);
-    }
-
-    /* Keep tabular numbers crisp */
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nader Soliman — Full-Stack Business Systems Developer</title>
+<meta name="description" content="Nader Soliman builds the systems small businesses run on: Daftar for tutoring centres, Addad for gyms, Bagour delivery, and a clinic management system. Founder of Workflow Systems.">
+<meta property="og:title" content="Nader Soliman — Full-Stack Business Systems Developer">
+<meta property="og:description" content="Management systems, owner dashboards and ordering apps in Arabic RTL and English. Founder of Workflow Systems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nadersoliman41.github.io/portfolio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071819'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='700' fill='%2335e0c4' text-anchor='middle'%3ENS%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#04100f; --bg2:#071a19; --card:rgba(13,36,38,.72); --card-solid:#0b2022;
+  --line:rgba(53,224,196,.18); --teal:#35e0c4; --teal-dim:#1d9c86;
+  --text:#eaf6f3; --muted:#a7c4bd; --gold:#cfa564;
+  --radius:20px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.65;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(53,224,196,.16),transparent 60%),
+  radial-gradient(760px 480px at -10% 30%,rgba(29,156,134,.12),transparent 60%),
+  linear-gradient(180deg,#04100f,#061615 55%,#04100f)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.35;pointer-events:none;
+  background-image:linear-gradient(rgba(53,224,196,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(53,224,196,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(80% 60% at 50% 0%,#000,transparent);mask-image:radial-gradient(80% 60% at 50% 0%,#000,transparent)}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(4,16,15,.78);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700}
+.logo:hover{text-decoration:none}
+.logo .mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--card-solid);border:1px solid var(--line);color:var(--teal);font-weight:800}
+.nav nav{display:flex;gap:20px;margin-inline-start:auto}
+.nav nav a{color:var(--muted);font-size:.95rem}
+.nav nav a:hover{color:var(--teal);text-decoration:none}
+.lang-btn,.menu-btn{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.9rem}
+.lang-btn:hover,.menu-btn:hover{border-color:var(--teal)}
+.menu-btn{display:none}
+.hero{padding:84px 0 40px;text-align:start}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--muted);font-size:.9rem}
+.eyebrow b{color:var(--teal);font-weight:700}
+h1.mega{font-size:clamp(3rem,11vw,7.5rem);line-height:.98;font-weight:900;letter-spacing:-.01em;margin:26px 0 8px;text-transform:uppercase}
+h1.mega .outline{display:block;color:transparent;-webkit-text-stroke:2px var(--teal)}
+h1.mega .solid{display:block;color:var(--text)}
+.hero p.lead{font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--muted);max-width:680px;margin-top:18px}
+.hero p.lead b{color:var(--text)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700;border:1px solid var(--line);color:var(--text);background:var(--card)}
+.btn:hover{text-decoration:none;border-color:var(--teal)}
+.btn.primary{background:var(--teal);color:#04211b;border-color:var(--teal)}
+.btn.primary:hover{background:#5ce9d2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:44px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;backdrop-filter:blur(10px)}
+.stat .num{font-size:1.9rem;font-weight:800;color:var(--teal);line-height:1.1}
+.stat .lbl{color:var(--muted);font-size:.92rem}
+.marquee{overflow:hidden;border-block:1px solid var(--line);margin:38px 0 0;padding:12px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:tick 46s linear infinite;color:var(--muted);font-weight:600;white-space:nowrap}
+.marquee .track span b{color:var(--teal);font-weight:700}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+[dir="rtl"] .marquee .track{animation-name:tick-rtl}
+@keyframes tick-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+section{padding:72px 0 8px}
+.kicker{color:var(--teal);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem}
+h2{font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1.2;margin:8px 0 10px}
+.sub{color:var(--muted);max-width:720px}
+/* sticky stacking project panels */
+.stack{margin-top:36px;display:grid;gap:22px}
+.panel{position:sticky;top:86px;background:linear-gradient(160deg,rgba(16,48,50,.92),rgba(8,28,29,.94));border:1px solid var(--line);border-radius:26px;padding:30px;backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.panel .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+.panel h3{font-size:clamp(1.5rem,3.6vw,2.1rem)}
+.panel h3 .ar-name{color:var(--teal)}
+.badge{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.82rem;color:var(--muted)}
+.badge.live{color:#04211b;background:var(--teal);border-color:var(--teal);font-weight:700}
+.panel p{color:var(--muted);max-width:760px;margin-top:10px}
+.panel .metrics{display:flex;flex-wrap:wrap;gap:26px;margin:20px 0 4px}
+.panel .metrics div .n{font-size:1.55rem;font-weight:800;color:var(--teal)}
+.panel .metrics div .l{color:var(--muted);font-size:.88rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--muted)}
+.panel .actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+/* carousel */
+.carousel{margin-top:26px;position:relative}
+.carousel .viewport{overflow:hidden;border-radius:18px;border:1px solid var(--line)}
+.carousel .slides{display:flex;transition:transform .55s ease}
+.carousel figure{min-width:100%;position:relative}
+.carousel img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;object-position:top;transition:transform .6s ease}
+.carousel figure:hover img{transform:scale(1.045)}
+.carousel figcaption{position:absolute;inset-inline-start:14px;bottom:14px;background:rgba(4,16,15,.82);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.88rem}
+.carousel .ctrl{display:flex;gap:10px;margin-top:14px;align-items:center}
+.carousel .ctrl button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:1.05rem}
+.carousel .ctrl button:hover{border-color:var(--teal);color:var(--teal)}
+.carousel .dots{display:flex;gap:7px;margin-inline-start:6px}
+.carousel .dots i{width:8px;height:8px;border-radius:50%;background:rgba(167,196,189,.35)}
+.carousel .dots i.on{background:var(--teal)}
+/* interactive preview */
+.preview{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;backdrop-filter:blur(10px)}
+.preview .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.preview .tabs button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:9px 18px;cursor:pointer;font:inherit;font-weight:600}
+.preview .tabs button.on{background:var(--teal);color:#04211b;border-color:var(--teal)}
+.screen{background:#051514;border:1px solid var(--line);border-radius:18px;padding:22px;min-height:230px}
+.screen .bar{display:flex;gap:7px;margin-bottom:18px}
+.screen .bar i{width:11px;height:11px;border-radius:50%;background:rgba(167,196,189,.3)}
+.screen .bar i:first-child{background:var(--teal)}
+.screen h4{font-size:1.15rem;margin-bottom:4px}
+.screen .hint{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.rows{display:grid;gap:10px}
+.row{display:flex;justify-content:space-between;gap:14px;background:rgba(53,224,196,.06);border:1px solid rgba(53,224,196,.12);border-radius:12px;padding:11px 16px;font-size:.95rem}
+.row .v{color:var(--teal);font-weight:700;white-space:nowrap}
+.quote{margin-top:36px;background:linear-gradient(160deg,rgba(207,165,100,.10),rgba(13,36,38,.72));border:1px solid rgba(207,165,100,.35);border-radius:26px;padding:32px}
+.quote blockquote{font-size:clamp(1.1rem,2.6vw,1.4rem);line-height:1.8}
+.quote .who{margin-top:16px;color:var(--gold);font-weight:700}
+.approach{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:34px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step .no{color:var(--teal);font-weight:800;font-size:.9rem;letter-spacing:.1em}
+.step h3{margin:8px 0 6px;font-size:1.12rem}
+.step p{color:var(--muted);font-size:.96rem}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.skills span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-size:.93rem}
+.faq{margin-top:30px;display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 20px}
+.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--teal);font-size:1.25rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);padding-bottom:16px}
+.contact{margin:64px 0 80px;background:linear-gradient(160deg,rgba(53,224,196,.12),rgba(13,36,38,.8));border:1px solid var(--line);border-radius:28px;padding:38px;backdrop-filter:blur(12px);text-align:center}
+.contact h2{margin-top:0}
+.contact p{color:var(--muted);max-width:620px;margin:0 auto}
+.contact .cta-row{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:760px){
+  .nav nav{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;gap:0;background:rgba(4,16,15,.97);border-bottom:1px solid var(--line);padding:8px 20px 16px}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:11px 0;border-bottom:1px solid rgba(53,224,196,.08)}
+  .menu-btn{display:block;margin-inline-start:auto}
+  .lang-btn{margin-inline-start:0}
+  .hero{padding-top:52px}
+  .panel{top:74px;padding:22px}
+  .contact{padding:28px 20px}
+  section{padding-top:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee .track{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .carousel .slides,.carousel img{transition:none}
+  .carousel figure:hover img{transform:none}
+}
+</style>
 </head>
-<body class="min-h-screen antialiased">
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="mark">NS</span><span>Nader Soliman</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#work" data-i18n="nav_work">Work</a>
+      <a href="#preview" data-i18n="nav_preview">Preview</a>
+      <a href="#approach" data-i18n="nav_approach">Approach</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <button class="lang-btn" id="langBtn">العربية</button>
+  </div>
+</header>
 
-  <!-- Sticky Header -->
-  <header class="nav-glass sticky top-0 z-40">
-    <div class="max-w-[1140px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 min-w-0">
-      <a href="#top" class="flex items-center gap-2.5 group min-w-0">
-        <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0" style="background: var(--gold-soft); border: 1px solid var(--gold-border); color: var(--gold);">NS</span>
-        <span id="brand-name" class="font-semibold text-[15px] tracking-tight truncate" style="color: var(--text);">Nader Soliman</span>
-      </a>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-6 text-[13.5px]" style="color: var(--text-secondary);">
-        <a href="#work" class="hover:opacity-100 opacity-85 transition-opacity" data-i18n="nav_work">Work</a>
-        <a href="#approach" class="hover:opacity-100 opacity-85 transition-opacity" data-i18n="nav_approach">Approach</a>
-        <a href="#skills" class="hover:opacity-100 opacity-85 transition-opacity" data-i18n="nav_skills">Skills</a>
-        <a href="#contact" class="font-medium transition-opacity hover:opacity-80" style="color: var(--gold);" data-i18n="nav_upwork">Upwork</a>
-      </nav>
-
-      <!-- Controls -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle dark/light theme"
-          class="w-9 h-9 rounded-lg flex items-center justify-center border transition-colors cursor-pointer"
-          style="border-color: var(--border); color: var(--text-secondary); background: var(--bg-elevated);">
-          <svg id="theme-icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg id="theme-icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-
-        <button id="lang-toggle" type="button"
-          class="outline-gold-btn px-3.5 py-1.5 rounded-lg text-[13px] font-semibold cursor-pointer">
-          العربية
-        </button>
-
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu"
-          class="md:hidden w-9 h-9 rounded-lg flex items-center justify-center border cursor-pointer"
-          style="border-color: var(--border); color: var(--text-secondary); background: var(--bg-elevated);">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
+<main id="top">
+  <div class="wrap hero">
+    <span class="eyebrow"><b data-i18n="founder_badge">Founder of Workflow Systems</b><span data-i18n="founder_sub">· Full-Stack Business Systems Developer</span></span>
+    <h1 class="mega"><span class="solid">Nader</span><span class="outline">Soliman</span></h1>
+    <p class="lead" data-i18n-html="hero_lead">I build <b>the systems small businesses run on</b> — turning paper files, WhatsApp chats and spreadsheets into one clear system: management systems, owner dashboards and ordering apps, in Arabic right-to-left or English.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#work" data-i18n="cta_work">See the systems</a>
+      <a class="btn" href="https://workflow-site.nadersoliman41.workers.dev/" target="_blank" rel="noopener" data-i18n="cta_workflow">Workflow Systems ↗</a>
+      <a class="btn" href="https://www.upwork.com/freelancers/~012234b3c815bd8cb9" target="_blank" rel="noopener" data-i18n="cta_upwork">Hire me on Upwork</a>
     </div>
-
-    <!-- Mobile Nav Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t px-5 py-3 flex flex-col gap-2 text-sm" style="border-color: var(--border); background: var(--bg-elevated);">
-      <a href="#work" class="py-1.5 mobile-link" style="color: var(--text-secondary);" data-i18n="nav_work">Work</a>
-      <a href="#approach" class="py-1.5 mobile-link" style="color: var(--text-secondary);" data-i18n="nav_approach">Approach</a>
-      <a href="#skills" class="py-1.5 mobile-link" style="color: var(--text-secondary);" data-i18n="nav_skills">Skills</a>
-      <a href="#contact" class="py-1.5 font-semibold mobile-link" style="color: var(--gold);" data-i18n="nav_upwork">Upwork</a>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero-glow border-b" style="border-color: var(--border);">
-      <div class="max-w-[1140px] mx-auto px-5 sm:px-8 pt-12 pb-16 md:pt-16 md:pb-20">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-          <!-- Hero Copy -->
-          <div class="lg:col-span-6 space-y-6 min-w-0">
-            <h1 class="text-[32px] sm:text-[42px] lg:text-[46px] font-bold leading-[1.16] tracking-[-0.025em]"
-                style="color: var(--gold);" data-i18n="hero_title">
-              I build the systems small businesses run on
-            </h1>
-
-            <p class="text-[16px] sm:text-[17px] leading-[1.65]" style="color: var(--text-secondary);" data-i18n="hero_lead">
-              Full-stack developer. I turn the paper files, WhatsApp chats and spreadsheets a business depends on into one clear system: management systems, owner dashboards and ordering apps, in Arabic right-to-left or English.
-            </p>
-
-            <p class="text-[14px]" style="color: var(--text-muted);" data-i18n="hero_sub">
-              Built so far for clinics, restaurants, gyms and training centers.
-            </p>
-
-            <!-- Category Pills -->
-            <div class="flex flex-wrap gap-2 pt-1" id="hero-pills"></div>
-
-            <!-- CTAs -->
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#contact" class="gold-btn px-5 py-2.5 rounded-lg text-[14px] font-semibold inline-flex items-center gap-2">
-                <span data-i18n="hero_cta_primary">Hire me on Upwork</span>
-                <svg class="w-4 h-4 rtl:rotate-180 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-              </a>
-              <a href="#work" class="px-5 py-2.5 rounded-lg text-[14px] font-medium border transition-colors"
-                 style="border-color: var(--border-strong); color: var(--text); background: var(--bg-elevated);"
-                 data-i18n="hero_cta_secondary">
-                Explore projects
-              </a>
-            </div>
-
-            <!-- Key Metrics -->
-            <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t min-w-0" style="border-color: var(--border);" id="hero-metrics"></div>
-          </div>
-
-          <!-- Interactive Live Product Showcase -->
-          <div class="lg:col-span-6 space-y-3 min-w-0">
-            <!-- Switcher tabs for interactive preview -->
-            <div class="flex items-center justify-between gap-2 flex-wrap min-w-0">
-              <div class="inline-flex items-center gap-1 p-1 rounded-xl border overflow-x-auto max-w-full min-w-0"
-                   style="border-color: var(--border); background: var(--bg-elevated);" role="tablist">
-                <button type="button" class="tab-pill px-3 py-1.5 rounded-lg text-[12px] border border-transparent cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-                        data-demo="clinic" data-active="true" data-i18n="demo_tab_clinic">Clinic System</button>
-                <button type="button" class="tab-pill px-3 py-1.5 rounded-lg text-[12px] border border-transparent cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-                        data-demo="ordering" data-active="false" data-i18n="demo_tab_ordering">Ordering App</button>
-                <button type="button" class="tab-pill px-3 py-1.5 rounded-lg text-[12px] border border-transparent cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-                        data-demo="gym" data-active="false" data-i18n="demo_tab_gym">Gym Front-Desk</button>
-              </div>
-              <span class="text-[12px] shrink-0" style="color: var(--text-muted);" data-i18n="demo_interactive_hint">Interactive preview</span>
-            </div>
-
-            <!-- Mockup Container -->
-            <div class="mockup-frame rounded-2xl overflow-hidden max-w-full">
-              <!-- Fake Window Chrome -->
-              <div class="flex items-center justify-between gap-2 px-4 py-2.5 border-b min-w-0" style="border-color: var(--mockup-border); background: #ece6d9;">
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="w-2.5 h-2.5 rounded-full" style="background: #d97a6c;"></span>
-                  <span class="w-2.5 h-2.5 rounded-full" style="background: #dfb264;"></span>
-                  <span class="w-2.5 h-2.5 rounded-full" style="background: #77a88d;"></span>
-                </div>
-                <span id="demo-window-label" class="text-[12px] font-medium truncate min-w-0" style="color: #556664;">clinic-system.local</span>
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded shrink-0" style="background: rgba(16, 40, 40, 0.08); color: #36504e;">RTL / LTR</span>
-              </div>
-
-              <!-- Dynamic Demo Body -->
-              <div id="demo-canvas" class="p-3.5 sm:p-5 min-h-[340px] max-w-full overflow-x-hidden"></div>
-            </div>
-
-            <p class="text-[12px] text-center" style="color: var(--text-muted);" data-i18n="hero_caption">
-              Interactive preview of the kinds of screens I build, using sample data. Try switching tabs or clicking inside.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Work Section -->
-    <section id="work" class="border-b" style="border-color: var(--border);">
-      <div class="max-w-[1140px] mx-auto px-5 sm:px-8 py-16 md:py-20 space-y-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div class="max-w-[620px] space-y-3">
-            <p class="text-[12.5px] font-semibold tracking-wider uppercase" style="color: var(--gold);" data-i18n="work_eyebrow">Selected Work</p>
-            <h2 class="text-[28px] sm:text-[34px] font-bold tracking-tight" style="color: var(--text);" data-i18n="work_title">
-              Real systems built for real workflows
-            </h2>
-            <p class="text-[15px] leading-relaxed" style="color: var(--text-secondary);" data-i18n="work_intro">
-              Each project below is real code I wrote and shipped. Where a live demo isn't public yet, it's marked, and I'm happy to walk you through the system on a call.
-            </p>
-          </div>
-
-          <!-- Active Tech Filter Banner (appears when a skill is clicked) -->
-          <div id="active-tech-banner" class="hidden items-center gap-2 px-3 py-1.5 rounded-lg border text-[12.5px]"
-               style="border-color: var(--gold-border); background: var(--gold-soft); color: var(--gold);">
-            <span id="active-tech-text"></span>
-            <button id="clear-tech-filter" type="button" class="underline font-semibold cursor-pointer" data-i18n="clear_filter">Clear</button>
-          </div>
-        </div>
-
-        <!-- Category Filter Chips -->
-        <div class="flex flex-wrap items-center gap-2" id="work-filters"></div>
-
-        <!-- Projects Grid / List -->
-        <div id="projects-container" class="space-y-5"></div>
-      </div>
-    </section>
-
-    <!-- Approach Section (With Before / After Toggle + Interactive 5-Step Process) -->
-    <section id="approach" class="border-b" style="border-color: var(--border);">
-      <div class="max-w-[1140px] mx-auto px-5 sm:px-8 py-16 md:py-20 space-y-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div class="max-w-[650px] space-y-3">
-            <p class="text-[12.5px] font-semibold tracking-wider uppercase" style="color: var(--gold);" data-i18n="approach_eyebrow">Approach</p>
-            <h2 class="text-[28px] sm:text-[34px] font-bold tracking-tight" style="color: var(--text);" data-i18n="approach_title">
-              How I build a system
-            </h2>
-            <p class="text-[15px] leading-relaxed" style="color: var(--text-secondary);" data-i18n="approach_intro">
-              Small businesses lose money in the gaps between paper, WhatsApp and spreadsheets. I start from how the owner actually works and turn it into one system the whole team uses.
-            </p>
-          </div>
-
-          <!-- Before / After Switcher -->
-          <div class="inline-flex items-center p-1 rounded-xl border shrink-0 self-start"
-               style="border-color: var(--border); background: var(--bg-elevated);">
-            <button type="button" id="ba-before" class="tab-pill px-3.5 py-1.5 rounded-lg text-[12.5px] border border-transparent cursor-pointer"
-                    data-active="false" data-i18n="ba_before_btn">Before</button>
-            <button type="button" id="ba-after" class="tab-pill px-3.5 py-1.5 rounded-lg text-[12.5px] border border-transparent cursor-pointer"
-                    data-active="true" data-i18n="ba_after_btn">After</button>
-          </div>
-        </div>
-
-        <!-- Before / After Visual Comparison Card -->
-        <div id="ba-panel" class="surface-card rounded-2xl p-6 grid md:grid-cols-3 gap-5"></div>
-
-        <!-- 5-Step Process Strip -->
-        <div class="space-y-4">
-          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3" id="process-steps"></div>
-          <div id="step-detail-bar" class="rounded-xl px-4 sm:px-5 py-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0"
-               style="border-color: var(--gold-border); background: var(--gold-soft);">
-            <div class="space-y-0.5 min-w-0">
-              <p id="step-detail-title" class="font-semibold text-[14.5px]" style="color: var(--gold);"></p>
-              <p id="step-detail-body" class="text-[13.5px]" style="color: var(--text-secondary);"></p>
-            </div>
-            <span id="step-detail-deliverable" class="text-[12px] font-medium px-3 py-1 rounded-full self-start sm:self-center shrink-0 max-w-full border"
-                  style="border-color: var(--gold-border); color: var(--gold); background: var(--bg-card);"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section (Click any technology to highlight matching projects) -->
-    <section id="skills" class="border-b" style="border-color: var(--border);">
-      <div class="max-w-[1140px] mx-auto px-5 sm:px-8 py-16 md:py-20 space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="space-y-2 min-w-0">
-            <p class="text-[12.5px] font-semibold tracking-wider uppercase" style="color: var(--gold);" data-i18n="skills_eyebrow">Tech Stack</p>
-            <h2 class="text-[26px] sm:text-[32px] font-bold tracking-tight" style="color: var(--text);" data-i18n="skills_title">
-              Tools I ship production systems with
-            </h2>
-          </div>
-          <p class="text-[13px]" style="color: var(--text-muted);" data-i18n="skills_hint">
-            Click any skill to highlight matching projects above
-          </p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0" id="skills-grid"></div>
-      </div>
-    </section>
-
-    <!-- Bottom CTA & Quick Brief Builder -->
-    <section id="contact" class="hero-glow">
-      <div class="max-w-[1140px] mx-auto px-5 sm:px-8 py-16 md:py-24">
-        <div class="surface-card rounded-2xl p-5 sm:p-10 grid lg:grid-cols-12 gap-8 items-center min-w-0">
-          <div class="lg:col-span-7 space-y-4 min-w-0">
-            <h2 class="text-[28px] sm:text-[36px] font-bold tracking-tight leading-tight" style="color: var(--text);" data-i18n="cta_title">
-              Have a business system in mind?
-            </h2>
-            <p class="text-[15.5px] leading-relaxed max-w-[540px]" style="color: var(--text-secondary);" data-i18n="cta_sub">
-              Available for new projects on Upwork. Based in Egypt (UTC+2), working in Arabic and English.
-            </p>
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <button type="button" id="copy-brief-btn" class="gold-btn px-6 py-3 rounded-lg text-[14.5px] font-semibold cursor-pointer inline-flex items-center gap-2">
-                <span data-i18n="cta_btn_copy">Copy project brief for Upwork</span>
-              </button>
-              <a id="upwork-hire-btn" href="https://www.upwork.com/freelancers/~012234b3c815bd8cb9" target="_blank" rel="noopener noreferrer"
-                 class="outline-gold-btn px-5 py-3 rounded-lg text-[14.5px] font-semibold inline-flex items-center gap-2">
-                <span data-i18n="cta_btn">Hire me on Upwork</span>
-                <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
-              </a>
-            </div>
-            <p id="copy-toast" class="text-[13px] font-medium h-5" style="color: var(--ok);"></p>
-          </div>
-
-          <!-- Quick Brief Selector -->
-          <div class="lg:col-span-5 rounded-xl p-5 border space-y-4" style="border-color: var(--border); background: var(--bg-elevated);">
-            <p class="text-[13px] font-semibold" style="color: var(--text);" data-i18n="brief_heading">Quick project scope builder</p>
-            <div class="space-y-3 text-[13px]">
-              <div>
-                <label class="block mb-1.5" style="color: var(--text-muted);" data-i18n="brief_type_label">What kind of system?</label>
-                <select id="brief-type" class="w-full rounded-lg px-3 py-2 border text-[13px] outline-none"
-                        style="background: var(--bg-card); border-color: var(--border-strong); color: var(--text);">
-                </select>
-              </div>
-              <div>
-                <label class="block mb-1.5" style="color: var(--text-muted);" data-i18n="brief_lang_label">Interface language</label>
-                <select id="brief-lang" class="w-full rounded-lg px-3 py-2 border text-[13px] outline-none"
-                        style="background: var(--bg-card); border-color: var(--border-strong); color: var(--text);">
-                </select>
-              </div>
-              <div class="p-3 rounded-lg text-[12px] leading-relaxed border"
-                   style="background: var(--bg-card); border-color: var(--border); color: var(--text-secondary);"
-                   id="brief-preview"></div>
-            </div>
-          </div>
-        </div>
-
-        <footer class="mt-10 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[12.5px]"
-                style="border-color: var(--border); color: var(--text-muted);">
-          <p data-i18n="footer_left">© 2026 Nader Soliman · Full-Stack Developer · Egypt (UTC+2)</p>
-          <p data-i18n="footer_right">Enhanced interactive edition · Arabic RTL & English LTR</p>
-        </footer>
-      </div>
-    </section>
-  </main>
-
-  <!-- Project Case Study Modal -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
-    <div class="surface-card rounded-2xl max-w-[740px] w-full max-h-[88vh] overflow-y-auto shadow-2xl"
-         style="background: var(--bg-card); border-color: var(--border-strong);">
-      <div class="sticky top-0 flex items-start justify-between gap-4 p-5 sm:p-6 border-b z-10"
-           style="background: var(--bg-card); border-color: var(--border);">
-        <div class="space-y-1">
-          <p id="modal-category" class="text-[12px] font-semibold uppercase tracking-wider" style="color: var(--gold);"></p>
-          <h3 id="modal-title" class="text-[22px] sm:text-[25px] font-bold" style="color: var(--text);"></h3>
-        </div>
-        <button id="modal-close" type="button" aria-label="Close modal"
-                class="w-9 h-9 rounded-lg flex items-center justify-center border cursor-pointer shrink-0"
-                style="border-color: var(--border); color: var(--text-secondary); background: var(--bg-elevated);">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div id="modal-body" class="p-5 sm:p-6 space-y-6"></div>
+    <div class="stats">
+      <div class="stat"><div class="num">4</div><div class="lbl" data-i18n="stat_systems">business systems built</div></div>
+      <div class="stat"><div class="num">387+</div><div class="lbl" data-i18n="stat_daftar_tests">automated tests in Daftar</div></div>
+      <div class="stat"><div class="num">278</div><div class="lbl" data-i18n="stat_clinic_tests">automated tests in the clinic system</div></div>
+      <div class="stat"><div class="num">RTL / LTR</div><div class="lbl" data-i18n="stat_rtl">Arabic-first, English-ready</div></div>
     </div>
   </div>
 
-  <!-- Screenshot Lightbox -->
-  <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-6 modal-backdrop" role="dialog" aria-modal="true" aria-label="Screenshot">
-    <figure class="max-w-[1180px] w-full space-y-3">
-      <img id="lightbox-img" class="w-full h-auto max-h-[78vh] object-contain rounded-xl border shadow-2xl" style="border-color: var(--border-strong); background: var(--bg-card);" alt="" />
-      <figcaption class="flex items-center justify-between gap-3 text-[14px] font-medium" style="color: #fff;">
-        <button id="lightbox-prev" type="button" aria-label="Previous screenshot" class="w-10 h-10 rounded-lg border cursor-pointer shrink-0" style="border-color: rgba(255,255,255,.35); color:#fff;">&#8249;</button>
-        <span id="lightbox-caption" class="text-center min-w-0"></span>
-        <button id="lightbox-next" type="button" aria-label="Next screenshot" class="w-10 h-10 rounded-lg border cursor-pointer shrink-0" style="border-color: rgba(255,255,255,.35); color:#fff;">&#8250;</button>
-      </figcaption>
-    </figure>
+  <div class="marquee" aria-hidden="true"><div class="track" id="ticker"></div></div>
+
+  <section id="work"><div class="wrap">
+    <div class="kicker" data-i18n="work_kicker">Selected work</div>
+    <h2 data-i18n="work_title">Real systems built for real workflows</h2>
+    <p class="sub" data-i18n="work_sub">Each system below is real code I wrote and shipped. Live demos open with sample data — try them. Where a system runs privately for a client, I am happy to walk you through it on a call.</p>
+
+    <div class="stack">
+      <article class="panel reveal">
+        <div class="top"><h3><span class="ar-name">دفتر</span> Daftar</h3><span class="badge live" data-i18n="badge_demo">Live demo</span><span class="badge" data-i18n="cat_education">Tutoring centres</span></div>
+        <p data-i18n="daftar_desc">A complete Arabic management system for private tutoring centres: students, groups, teachers, attendance, monthly fees, payments, teacher pay and reports — one screen instead of the notebook and the spreadsheet, with a WhatsApp receipt for parents.</p>
+        <div class="metrics">
+          <div><div class="n">387+</div><div class="l" data-i18n="m_tests">automated tests</div></div>
+          <div><div class="n">15</div><div class="l" data-i18n="m_modules">modules</div></div>
+          <div><div class="n">5</div><div class="l" data-i18n="m_designs">switchable designs</div></div>
+        </div>
+        <div class="carousel" id="daftarCarousel">
+          <div class="viewport"><div class="slides">
+            <figure><img src="assets/projects/educore/dashboard.webp" alt="Daftar manager dashboard" loading="lazy"><figcaption data-i18n="shot_dashboard">Manager dashboard</figcaption></figure>
+            <figure><img src="assets/projects/educore/students.webp" alt="Daftar students list" loading="lazy"><figcaption data-i18n="shot_students">Students list</figcaption></figure>
+            <figure><img src="assets/projects/educore/timetable.webp" alt="Daftar weekly timetable" loading="lazy"><figcaption data-i18n="shot_timetable">Weekly timetable</figcaption></figure>
+            <figure><img src="assets/projects/educore/overdue.webp" alt="Daftar overdue fees report" loading="lazy"><figcaption data-i18n="shot_overdue">Overdue fees by age</figcaption></figure>
+            <figure><img src="assets/projects/educore/payroll.webp" alt="Daftar teacher payroll" loading="lazy"><figcaption data-i18n="shot_payroll">Teacher payroll</figcaption></figure>
+          </div></div>
+          <div class="ctrl">
+            <button type="button" data-dir="-1" aria-label="Previous screenshot">‹</button>
+            <button type="button" data-dir="1" aria-label="Next screenshot">›</button>
+            <div class="dots"></div>
+          </div>
+        </div>
+        <div class="tags"><span>ASP.NET Core</span><span>C#</span><span>SQL Server</span><span>Angular</span><span>TypeScript</span><span>Arabic RTL</span></div>
+        <div class="actions"><a class="btn primary" href="https://educore-demo.nadersoliman41.workers.dev/" target="_blank" rel="noopener" data-i18n="try_demo">Try the live demo ↗</a></div>
+      </article>
+
+      <article class="panel reveal">
+        <div class="top"><h3><span class="ar-name">عدّاد</span> Addad</h3><span class="badge live" data-i18n="badge_demo2">Live demo</span><span class="badge" data-i18n="cat_gym">Gyms</span></div>
+        <p data-i18n="addad_desc">An Arabic front-desk system for gyms: check members in, see whose subscription is about to expire, track daily collection, and send renewal reminders — built mobile-first for the reception phone or tablet.</p>
+        <div class="metrics">
+          <div><div class="n">1-tap</div><div class="l" data-i18n="m_checkin">check-in flow</div></div>
+          <div><div class="n">WA</div><div class="l" data-i18n="m_reminders">ready WhatsApp reminders</div></div>
+        </div>
+        <div class="tags"><span>React</span><span>Tailwind CSS</span><span>Cloudflare Workers</span><span>Arabic RTL / English</span></div>
+        <div class="actions"><a class="btn primary" href="https://gym-demo.nadersoliman41.workers.dev/" target="_blank" rel="noopener" data-i18n="try_demo2">Try the live demo ↗</a></div>
+      </article>
+
+      <article class="panel reveal">
+        <div class="top"><h3><span class="ar-name">باجور</span> Bagour</h3><span class="badge" data-i18n="badge_platform">Delivery platform</span><span class="badge" data-i18n="cat_food">Restaurants &amp; delivery</span></div>
+        <p data-i18n="bagour_desc">A multi-restaurant ordering platform: a customer app plus separate dashboards for restaurants, drivers and the platform admin — four connected apps sharing one live database, with protection against duplicate orders when the network drops.</p>
+        <div class="metrics">
+          <div><div class="n">4</div><div class="l" data-i18n="m_apps">connected apps</div></div>
+          <div><div class="n">2</div><div class="l" data-i18n="m_order_ways">ways to order: delivery or pickup</div></div>
+        </div>
+        <div class="tags"><span>React Native</span><span>Expo</span><span>Next.js</span><span>Supabase</span><span>PostgreSQL</span><span>Cloudflare Workers</span></div>
+        <div class="actions"><a class="btn" href="#contact" data-i18n="ask_walkthrough">Ask for a walkthrough</a></div>
+      </article>
+
+      <article class="panel reveal">
+        <div class="top"><h3 data-i18n="clinic_title">Clinic management system</h3><span class="badge live" data-i18n="badge_client">Real client</span><span class="badge" data-i18n="cat_health">Healthcare</span></div>
+        <p data-i18n="clinic_desc">A full management system built for a real private physical-therapy clinic: patient files, session booking, subscription packages, payments and doctor payouts in one Arabic system for the owner, reception and doctors — offline on the clinic network, or hosted online.</p>
+        <div class="metrics">
+          <div><div class="n">278</div><div class="l" data-i18n="m_tests2">automated tests</div></div>
+          <div><div class="n">17</div><div class="l" data-i18n="m_screens">screens</div></div>
+          <div><div class="n">3</div><div class="l" data-i18n="m_roles">staff roles</div></div>
+        </div>
+        <div class="tags"><span>Django</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Docker</span><span>Encrypted backups</span></div>
+        <div class="actions"><a class="btn" href="#contact" data-i18n="ask_walkthrough2">Ask for a walkthrough</a></div>
+      </article>
+    </div>
+
+    <div class="quote reveal">
+      <blockquote data-i18n="quote_text">“Before the system, bookings, sessions and money were handwritten in a notebook and the accounts were tangled. Now every name appears in the appointments, I know who pays monthly and who pays per session, and cancellations are known in advance. Modifications are made immediately without losing any data — I would tell a colleague to take it without worry.”</blockquote>
+      <div class="who" data-i18n="quote_who">دكتور علاج طبيعي — عميل حقيقي</div>
+    </div>
+  </div></section>
+
+  <section id="preview"><div class="wrap">
+    <div class="kicker" data-i18n="preview_kicker">Interactive preview</div>
+    <h2 data-i18n="preview_title">The kinds of screens I build</h2>
+    <p class="sub" data-i18n="preview_sub">Sample data, real structure. Switch between systems to see how each one answers the owner's daily questions.</p>
+    <div class="preview reveal">
+      <div class="tabs" role="tablist">
+        <button type="button" class="on" data-screen="clinic" data-i18n="tab_clinic">Clinic</button>
+        <button type="button" data-screen="daftar" data-i18n="tab_daftar">Daftar</button>
+        <button type="button" data-screen="addad" data-i18n="tab_addad">Addad</button>
+      </div>
+      <div class="screen">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <h4 id="screenTitle"></h4>
+        <p class="hint" id="screenHint"></p>
+        <div class="rows" id="screenRows"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="approach"><div class="wrap">
+    <div class="kicker" data-i18n="approach_kicker">Approach</div>
+    <h2 data-i18n="approach_title">How I build a system</h2>
+    <p class="sub" data-i18n="approach_sub">Small businesses lose money in the gaps between paper, WhatsApp and spreadsheets. I start from how the owner actually works and turn it into one system the whole team uses.</p>
+    <div class="approach">
+      <div class="step reveal"><div class="no">01</div><h3 data-i18n="step1_t">Understand the work</h3><p data-i18n="step1_p">A call, and I look at the paper and spreadsheets you run on. The key question: what eats your time every day?</p></div>
+      <div class="step reveal"><div class="no">02</div><h3 data-i18n="step2_t">Agree the shape</h3><p data-i18n="step2_p">Screens you approve first, a written scope and a fixed price — before a single line of code.</p></div>
+      <div class="step reveal"><div class="no">03</div><h3 data-i18n="step3_t">Build in stages</h3><p data-i18n="step3_p">Every stage arrives on a link you try from your phone, and your feedback lands before the next one.</p></div>
+      <div class="step reveal"><div class="no">04</div><h3 data-i18n="step4_t">Deliver &amp; support</h3><p data-i18n="step4_p">The system on your account, training for the team, and follow-up after delivery until the work settles.</p></div>
+    </div>
+    <div class="skills" aria-label="Tech stack">
+      <span>C# / ASP.NET Core</span><span>SQL Server</span><span>Angular</span><span>React</span><span>React Native</span><span>TypeScript</span><span>Python / Django</span><span>PostgreSQL</span><span>Supabase</span><span>Cloudflare Workers</span><span>Excel &amp; Python reporting</span><span>Arabic RTL</span>
+    </div>
+  </div></section>
+
+  <section id="faq"><div class="wrap">
+    <div class="kicker">FAQ</div>
+    <h2 data-i18n="faq_title">Questions owners ask me</h2>
+    <div class="faq">
+      <details><summary data-i18n="faq1_q">Online or offline — which one do I need?</summary><p data-i18n="faq1_a">Offline keeps everything inside your place and keeps running on its own; online lets you follow the work from anywhere and is the choice I recommend for most businesses. The clinic system above runs offline because that was the doctor's own request — he advises colleagues to take it online.</p></details>
+      <details><summary data-i18n="faq2_q">Can I try a system before deciding?</summary><p data-i18n="faq2_a">Yes. Daftar and Addad have live demos with sample data linked above — open them and click around. For Bagour and the clinic system, ask me for a guided walkthrough.</p></details>
+      <details><summary data-i18n="faq3_q">What if my work does not match a ready system?</summary><p data-i18n="faq3_a">Then we build it custom: web, mobile, or both, shaped around how your team already works. Screens are drawn and approved before building, with a written scope.</p></details>
+      <details><summary data-i18n="faq4_q">Who owns the system and the data?</summary><p data-i18n="faq4_a">You do. The system is delivered on your account, your data stays yours, and modifications are made without disrupting or deleting what is already recorded.</p></details>
+      <details><summary data-i18n="faq5_q">Do you work in Arabic?</summary><p data-i18n="faq5_a">Arabic-first, right-to-left, with English when you need it. Every system above was built for Arabic-speaking teams first.</p></details>
+    </div>
+  </div></section>
+
+  <div class="wrap">
+    <div class="contact reveal" id="contact">
+      <h2 data-i18n="contact_title">Have a business system in mind?</h2>
+      <p data-i18n="contact_sub">Tell me what your team still runs on paper. Reach me through Workflow Systems for ready systems, on Upwork for freelance projects, or browse the code on GitHub.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://workflow-site.nadersoliman41.workers.dev/" target="_blank" rel="noopener">Workflow Systems ↗</a>
+        <a class="btn" href="https://www.upwork.com/freelancers/~012234b3c815bd8cb9" target="_blank" rel="noopener">Upwork ↗</a>
+        <a class="btn" href="https://github.com/NaderSoliman41" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
   </div>
-
-  <script>
-    /* =====================================================================
-       STATE & BILINGUAL CONTENT (English LTR + Arabic RTL)
-    ===================================================================== */
-    const state = {
-      lang: 'en',
-      theme: 'dark',
-      demoTab: 'clinic',
-      clinicMenu: 'owner',
-      orderingMode: 'delivery',
-      orderingBranch: 0,
-      orderingStep: 2,
-      gymCheckedIn: {},
-      workFilter: 'all',
-      activeTech: null,
-      baMode: 'after',
-      activeStep: 4, // 0-indexed (step 5 highlighted like original)
-    };
-
-    const COPY = {
-      en: {
-        brand: 'Nader Soliman',
-        nav_work: 'Work',
-        nav_approach: 'Approach',
-        nav_skills: 'Skills',
-        nav_upwork: 'Upwork',
-        lang_btn: 'العربية',
-        hero_title: 'I build the systems small businesses run on',
-        hero_lead: 'Full-stack developer. I turn the paper files, WhatsApp chats and spreadsheets a business depends on into one clear system: management systems, owner dashboards and ordering apps, in Arabic right-to-left or English.',
-        hero_sub: 'Built so far for clinics, restaurants, gyms and training centers.',
-        hero_pills: ['Management systems', 'Dashboards', 'Ordering and delivery apps', 'Arabic RTL and English'],
-        hero_cta_primary: 'Hire me on Upwork',
-        hero_cta_secondary: 'Explore projects',
-        hero_metrics: [
-          { num: '278', label: 'automated tests in the clinic system' },
-          { num: '4 apps', label: 'in one ordering platform' },
-          { num: 'RTL', label: 'Arabic interfaces in every project' }
-        ],
-        demo_tab_clinic: 'Clinic System',
-        demo_tab_ordering: 'Ordering App',
-        demo_tab_gym: 'Gym Front-Desk',
-        demo_interactive_hint: 'Interactive preview',
-        hero_caption: 'Interactive preview of the kinds of screens I build, using sample data. Try switching tabs or clicking inside.',
-        work_eyebrow: 'Selected Work',
-        work_title: 'Real systems built for real workflows',
-        work_intro: "Each project below is real code I wrote and shipped. Where a live demo isn't public yet, it's marked, and I'm happy to walk you through the system on a call.",
-        clear_filter: 'Clear',
-        filters: [
-          { id: 'all', label: 'All' },
-          { id: 'shipped', label: 'Case Studies' },
-          { id: 'prototype', label: 'Prototypes' },
-          { id: 'healthcare', label: 'Healthcare' },
-          { id: 'food', label: 'Restaurants' },
-          { id: 'gym', label: 'Gyms' },
-          { id: 'education', label: 'Training Centers' }
-        ],
-        view_details: 'View case study',
-        live_demo: 'Open live demo',
-        screenshots_label: 'Screenshots',
-        shot_hint: 'Real screens from the live demo. Click to enlarge.',
-        highlights_label: 'Key capabilities',
-        problem_label: 'The problem before',
-        solution_label: 'The system built',
-        roles_label: 'Roles supported',
-        stack_label: 'Technology stack',
-        modal_cta: 'Request a live walkthrough',
-        approach_eyebrow: 'Approach',
-        approach_title: 'How I build a system',
-        approach_intro: 'Small businesses lose money in the gaps between paper, WhatsApp and spreadsheets. I start from how the owner actually works and turn it into one system the whole team uses.',
-        ba_before_btn: 'Before',
-        ba_after_btn: 'After',
-        ba_before: [
-          { title: 'Paper files & lost history', desc: 'Patient charts, receipts and attendance live in notebooks. Finding last month’s balance takes hours.' },
-          { title: 'WhatsApp chaos', desc: 'Bookings, renewals and order changes get buried in chats with no single source of truth.' },
-          { title: 'Blind cashflow', desc: 'Owners only discover missing payments, late fees or commission gaps at the end of the month.' }
-        ],
-        ba_after: [
-          { title: 'One reliable database', desc: 'Every patient, member, student, session and order is logged once with an instant audit trail.' },
-          { title: 'Role-specific screens', desc: 'Owners, reception, doctors, drivers and parents each see a clean screen built for their exact job.' },
-          { title: 'Protected money logic', desc: 'Subscriptions, payouts, late fees and duplicate-order guards verified by automated tests.' }
-        ],
-        steps: [
-          { title: 'Map the workflow', short: 'Who does what, what gets paid, what goes wrong today.', detail: 'We start with a focused walkthrough of your real day-to-day operations so the system fits how your team actually works — not the other way around.', deliverable: 'Flowchart & scope' },
-          { title: 'Model the data and roles', short: 'Owner, staff and customer each see only what they need.', detail: 'Clean relational database schema, permission boundaries, financial ledger rules and audit logging designed before writing screens.', deliverable: 'Schema & role matrix' },
-          { title: 'Build the screens', short: 'Arabic RTL or English, made for phones and front-desk laptops.', detail: 'Responsive interfaces with proper Arabic typography, keyboard-friendly front-desk forms and fast mobile ordering flows.', deliverable: 'Interactive build' },
-          { title: 'Test the money logic', short: 'Payments, credits and payouts covered by automated tests.', detail: 'Edge cases like partial refunds, expired packages, network drops and duplicate submissions are locked down with automated tests.', deliverable: 'Automated test suite' },
-          { title: 'Deploy and hand over', short: 'Docker or cloud hosting, backups and a clear handover.', detail: 'One-command deployment for offline clinic laptops or cloud servers, encrypted automatic backups and clean documentation for your team.', deliverable: 'Live system + backups' }
-        ],
-        skills_eyebrow: 'Tech Stack',
-        skills_title: 'Tools I ship production systems with',
-        skills_hint: 'Click any skill to highlight matching projects',
-        skills: [
-          {
-            group: 'Front end',
-            items: ['React', 'Angular', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS', 'Material UI', 'React Query']
-          },
-          {
-            group: 'Mobile',
-            items: ['React Native', 'Expo']
-          },
-          {
-            group: 'Back end and data',
-            items: ['ASP.NET Core', 'C#', 'Entity Framework Core', 'SQL Server', 'Django', 'Django REST Framework', 'PostgreSQL', 'Supabase']
-          },
-          {
-            group: 'Delivery',
-            items: ['Docker', 'Nginx', 'Cloudflare Workers', 'Git & GitHub', 'Arabic RTL / English']
-          }
-        ],
-        cta_title: 'Have a business system in mind?',
-        cta_sub: 'Available for new projects on Upwork. Based in Egypt (UTC+2), working in Arabic and English.',
-        cta_btn: 'Hire me on Upwork',
-        cta_btn_copy: 'Copy project brief for Upwork',
-        copied_msg: 'Brief copied — ready to paste into your Upwork message!',
-        brief_heading: 'Quick project scope builder',
-        brief_type_label: 'What kind of system?',
-        brief_lang_label: 'Interface language',
-        brief_types: ['Clinic / Medical management system', 'Restaurant ordering & delivery platform', 'Gym front-desk & renewals app', 'Tutoring / Training center system', 'Custom business dashboard'],
-        brief_langs: ['Arabic (RTL) & English', 'Arabic (RTL) only', 'English only'],
-        footer_left: '© 2026 Nader Soliman · Full-Stack Developer · Egypt (UTC+2)',
-        footer_right: 'Enhanced interactive edition · Arabic RTL & English LTR'
-      },
-      ar: {
-        brand: 'نادر سليمان',
-        nav_work: 'الأعمال',
-        nav_approach: 'طريقة العمل',
-        nav_skills: 'المهارات',
-        nav_upwork: 'أب وورك',
-        lang_btn: 'English',
-        hero_title: 'أبني الأنظمة التي تدير بها المشاريع الصغيرة عملها اليومي',
-        hero_lead: 'مطور Full-Stack. أحوّل الدفاتر الورقية، رسائل واتساب، وملفات الإكسل إلى نظام واحد واضح: أنظمة إدارة، لوحات متابعة للمالك، وتطبيقات طلبات — بالعربية RTL أو الإنجليزية.',
-        hero_sub: 'أنظمة مبنية بالفعل لعيادات، مطاعم، جيمات، ومراكز تدريب.',
-        hero_pills: ['أنظمة إدارة متكاملة', 'لوحات تحكم وتقارير', 'تطبيقات طلبات وتوصيل', 'عربي RTL وإنجليزي'],
-        hero_cta_primary: 'تواصل عبر Upwork',
-        hero_cta_secondary: 'استعرض المشاريع',
-        hero_metrics: [
-          { num: '278', label: 'اختبار آلي في نظام العيادة' },
-          { num: '4 تطبيقات', label: 'في منصة طلبات واحدة' },
-          { num: 'RTL', label: 'واجهات عربية في كل مشروع' }
-        ],
-        demo_tab_clinic: 'نظام العيادة',
-        demo_tab_ordering: 'تطبيق الطلبات',
-        demo_tab_gym: 'استقبال الجيم',
-        demo_interactive_hint: 'معاينة تفاعلية',
-        hero_caption: 'معاينة تفاعلية لشكل الشاشات التي أبنيها ببيانات تجريبية. جرّب التبديل بين التبويبات والضغط بالداخل.',
-        work_eyebrow: 'أعمال مختارة',
-        work_title: 'أنظمة حقيقية مبنية لاحتياجات عمل فعلية',
-        work_intro: 'كل مشروع هنا هو كود حقيقي قمت بكتابته وتنفيذه. المشاريع التي لم يُنشر لها رابط عام بعد موضّحة، ويسعدني عرض النظام مباشرًة خلال مكالمة.',
-        clear_filter: 'إلغاء',
-        filters: [
-          { id: 'all', label: 'الكل' },
-          { id: 'shipped', label: 'دراسات حالة' },
-          { id: 'prototype', label: 'نماذج أولية' },
-          { id: 'healthcare', label: 'عيادات' },
-          { id: 'food', label: 'مطاعم وتوصيل' },
-          { id: 'gym', label: 'جيم' },
-          { id: 'education', label: 'مراكز تعليمية' }
-        ],
-        view_details: 'تفاصيل المشروع',
-        live_demo: 'جرّب العرض الحي',
-        screenshots_label: 'لقطات من النظام',
-        shot_hint: 'شاشات حقيقية من العرض الحي. اضغط للتكبير.',
-        highlights_label: 'أبرز المميزات',
-        problem_label: 'المشكلة قبل النظام',
-        solution_label: 'الحل الذي تم بناؤه',
-        roles_label: 'الصلاحيات والأدوار',
-        stack_label: 'التقنيات المستخدمة',
-        modal_cta: 'اطلب عرضًا مباشرًا للنظام',
-        approach_eyebrow: 'طريقة العمل',
-        approach_title: 'كيف أبني النظام؟',
-        approach_intro: 'المشاريع الصغيرة تخسر وقتًا ومالًا في الفجوات بين الورق وواتساب والإكسل. أبدأ بفهم طريقة عمل المالك الفعلية ثم أحوّلها لنظام واحد يستخدمه الفريق كله.',
-        ba_before_btn: 'قبل النظام',
-        ba_after_btn: 'بعد النظام',
-        ba_before: [
-          { title: 'دفاتر ورقية وبيانات ضائعة', desc: 'ملفات المرضى والإيصالات والحضور في كراسات. مراجعة حسابات الشهر الماضي تستغرق ساعات.' },
-          { title: 'فوضى رسائل واتساب', desc: 'الحجوزات والتجديدات وتعديلات الطلبات تتوه داخل المحادثات بدون مرجع واحد موثوق.' },
-          { title: 'رؤية ضبابية للتدفق المالي', desc: 'المالك يكتشف المتأخرات أو أخطاء الحسابات والعمولات في نهاية الشهر فقط.' }
-        ],
-        ba_after: [
-          { title: 'قاعدة بيانات واحدة موثوقة', desc: 'كل مريض أو عضو أو طالب أو طلب يُسجّل مرة واحدة مع سجل كامل لكل تعديل.' },
-          { title: 'شاشات مخصصة لكل دور', desc: 'المالك والاستقبال والأطباء والمندوبون وأولياء الأمور يرى كلٌ منهم ما يحتاجه فقط.' },
-          { title: 'حماية دقيقة للحسابات', desc: 'الاشتراكات والمستحقات والغرامات ومنع التكرار محمية باختبارات آلية.' }
-        ],
-        steps: [
-          { title: 'تحليل سير العمل', short: 'من يفعل ماذا، كيف يتم الدفع، وأين تحدث الأخطاء اليوم.', detail: 'نبدأ بمراجعة سريعة ليوم العمل الحقيقي لديك حتى يلائم النظام طريقة فريقك الفعلية بدلًا من العكس.', deliverable: 'خريطة عمل ونطاق' },
-          { title: 'تصميم البيانات والصلاحيات', short: 'المالك والموظف والعميل يرى كل منهم ما يخصه فقط.', detail: 'بناء هيكل قاعدة بيانات متين، حدود صلاحيات واضحة، وقواعد مالية وسجل تدقيق قبل البدء في الشاشات.', deliverable: 'هيكل البيانات والأدوار' },
-          { title: 'بناء الواجهات', short: 'عربي RTL أو إنجليزي، مناسب للموبايل ولابتوب الاستقبال.', detail: 'تصميم متجاوب بخط عربي واضح، شاشات إدخال سريعة للاستقبال، وتجربة طلب سلسة على الهاتف.', deliverable: 'نسخة تفاعلية' },
-          { title: 'اختبار المنطق المالي', short: 'المدفوعات والأرصدة والمستحقات مغطاة باختبارات آلية.', detail: 'التعامل مع حالات مثل الاسترداد الجزئي، انتهاء الباقات، انقطاع الإنترنت ومنع تكرار الطلبات.', deliverable: 'اختبارات آلية شاملة' },
-          { title: 'التشغيل والتسليم', short: 'Docker أو استضافة سحابية، نسخ احتياطي وتسليم واضح.', detail: 'تثبيت سهل على جهاز العيادة دون إنترنت أو على السحابة، مع نسخ احتياطي مشفّر وتوثيق واضح للفريق.', deliverable: 'نظام جاهز + نسخ احتياطي' }
-        ],
-        skills_eyebrow: 'التقنيات',
-        skills_title: 'الأدوات التي أبني بها الأنظمة الفعلية',
-        skills_hint: 'اضغط على أي مهارة لتمييز المشاريع التي تستخدمها',
-        skills: [
-          {
-            group: 'الواجهة الأمامية',
-            items: ['React', 'Angular', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS', 'Material UI', 'React Query']
-          },
-          {
-            group: 'تطبيقات الموبايل',
-            items: ['React Native', 'Expo']
-          },
-          {
-            group: 'الخلفية والبيانات',
-            items: ['ASP.NET Core', 'C#', 'Entity Framework Core', 'SQL Server', 'Django', 'Django REST Framework', 'PostgreSQL', 'Supabase']
-          },
-          {
-            group: 'التشغيل والنشر',
-            items: ['Docker', 'Nginx', 'Cloudflare Workers', 'Git & GitHub', 'Arabic RTL / English']
-          }
-        ],
-        cta_title: 'هل لديك فكرة نظام لمشروعك؟',
-        cta_sub: 'متاح لمشاريع جديدة عبر Upwork. مقيم في مصر (UTC+2) وأعمل بالعربية والإنجليزية.',
-        cta_btn: 'توظيف عبر Upwork',
-        cta_btn_copy: 'نسخ وصف المشروع لـ Upwork',
-        copied_msg: 'تم نسخ الرسالة — جاهزة للصق في Upwork!',
-        brief_heading: 'مولّد سريع لوصف المشروع',
-        brief_type_label: 'ما نوع النظام المطلوب؟',
-        brief_lang_label: 'لغة الواجهة',
-        brief_types: ['نظام إدارة عيادة / مركز طبي', 'منصة طلبات وتوصيل مطاعم', 'تطبيق استقبال وتجديدات جيم', 'نظام سنتر تعليمي / مركز تدريب', 'لوحة تحكم مخصصة للأعمال'],
-        brief_langs: ['عربي (RTL) وإنجليزي', 'عربي (RTL) فقط', 'إنجليزي فقط'],
-        footer_left: '© 2026 نادر سليمان · مطور Full-Stack · مصر (UTC+2)',
-        footer_right: 'نسخة محسّنة تفاعلية · عربي RTL وإنجليزي LTR'
-      }
-    };
-
-    let PROJECTS = [
-      {
-        "id": "clinic",
-        "type": "shipped",
-        "categoryKey": "healthcare",
-        "isLiveDot": true,
-        "category": {
-          "en": "Healthcare",
-          "ar": "الرعاية الصحية"
-        },
-        "title": {
-          "en": "Clinic management system",
-          "ar": "نظام إدارة عيادة علاج طبيعي"
-        },
-        "status": {
-          "en": "Case study · live walkthrough on request",
-          "ar": "دراسة حالة · عرض مباشر عند الطلب"
-        },
-        "metrics": [
-          {
-            "num": "278",
-            "label": {
-              "en": "automated tests",
-              "ar": "اختبار آلي"
-            }
-          },
-          {
-            "num": "17",
-            "label": {
-              "en": "screens",
-              "ar": "شاشة"
-            }
-          },
-          {
-            "num": "3",
-            "label": {
-              "en": "staff roles",
-              "ar": "صلاحيات"
-            }
-          }
-        ],
-        "description": {
-          "en": "A full management system for a private physical-therapy clinic, built for a real client. It replaces paper files and manual payment tracking with one Arabic system for the owner, reception and doctors. It runs on the clinic's own network without internet and can also be hosted online.",
-          "ar": "نظام إدارة متكامل لعيادة علاج طبيعي خاصة مبني لعميل حقيقي. يستبدل الملفات الورقية ومتابعة المدفوعات اليدوية بنظام عربي واحد للمالك والاستقبال والأطباء. يعمل على شبكة العيادة المحلية بدون إنترنت ويمكن استضافته أونلاين."
-        },
-        "problem": {
-          "en": "Patient histories, session credits, late payments and doctor commissions were scattered across paper notebooks and spreadsheets — slow to reconcile and vulnerable to mistakes.",
-          "ar": "ملفات المرضى وأرصدة الجلسات والمتأخرات ومستحقات الأطباء كانت موزعة بين دفاتر ورقية وملفات إكسل مما يسبب بطء المراجعة وأخطاء الحسابات."
-        },
-        "solution": {
-          "en": "Built an offline-first Django + React RTL platform with encrypted automated backups, full audit trail on every edit, and 278 automated tests protecting all billing and payout logic.",
-          "ar": "تم بناء نظام يعمل بدون إنترنت باستخدام Django و React RTL مع نسخ احتياطي آلي مشفّر وسجل تدقيق كامل لكل تعديل و278 اختبارًا آليًا لحماية الحسابات والمستحقات."
-        },
-        "roles": {
-          "en": [
-            "Owner",
-            "Reception",
-            "Doctors"
-          ],
-          "ar": [
-            "المالك",
-            "الاستقبال",
-            "الأطباء"
-          ]
-        },
-        "features": {
-          "en": [
-            "Patient files and assessments",
-            "Session booking",
-            "Subscription packages and session credits",
-            "Payments, late fees and doctor payouts",
-            "Owner dashboard with daily and monthly figures",
-            "Audit log of every change",
-            "Encrypted automatic backups",
-            "Offline install for the clinic laptop"
-          ],
-          "ar": [
-            "ملفات المرضى والتقييمات الطبية",
-            "حجز وجدولة الجلسات",
-            "باقات الاشتراك ورصيد الجلسات",
-            "المدفوعات وغرامات التأخير ومستحقات الأطباء",
-            "لوحة المالك بالأرقام اليومية والشهرية",
-            "سجل تدقيق لكل تعديل داخل النظام",
-            "نسخ احتياطي آلي مشفّر",
-            "تثبيت محلي على لابتوب العيادة بدون إنترنت"
-          ]
-        },
-        "stack": [
-          "Django",
-          "Django REST Framework",
-          "PostgreSQL",
-          "React",
-          "TypeScript",
-          "Material UI",
-          "Docker",
-          "Nginx"
-        ]
-      },
-      {
-        "id": "educore",
-        "type": "shipped",
-        "categoryKey": "education",
-        "isLiveDot": true,
-        "category": {
-          "en": "Training centers",
-          "ar": "مراكز التدريب والتعليم"
-        },
-        "title": {
-          "en": "EduCore: tutoring centre management",
-          "ar": "EduCore: نظام إدارة السناتر التعليمية"
-        },
-        "status": {
-          "en": "Live demo · sample data, no sign-up",
-          "ar": "عرض حي · بيانات وهمية بدون تسجيل"
-        },
-        "liveUrl": "https://educore-demo.nadersoliman41.workers.dev/",
-        "metrics": [
-          {
-            "num": "387+",
-            "label": {
-              "en": "automated tests",
-              "ar": "اختبار آلي"
-            }
-          },
-          {
-            "num": "15",
-            "label": {
-              "en": "modules",
-              "ar": "وحدة في النظام"
-            }
-          },
-          {
-            "num": "5",
-            "label": {
-              "en": "switchable designs",
-              "ar": "تصميمات قابلة للتبديل"
-            }
-          }
-        ],
-        "description": {
-          "en": "A complete Arabic management system for private tutoring centres: students, groups, teachers, attendance, monthly fees, payments, teacher pay and reports. One platform serves many centres, each on its own domain with its own data, plan and design.",
-          "ar": "نظام عربي متكامل لإدارة السناتر التعليمية: الطلاب والمجموعات والمدرسين والحضور والاشتراكات الشهرية والمدفوعات ومرتبات المدرسين والتقارير. منصة واحدة تخدم أكثر من سنتر، لكل سنتر دومين وبيانات وباقة وتصميم خاص به."
-        },
-        "problem": {
-          "en": "Centres tracked fees in notebooks and WhatsApp, lost track of who still owed money from past months, and worked out each teacher's share by hand at the end of the month.",
-          "ar": "كانت السناتر تتابع الاشتراكات في دفاتر وعلى واتساب، ولا تعرف بسهولة من عليه متأخرات من الشهور السابقة، وتحسب نصيب كل مدرس يدويًا في آخر الشهر."
-        },
-        "solution": {
-          "en": "An ASP.NET Core + SQL Server back end with an Angular front end. Every centre's data is isolated at the database level, money rules are enforced by the database itself, every change is audited, and features are switched on per plan.",
-          "ar": "خلفية ASP.NET Core و SQL Server مع واجهة Angular. بيانات كل سنتر معزولة على مستوى قاعدة البيانات، وقواعد الحسابات تفرضها قاعدة البيانات نفسها، وكل تعديل مسجّل، والخصائص تُفعَّل حسب باقة السنتر."
-        },
-        "roles": {
-          "en": [
-            "Manager",
-            "Secretary",
-            "Teacher",
-            "Platform admin"
-          ],
-          "ar": [
-            "المدير",
-            "السكرتارية",
-            "المدرس",
-            "إدارة المنصة"
-          ]
-        },
-        "features": {
-          "en": [
-            "Daily dashboard: today's groups, money collected and what is still owed",
-            "Students and groups, with import and export to Excel",
-            "Attendance by student card, scanned with a camera or typed",
-            "Weekly timetable by teacher, grade and subject, ready to print",
-            "Monthly fees, payments and numbered receipts",
-            "Overdue report by age, with one-tap WhatsApp reminders",
-            "Teacher pay by percentage or per session",
-            "Exams, expenses and net profit",
-            "Staff accounts with roles and a full audit log",
-            "Many centres on one platform, each with its own domain, plan and design"
-          ],
-          "ar": [
-            "لوحة يومية: مجموعات اليوم والمحصّل والمتبقي",
-            "الطلاب والمجموعات مع استيراد وتصدير Excel",
-            "الحضور بكارت الطالب بالكاميرا أو بإدخال الكود",
-            "جدول أسبوعي حسب المدرس والصف والمادة جاهز للطباعة",
-            "الاشتراكات الشهرية والمدفوعات والإيصالات المرقّمة",
-            "تقرير المتأخرات حسب المدة مع تذكير واتساب بضغطة",
-            "مرتبات المدرسين بالنسبة أو بالحصة",
-            "الامتحانات والمصروفات وصافي الربح",
-            "حسابات الموظفين بالصلاحيات وسجل كامل لكل عملية",
-            "أكثر من سنتر على منصة واحدة، لكل سنتر دومين وباقة وتصميم"
-          ]
-        },
-        "screenshots": [
-          {
-            "src": "assets/projects/educore/dashboard.webp",
-            "caption": {
-              "en": "Manager dashboard",
-              "ar": "لوحة المدير"
-            }
-          },
-          {
-            "src": "assets/projects/educore/timetable.webp",
-            "caption": {
-              "en": "Weekly timetable",
-              "ar": "الجدول الأسبوعي"
-            }
-          },
-          {
-            "src": "assets/projects/educore/overdue.webp",
-            "caption": {
-              "en": "Overdue fees by age",
-              "ar": "المتأخرات حسب المدة"
-            }
-          },
-          {
-            "src": "assets/projects/educore/payroll.webp",
-            "caption": {
-              "en": "Teacher payroll",
-              "ar": "مرتبات المدرسين"
-            }
-          },
-          {
-            "src": "assets/projects/educore/students.webp",
-            "caption": {
-              "en": "Students list",
-              "ar": "قائمة الطلاب"
-            }
-          }
-        ],
-        "stack": [
-          "ASP.NET Core",
-          "C#",
-          "Entity Framework Core",
-          "SQL Server",
-          "Angular",
-          "TypeScript",
-          "Arabic RTL"
-        ]
-      },
-      {
-        "id": "bagour",
-        "type": "shipped",
-        "categoryKey": "food",
-        "isLiveDot": true,
-        "category": {
-          "en": "Restaurants and delivery",
-          "ar": "المطاعم والتوصيل"
-        },
-        "title": {
-          "en": "Bagour food ordering platform",
-          "ar": "منصة طلب الطعام — الباجور"
-        },
-        "status": {
-          "en": "Case study · live demo coming",
-          "ar": "دراسة حالة · عرض حي قريبًا"
-        },
-        "metrics": [
-          {
-            "num": "4",
-            "label": {
-              "en": "connected apps",
-              "ar": "تطبيقات متصلة"
-            }
-          },
-          {
-            "num": "2",
-            "label": {
-              "en": "ways to order",
-              "ar": "طرق للطلب"
-            }
-          }
-        ],
-        "description": {
-          "en": "A multi-restaurant ordering platform for one city: a customer mobile app plus separate dashboards for restaurants, drivers and the platform admin, all sharing one live database.",
-          "ar": "منصة طلب طعام متعددة المطاعم لمدينة واحدة: تطبيق موبايل للعميل بالإضافة إلى لوحات تحكم منفصلة للمطاعم والمندوبين وإدارة المنصة — جميعها متصلة بقاعدة بيانات حية واحدة."
-        },
-        "problem": {
-          "en": "Local restaurants relied on phone calls and chat messages, causing missed orders, duplicate submissions on weak mobile networks, and unclear delivery status.",
-          "ar": "المطاعم المحلية كانت تعتمد على المكالمات ورسائل الدردشة، مما يؤدي لضياع الطلبات وتكرارها عند ضعف الشبكة وعدم وضوح حالة التوصيل."
-        },
-        "solution": {
-          "en": "Designed a 4-app real-time ecosystem powered by Supabase + PostgreSQL with idempotent order protection, branch-aware pickup, driver assignment and commission tracking.",
-          "ar": "تم تصميم منظومة من 4 تطبيقات متصلة لحظيًا عبر Supabase و PostgreSQL مع حماية ضد تكرار الطلبات عند انقطاع الشبكة وتتبع مباشر وإدارة للعمولات."
-        },
-        "roles": {
-          "en": [
-            "Customer",
-            "Restaurant",
-            "Driver",
-            "Platform Admin"
-          ],
-          "ar": [
-            "العميل",
-            "المطعم",
-            "المندوب",
-            "مدير المنصة"
-          ]
-        },
-        "features": {
-          "en": [
-            "Delivery or pickup, with the pickup branch chosen in the app",
-            "Restaurant menus, offers and featured picks",
-            "Live order tracking",
-            "Driver assignment and delivery status",
-            "Protection against duplicate orders and duplicate charges when the network drops",
-            "Admin control over restaurants and commissions"
-          ],
-          "ar": [
-            "توصيل أو استلام من الفرع مع اختيار الفرع من التطبيق",
-            "قوائم الطعام والعروض والمطاعم المميزة",
-            "تتبع مباشر لحالة الطلب",
-            "تعيين المندوبين ومتابعة حالة التوصيل",
-            "حماية ضد تكرار الطلبات والخصم عند ضعف الشبكة",
-            "تحكم الإدارة في المطاعم والعمولات"
-          ]
-        },
-        "stack": [
-          "React Native",
-          "Expo",
-          "Next.js",
-          "React",
-          "Supabase",
-          "PostgreSQL",
-          "Cloudflare Workers"
-        ]
-      },
-      {
-        "id": "gym",
-        "type": "prototype",
-        "categoryKey": "gym",
-        "isLiveDot": false,
-        "category": {
-          "en": "Gyms",
-          "ar": "الأندية الرياضية"
-        },
-        "title": {
-          "en": "Gym front-desk app",
-          "ar": "تطبيق استقبال الجيم"
-        },
-        "status": {
-          "en": "Prototype · demo after final polish",
-          "ar": "نموذج أولي · عرض بعد اللمسات النهائية"
-        },
-        "metrics": [
-          {
-            "num": "1-tap",
-            "label": {
-              "en": "check-in flow",
-              "ar": "تسجيل حضور فوري"
-            }
-          },
-          {
-            "num": "WA",
-            "label": {
-              "en": "ready reminders",
-              "ar": "تذكير واتساب جاهز"
-            }
-          }
-        ],
-        "description": {
-          "en": "An Arabic front-desk tool for a gym: check members in, see who is about to expire and send renewal reminders. Built mobile-first for the reception phone or tablet.",
-          "ar": "أداة عربية لاستقبال الجيم: تسجيل حضور الأعضاء، معرفة الاشتراكات التي أوشكت على الانتهاء، وإرسال تذكيرات التجديد. مصممة أولًا للهاتف والتابلت."
-        },
-        "problem": {
-          "en": "Reception staff struggled to catch expiring memberships on busy evenings and manually typed renewal messages every week.",
-          "ar": "موظفو الاستقبال يواجهون صعوبة في متابعة الاشتراكات المنتهية وقت الذروة ويكتبون رسائل التذكير يدويًا كل أسبوع."
-        },
-        "solution": {
-          "en": "A snappy mobile-first RTL interface with instant member lookup, visual monthly attendance calendar, revenue breakdown and one-click prepared WhatsApp reminders.",
-          "ar": "واجهة عربية سريعة للهاتف مع بحث فوري وتسجيل حضور وتقويم شهري وملخص للإيرادات ورسائل واتساب جاهزة للتجديد بضغطة واحدة."
-        },
-        "roles": {
-          "en": [
-            "Reception",
-            "Gym Owner"
-          ],
-          "ar": [
-            "الاستقبال",
-            "مالك الجيم"
-          ]
-        },
-        "features": {
-          "en": [
-            "Quick check-in and member search",
-            "Packages and single sessions",
-            "Monthly attendance calendar per member",
-            "Expiring memberships with prepared WhatsApp reminders",
-            "Collected, late and expected income"
-          ],
-          "ar": [
-            "تسجيل حضور سريع وبحث عن الأعضاء",
-            "دعم الباقات والحصص الفردية",
-            "تقويم حضور شهري لكل عضو",
-            "الاشتراكات القريبة من الانتهاء مع تذكيرات واتساب جاهزة",
-            "عرض الإيرادات المحصّلة والمتأخرة والمتوقعة"
-          ]
-        },
-        "stack": [
-          "React",
-          "Tailwind CSS",
-          "Cloudflare Workers",
-          "Arabic RTL / English"
-        ]
-      }
-    ];
-
-    /* =====================================================================
-       RENDER FUNCTIONS
-    ===================================================================== */
-    function setText(el, str) { if (el) el.textContent = str; }
-
-
-    function applyLanguage() {
-      const t = COPY[state.lang];
-      const isAr = state.lang === 'ar';
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
-
-      setText(document.getElementById('brand-name'), t.brand);
-      setText(document.getElementById('lang-toggle'), t.lang_btn);
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (typeof t[key] === 'string') el.textContent = t[key];
-      });
-
-      // Hero Pills
-      document.getElementById('hero-pills').innerHTML = t.hero_pills.map(p =>
-        `<span class="px-3 py-1 rounded-full text-[12.5px] border" style="border-color: var(--border-strong); color: var(--text-secondary); background: var(--bg-elevated);">${p}</span>`
-      ).join('');
-
-      // Hero Metrics
-      document.getElementById('hero-metrics').innerHTML = t.hero_metrics.map(m => `
-        <div class="space-y-1">
-          <p class="text-[22px] sm:text-[26px] font-bold tabular-nums tracking-tight" style="color: var(--text);">${m.num}</p>
-          <p class="text-[12px] leading-snug" style="color: var(--text-muted);">${m.label}</p>
-        </div>
-      `).join('');
-
-      renderDemo();
-      renderWorkFilters();
-      renderProjects();
-      renderBeforeAfter();
-      renderProcessSteps();
-      renderSkills();
-      renderBriefBuilder();
-    }
-
-    /* Interactive Hero Demo */
-    function renderDemo() {
-      const isAr = state.lang === 'ar';
-      document.querySelectorAll('[data-demo]').forEach(btn => {
-        btn.dataset.active = String(btn.dataset.demo === state.demoTab);
-      });
-
-      const winLabel = document.getElementById('demo-window-label');
-      const canvas = document.getElementById('demo-canvas');
-
-      if (state.demoTab === 'clinic') {
-        winLabel.textContent = 'clinic-system.local';
-        const menuItems = isAr
-          ? [
-              { id: 'owner', label: 'لوحة المالك' },
-              { id: 'patients', label: 'المرضى' },
-              { id: 'bookings', label: 'الحجوزات' },
-              { id: 'subs', label: 'الاشتراكات' },
-              { id: 'payments', label: 'المدفوعات' }
-            ]
-          : [
-              { id: 'owner', label: 'Owner board' },
-              { id: 'patients', label: 'Patients' },
-              { id: 'bookings', label: 'Bookings' },
-              { id: 'subs', label: 'Packages' },
-              { id: 'payments', label: 'Payments' }
-            ];
-
-        const bars = [
-          { day: isAr ? 'س' : 'S', h: 42, val: '6,200' },
-          { day: isAr ? 'ح' : 'S', h: 58, val: '8,100' },
-          { day: isAr ? 'ن' : 'M', h: 48, val: '7,050' },
-          { day: isAr ? 'ث' : 'T', h: 92, val: '12,400', active: true },
-          { day: isAr ? 'ر' : 'W', h: 64, val: '8,950' },
-          { day: isAr ? 'خ' : 'T', h: 52, val: '5,800' }
-        ];
-
-        const tabView = {
-          owner: `
-            <div class="grid grid-cols-3 gap-2 min-w-0">
-              <div class="bg-white rounded-xl p-2 sm:p-2.5 border min-w-0" style="border-color: var(--mockup-border);">
-                <p class="text-[10.5px] sm:text-[11px] truncate" style="color: var(--mockup-muted);">${isAr ? 'جلسات اليوم' : "Today's sessions"}</p>
-                <p class="text-[16px] sm:text-[18px] font-bold tabular-nums mt-0.5">18</p>
-              </div>
-              <div class="bg-white rounded-xl p-2 sm:p-2.5 border min-w-0" style="border-color: var(--mockup-border);">
-                <p class="text-[10.5px] sm:text-[11px] truncate" style="color: var(--mockup-muted);">${isAr ? 'مرضى نشطين' : 'Active patients'}</p>
-                <p class="text-[16px] sm:text-[18px] font-bold tabular-nums mt-0.5">142</p>
-              </div>
-              <div class="bg-white rounded-xl p-2 sm:p-2.5 border min-w-0" style="border-color: var(--mockup-border);">
-                <p class="text-[10.5px] sm:text-[11px] truncate" style="color: var(--mockup-muted);">${isAr ? 'تحصيل الشهر' : 'Monthly total'}</p>
-                <p class="text-[14px] sm:text-[17px] font-bold tabular-nums mt-0.5">48,500</p>
-              </div>
-            </div>
-            <div class="bg-white rounded-xl p-3 border space-y-2 min-w-0" style="border-color: var(--mockup-border);">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <p class="text-[11.5px] font-semibold">${isAr ? 'التحصيل الأسبوعي' : 'Weekly collections'}</p>
-                <span class="text-[11px] px-2 py-0.5 rounded-full shrink-0" style="background: #f5ecdc; color: #8c6321;">${isAr ? 'ذروة: 12,400' : 'Peak: 12,400'}</span>
-              </div>
-              <div class="h-24 flex items-end gap-2 pt-2">
-                ${bars.map(b => `
-                  <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end min-w-0">
-                    <div class="bar-col w-full rounded-t-md cursor-pointer" title="${b.val}"
-                         style="height:${b.h}%; background:${b.active ? '#c99c52' : '#9ab0a7'};"></div>
-                    <span class="text-[10.5px]" style="color: var(--mockup-muted);">${b.day}</span>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-            <div class="space-y-1.5 min-w-0">
-              <div class="bg-white rounded-xl px-3 py-2 border flex items-center justify-between gap-2 text-[12px] min-w-0" style="border-color: var(--mockup-border);">
-                <span class="min-w-0">${isAr ? 'جلسة تقييم · ١٠:٠٠ ص' : 'Assessment session · 10:00 AM'}</span>
-                <span class="font-semibold px-2 py-0.5 rounded-full text-[11px] shrink-0" style="background:#e5f4ec; color:#1f7a4d;">${isAr ? 'مؤكدة' : 'Confirmed'}</span>
-              </div>
-              <div class="bg-white rounded-xl px-3 py-2 border flex items-center justify-between gap-2 text-[12px] min-w-0" style="border-color: var(--mockup-border);">
-                <span class="min-w-0">${isAr ? 'تجديد اشتراك · ١٢ جلسة' : 'Package renewal · 12 sessions'}</span>
-                <span class="font-semibold px-2 py-0.5 rounded-full text-[11px] shrink-0" style="background:#e5f4ec; color:#1f7a4d;">${isAr ? 'مدفوع' : 'Paid'}</span>
-              </div>
-            </div>
-          `,
-          patients: `
-            <div class="bg-white rounded-xl p-3 border space-y-2" style="border-color: var(--mockup-border);">
-              <p class="text-[12px] font-semibold">${isAr ? 'أحدث ملفات المرضى' : 'Recent patient records'}</p>
-              ${[
-                { n: isAr ? 'أحمد محمود' : 'Ahmed Mahmoud', p: isAr ? 'علاج طبيعي للركبة' : 'Knee rehab', rem: isAr ? 'متبقي 5 جلسات' : '5 sessions left' },
-                { n: isAr ? 'سارة حسن' : 'Sara Hassan', p: isAr ? 'آلام أسفل الظهر' : 'Lower back therapy', rem: isAr ? 'متبقي 2 جلسات' : '2 sessions left' },
-                { n: isAr ? 'كريم علي' : 'Karim Ali', p: isAr ? 'تأهيل كتف' : 'Shoulder recovery', rem: isAr ? 'باقة جديدة' : 'New package' }
-              ].map(r => `
-                <div class="flex items-center justify-between py-2 border-t text-[12px]" style="border-color: var(--mockup-border);">
-                  <div><p class="font-semibold">${r.n}</p><p class="text-[11px]" style="color: var(--mockup-muted);">${r.p}</p></div>
-                  <span class="text-[11px] px-2 py-0.5 rounded-full" style="background:#f2eee6; color:#3d5351;">${r.rem}</span>
-                </div>
-              `).join('')}
-            </div>
-          `,
-          bookings: `
-            <div class="bg-white rounded-xl p-3 border space-y-2" style="border-color: var(--mockup-border);">
-              <p class="text-[12px] font-semibold">${isAr ? 'جدول جلسات اليوم' : "Today's schedule"}</p>
-              ${[
-                { t: '10:00', d: isAr ? 'د. منى · تقييم' : 'Dr. Mona · Assessment', st: isAr ? 'مؤكدة' : 'Confirmed', c: '#e5f4ec', tc: '#1f7a4d' },
-                { t: '11:30', d: isAr ? 'د. طارق · علاج كهربائي' : 'Dr. Tarek · Electrotherapy', st: isAr ? 'قيد الانتظار' : 'Waiting', c: '#fcf2df', tc: '#9a6518' },
-                { t: '13:00', d: isAr ? 'د. منى · متابعة' : 'Dr. Mona · Follow-up', st: isAr ? 'مؤكدة' : 'Confirmed', c: '#e5f4ec', tc: '#1f7a4d' }
-              ].map(b => `
-                <div class="flex items-center justify-between py-2 border-t text-[12px]" style="border-color: var(--mockup-border);">
-                  <div class="flex items-center gap-2.5"><span class="font-mono font-semibold text-[11px]">${b.t}</span><span>${b.d}</span></div>
-                  <span class="text-[11px] px-2 py-0.5 rounded-full font-medium" style="background:${b.c}; color:${b.tc};">${b.st}</span>
-                </div>
-              `).join('')}
-            </div>
-          `,
-          subs: `
-            <div class="bg-white rounded-xl p-3 border space-y-2" style="border-color: var(--mockup-border);">
-              <p class="text-[12px] font-semibold">${isAr ? 'الباقات النشطة' : 'Active packages'}</p>
-              ${[
-                { name: isAr ? 'باقة 12 جلسة' : '12-session pack', count: '64', pct: 78 },
-                { name: isAr ? 'باقة 6 جلسات' : '6-session pack', count: '41', pct: 52 },
-                { name: isAr ? 'جلسات فردية' : 'Single sessions', count: '37', pct: 34 }
-              ].map(s => `
-                <div class="space-y-1 pt-2 border-t" style="border-color: var(--mockup-border);">
-                  <div class="flex justify-between text-[12px]"><span>${s.name}</span><span class="font-semibold tabular-nums">${s.count}</span></div>
-                  <div class="h-2 rounded-full overflow-hidden" style="background:#ece6d9;"><div class="h-full rounded-full" style="width:${s.pct}%; background:#c99c52;"></div></div>
-                </div>
-              `).join('')}
-            </div>
-          `,
-          payments: `
-            <div class="bg-white rounded-xl p-3 border space-y-2" style="border-color: var(--mockup-border);">
-              <p class="text-[12px] font-semibold">${isAr ? 'ملخص المدفوعات ومستحقات الأطباء' : 'Payments & doctor payouts'}</p>
-              <div class="grid grid-cols-2 gap-2 pt-1">
-                <div class="p-2.5 rounded-lg" style="background:#e5f4ec;"><p class="text-[11px]" style="color:#1f7a4d;">${isAr ? 'محصّل' : 'Collected'}</p><p class="font-bold text-[16px] tabular-nums" style="color:#144d31;">48,500</p></div>
-                <div class="p-2.5 rounded-lg" style="background:#fcf2df;"><p class="text-[11px]" style="color:#9a6518;">${isAr ? 'متأخرات' : 'Pending'}</p><p class="font-bold text-[16px] tabular-nums" style="color:#6d450d;">4,200</p></div>
-              </div>
-              <p class="text-[11px] pt-2" style="color: var(--mockup-muted);">${isAr ? 'جميع التعديلات المالية مسجلة في سجل التدقيق الآلي.' : 'Every financial change is logged in the audit trail.'}</p>
-            </div>
-          `
-        };
-
-        canvas.innerHTML = `
-          <div class="grid sm:grid-cols-12 gap-3.5 min-w-0">
-            <div class="sm:col-span-4 space-y-1 min-w-0">
-              <p class="text-[11px] font-medium px-2 pb-1" style="color: var(--mockup-muted);">${isAr ? 'صباح الخير، ملخص اليوم' : "Good morning, today's view"}</p>
-              <div class="flex sm:flex-col gap-1 overflow-x-auto pb-1 max-w-full">
-                ${menuItems.map(item => `
-                  <button type="button" data-clinic-menu="${item.id}"
-                    class="text-start px-3 py-1.5 rounded-lg text-[12px] whitespace-nowrap shrink-0 cursor-pointer transition-colors ${state.clinicMenu === item.id ? 'font-semibold' : ''}"
-                    style="${state.clinicMenu === item.id ? 'background:#c99c52; color:#0b1c1d;' : 'color:#3a504e; background:rgba(255,255,255,0.55);'}">
-                    ${item.label}
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-            <div class="sm:col-span-8 space-y-2.5 min-w-0">
-              ${tabView[state.clinicMenu] || tabView.owner}
-            </div>
-          </div>
-        `;
-
-        canvas.querySelectorAll('[data-clinic-menu]').forEach(btn => {
-          btn.onclick = () => { state.clinicMenu = btn.dataset.clinicMenu; renderDemo(); };
-        });
-      }
-
-      if (state.demoTab === 'ordering') {
-        winLabel.textContent = 'bagour-food.app';
-        const steps = isAr ? ['تم الاستلام', 'في المطبخ', 'مع المندوب', 'تم التوصيل'] : ['Received', 'In kitchen', 'With driver', 'Delivered'];
-        const restaurants = [
-          { name: isAr ? 'مطعم الفرن' : 'Al-Forn Kitchen', time: isAr ? '٢٥ د' : '25 min', grad: 'linear-gradient(135deg,#c99c52,#e4c488)' },
-          { name: isAr ? 'بيت المشويات' : 'Grill House', time: isAr ? '٣٠ د' : '30 min', grad: 'linear-gradient(135deg,#6f8e83,#a7bdb4)' }
-        ];
-        canvas.innerHTML = `
-          <div class="max-w-[390px] mx-auto space-y-3.5">
-            <div class="grid grid-cols-2 p-1 rounded-xl bg-white border" style="border-color: var(--mockup-border);">
-              <button type="button" data-ord-mode="delivery" class="py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer"
-                style="${state.orderingMode === 'delivery' ? 'background:#102728; color:#f3f2ed;' : 'color:#4a605e;'}">${isAr ? 'توصيل' : 'Delivery'}</button>
-              <button type="button" data-ord-mode="pickup" class="py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer"
-                style="${state.orderingMode === 'pickup' ? 'background:#102728; color:#f3f2ed;' : 'color:#4a605e;'}">${isAr ? 'استلام من الفرع' : 'Branch pickup'}</button>
-            </div>
-
-            ${state.orderingMode === 'pickup' ? `
-              <div class="bg-white rounded-xl p-2.5 border flex items-center justify-between text-[12px]" style="border-color: var(--mockup-border);">
-                <span style="color: var(--mockup-muted);">${isAr ? 'فرع الاستلام:' : 'Pickup branch:'}</span>
-                <button type="button" id="branch-switch" class="font-semibold underline cursor-pointer" style="color:#8c6321;">
-                  ${state.orderingBranch === 0 ? (isAr ? 'الفرع الرئيسي — شارع الجيش' : 'Main St. Branch') : (isAr ? 'فرع المحطة' : 'Station Branch')}
-                </button>
-              </div>
-            ` : ''}
-
-            <div class="grid grid-cols-2 gap-2.5">
-              ${restaurants.map(r => `
-                <div class="rounded-xl p-3 text-white shadow-sm flex flex-col justify-between h-24" style="background:${r.grad};">
-                  <span class="self-end text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:rgba(0,0,0,0.22);">${r.time}</span>
-                  <p class="font-bold text-[13.5px]">${r.name}</p>
-                </div>
-              `).join('')}
-            </div>
-
-            <div class="bg-white rounded-xl p-3.5 border space-y-2.5" style="border-color: var(--mockup-border);">
-              <div class="flex items-center justify-between">
-                <p class="text-[12.5px] font-semibold">${steps[state.orderingStep - 1]}</p>
-                <button type="button" id="advance-order" class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer"
-                  style="background:#f5ecdc; color:#8c6321;">${isAr ? 'تحديث الحالة' : 'Next step'}</button>
-              </div>
-              <div class="grid grid-cols-4 gap-1.5">
-                ${[1,2,3,4].map(i => `
-                  <div class="h-2 rounded-full transition-colors" style="background:${i <= state.orderingStep ? '#c99c52' : '#e5dfd2'};"></div>
-                `).join('')}
-              </div>
-              <p class="text-[11px]" style="color: var(--mockup-muted);">
-                ${isAr ? 'محمي ضد تكرار الطلبات عند انقطاع الإنترنت.' : 'Protected against duplicate orders when the network drops.'}
-              </p>
-            </div>
-          </div>
-        `;
-        canvas.querySelectorAll('[data-ord-mode]').forEach(btn => {
-          btn.onclick = () => { state.orderingMode = btn.dataset.ordMode; renderDemo(); };
-        });
-        const br = document.getElementById('branch-switch');
-        if (br) br.onclick = () => { state.orderingBranch = state.orderingBranch === 0 ? 1 : 0; renderDemo(); };
-        document.getElementById('advance-order').onclick = () => {
-          state.orderingStep = state.orderingStep >= 4 ? 1 : state.orderingStep + 1;
-          renderDemo();
-        };
-      }
-
-      if (state.demoTab === 'gym') {
-        winLabel.textContent = 'gym-frontdesk.app';
-        const members = [
-          { id: 'm1', name: isAr ? 'يوسف عادل' : 'Youssef Adel', exp: isAr ? 'ينتهي خلال 3 أيام' : 'Expires in 3 days', warn: true },
-          { id: 'm2', name: isAr ? 'عمر خالد' : 'Omar Khaled', exp: isAr ? 'نشط · باقة 3 شهور' : 'Active · 3-month plan', warn: false },
-          { id: 'm3', name: isAr ? 'مصطفى سعيد' : 'Mostafa Saeed', exp: isAr ? 'منتهي أمس' : 'Expired yesterday', warn: true }
-        ];
-        canvas.innerHTML = `
-          <div class="max-w-[420px] mx-auto space-y-2.5">
-            <div class="grid grid-cols-2 gap-2.5">
-              <div class="bg-white rounded-xl p-3 border" style="border-color: var(--mockup-border);">
-                <p class="text-[11px]" style="color: var(--mockup-muted);">${isAr ? 'حضور اليوم' : 'Checked in today'}</p>
-                <p class="text-[19px] font-bold tabular-nums">${42 + Object.values(state.gymCheckedIn).filter(Boolean).length}</p>
-              </div>
-              <div class="bg-white rounded-xl p-3 border" style="border-color: var(--mockup-border);">
-                <p class="text-[11px]" style="color: var(--mockup-muted);">${isAr ? 'قريبة من الانتهاء' : 'Expiring soon'}</p>
-                <p class="text-[19px] font-bold tabular-nums" style="color:#a16818;">11</p>
-              </div>
-            </div>
-            ${members.map(m => `
-              <div class="bg-white rounded-xl px-3.5 py-2.5 border flex items-center justify-between gap-2" style="border-color: var(--mockup-border);">
-                <div>
-                  <p class="text-[12.5px] font-semibold">${m.name}</p>
-                  <p class="text-[11px]" style="color:${m.warn ? '#a16818' : '#1f7a4d'};">${m.exp}</p>
-                </div>
-                <button type="button" data-checkin="${m.id}" class="text-[11.5px] font-semibold px-3 py-1 rounded-lg cursor-pointer transition-colors"
-                  style="${state.gymCheckedIn[m.id] ? 'background:#e5f4ec; color:#1f7a4d;' : 'background:#102728; color:#f3f2ed;'}">
-                  ${state.gymCheckedIn[m.id] ? (isAr ? '✓ تم الحضور' : '✓ Checked in') : (isAr ? 'تسجيل حضور' : 'Check in')}
-                </button>
-              </div>
-            `).join('')}
-            <div class="rounded-xl p-2.5 text-[11.5px] flex items-center justify-between" style="background:#e5f4ec; color:#1b6641;">
-              <span>${isAr ? 'رسائل واتساب لتجديد الاشتراك جاهزة بضغطة واحدة.' : 'Prepared WhatsApp renewal reminders ready in 1 tap.'}</span>
-            </div>
-          </div>
-        `;
-        canvas.querySelectorAll('[data-checkin]').forEach(btn => {
-          btn.onclick = () => {
-            const id = btn.dataset.checkin;
-            state.gymCheckedIn[id] = !state.gymCheckedIn[id];
-            renderDemo();
-          };
-        });
-      }
-    }
-
-    /* Work Filters & Projects */
-    function renderWorkFilters() {
-      const t = COPY[state.lang];
-      document.getElementById('work-filters').innerHTML = t.filters.map(f => `
-        <button type="button" data-filter="${f.id}" data-active="${state.workFilter === f.id}"
-          class="filter-chip px-3.5 py-1.5 rounded-full text-[12.5px] border cursor-pointer transition-colors"
-          style="border-color: var(--border-strong); color: var(--text-secondary); background: var(--bg-elevated);">
-          ${f.id === 'all' ? `${f.label} (${PROJECTS.length})` : f.label}
-        </button>
-      `).join('');
-
-      document.querySelectorAll('[data-filter]').forEach(btn => {
-        btn.onclick = () => { state.workFilter = btn.dataset.filter; renderWorkFilters(); renderProjects(); };
-      });
-    }
-
-    function renderProjects() {
-      const t = COPY[state.lang];
-      const lang = state.lang;
-      const banner = document.getElementById('active-tech-banner');
-      if (state.activeTech) {
-        banner.classList.remove('hidden');
-        banner.classList.add('inline-flex');
-        document.getElementById('active-tech-text').textContent =
-          lang === 'ar' ? `تمييز مشاريع: ${state.activeTech}` : `Highlighting: ${state.activeTech}`;
-      } else {
-        banner.classList.add('hidden');
-        banner.classList.remove('inline-flex');
-      }
-
-      const filtered = PROJECTS.filter(p => {
-        if (state.workFilter === 'all') return true;
-        if (state.workFilter === 'shipped' || state.workFilter === 'prototype') return p.type === state.workFilter;
-        return p.categoryKey === state.workFilter;
-      });
-
-      document.getElementById('projects-container').innerHTML = filtered.map(p => {
-        const matchesTech = state.activeTech && p.stack.some(s => s.toLowerCase().includes(state.activeTech.toLowerCase()));
-        return `
-          <article class="project-card surface-card rounded-2xl p-5 sm:p-7 grid lg:grid-cols-12 gap-6 lg:gap-8 items-start min-w-0"
-                   data-highlight="${matchesTech ? 'true' : 'false'}">
-            <!-- Left Meta Column -->
-            <div class="lg:col-span-4 space-y-4 min-w-0">
-              <div class="space-y-1.5">
-                <p class="text-[12px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">${p.category[lang]}</p>
-                <h3 class="text-[21px] sm:text-[24px] font-bold tracking-tight" style="color: var(--text);">${p.title[lang]}</h3>
-              </div>
-
-              <div class="inline-flex items-center gap-2 text-[12px] sm:text-[12.5px] px-3 py-1.5 rounded-full border max-w-full"
-                   style="border-color: ${p.isLiveDot ? 'var(--gold-border)' : 'var(--border-strong)'}; color: ${p.isLiveDot ? 'var(--gold)' : 'var(--text-muted)'}; background: ${p.isLiveDot ? 'var(--gold-soft)' : 'var(--bg-elevated)'};">
-                <span class="w-2 h-2 rounded-full shrink-0" style="background: ${p.isLiveDot ? 'var(--gold)' : 'transparent'}; border: 1.5px solid ${p.isLiveDot ? 'var(--gold)' : 'var(--text-muted)'};"></span>
-                <span class="min-w-0">${p.status[lang]}</span>
-              </div>
-
-              <div class="grid grid-cols-3 gap-3 pt-2 border-t min-w-0" style="border-color: var(--border);">
-                ${p.metrics.map(m => `
-                  <div class="min-w-0">
-                    <p class="text-[18px] sm:text-[20px] font-bold tabular-nums" style="color: var(--text);">${m.num}</p>
-                    <p class="text-[11.5px] leading-snug" style="color: var(--text-muted);">${m.label[lang]}</p>
-                  </div>
-                `).join('')}
-              </div>
-
-              <button type="button" data-open-project="${p.id}"
-                class="outline-gold-btn px-4 py-2 rounded-lg text-[13px] font-semibold cursor-pointer inline-flex items-center gap-2 max-w-full">
-                <span>${t.view_details}</span>
-                <svg class="w-3.5 h-3.5 rtl:rotate-180 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-              </button>
-              ${p.liveUrl ? `
-              <a href="${p.liveUrl}" target="_blank" rel="noopener"
-                class="gold-btn px-4 py-2 rounded-lg text-[13px] font-semibold inline-flex items-center gap-2 max-w-full">
-                <span>${t.live_demo}</span>
-                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
-              </a>` : ''}
-            </div>
-
-            <!-- Right Detail Column -->
-            <div class="lg:col-span-8 space-y-5 min-w-0">
-              ${renderShotStrip(p, lang)}
-              <p class="text-[15px] leading-relaxed" style="color: var(--text-secondary);">${p.description[lang]}</p>
-
-              <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[13.5px]" style="color: var(--text-secondary);">
-                ${p.features[lang].map(f => `
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--gold);"></span>
-                    <span>${f}</span>
-                  </li>
-                `).join('')}
-              </ul>
-
-              <div class="flex flex-wrap gap-1.5 pt-2">
-                ${p.stack.map(s => {
-                  const isActive = state.activeTech && s.toLowerCase().includes(state.activeTech.toLowerCase());
-                  return `<span class="tech-badge px-2.5 py-1 rounded-md text-[12px]" data-active="${isActive ? 'true' : 'false'}">${s}</span>`;
-                }).join('')}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      document.querySelectorAll('[data-open-project]').forEach(btn => {
-        btn.onclick = () => openProjectModal(btn.dataset.openProject);
-      });
-      wireShotButtons(document.getElementById('projects-container'));
-    }
-
-    /* Before / After Panel */
-    function renderBeforeAfter() {
-      const t = COPY[state.lang];
-      document.getElementById('ba-before').dataset.active = String(state.baMode === 'before');
-      document.getElementById('ba-after').dataset.active = String(state.baMode === 'after');
-      const items = state.baMode === 'before' ? t.ba_before : t.ba_after;
-      const accent = state.baMode === 'before' ? 'var(--warn)' : 'var(--ok)';
-      const bgSoft = state.baMode === 'before' ? 'var(--warn-soft)' : 'var(--ok-soft)';
-
-      document.getElementById('ba-panel').innerHTML = items.map((item, idx) => `
-        <div class="space-y-2">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[12px] font-bold"
-                style="background:${bgSoft}; color:${accent};">0${idx + 1}</span>
-          <h3 class="text-[15.5px] font-semibold" style="color: var(--text);">${item.title}</h3>
-          <p class="text-[13.5px] leading-relaxed" style="color: var(--text-secondary);">${item.desc}</p>
-        </div>
-      `).join('');
-    }
-
-    /* 5-Step Interactive Process */
-    function renderProcessSteps() {
-      const t = COPY[state.lang];
-      document.getElementById('process-steps').innerHTML = t.steps.map((s, idx) => `
-        <button type="button" data-step="${idx}" data-active="${state.activeStep === idx}"
-          class="step-card surface-card rounded-xl p-4 text-start space-y-2.5 cursor-pointer flex flex-col justify-between min-h-[140px]">
-          <span class="step-num inline-flex items-center justify-center w-7 h-7 rounded-md text-[12px] font-bold tabular-nums"
-                style="background: var(--gold-soft); color: var(--gold);">0${idx + 1}</span>
-          <div class="space-y-1">
-            <p class="font-bold text-[14.5px] leading-snug">${s.title}</p>
-            <p class="step-sub text-[12.5px] leading-relaxed" style="color: var(--text-muted);">${s.short}</p>
-          </div>
-        </button>
-      `).join('');
-
-      const active = t.steps[state.activeStep];
-      setText(document.getElementById('step-detail-title'), `0${state.activeStep + 1} — ${active.title}`);
-      setText(document.getElementById('step-detail-body'), active.detail);
-      setText(document.getElementById('step-detail-deliverable'), active.deliverable);
-
-      document.querySelectorAll('[data-step]').forEach(btn => {
-        btn.onclick = () => { state.activeStep = Number(btn.dataset.step); renderProcessSteps(); };
-      });
-    }
-
-    /* Skills Matrix */
-    function renderSkills() {
-      const t = COPY[state.lang];
-      document.getElementById('skills-grid').innerHTML = t.skills.map(g => `
-        <div class="surface-card rounded-2xl p-5 space-y-3.5">
-          <h3 class="text-[14px] font-bold" style="color: var(--gold);">${g.group}</h3>
-          <div class="flex flex-wrap gap-1.5">
-            ${g.items.map(item => `
-              <button type="button" data-skill="${item}" data-active="${state.activeTech === item}"
-                class="tech-badge px-2.5 py-1 rounded-md text-[12.5px] cursor-pointer">
-                ${item}
-              </button>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-
-      document.querySelectorAll('[data-skill]').forEach(btn => {
-        btn.onclick = () => {
-          const skill = btn.dataset.skill;
-          state.activeTech = state.activeTech === skill ? null : skill;
-          state.workFilter = 'all';
-          renderSkills();
-          renderWorkFilters();
-          renderProjects();
-          if (state.activeTech) {
-            document.getElementById('work').scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        };
-      });
-    }
-
-    /* Screenshot strip + lightbox */
-    const lightboxState = { shots: [], index: 0 };
-
-    function renderShotStrip(p, lang) {
-      if (!Array.isArray(p.screenshots) || p.screenshots.length === 0) return '';
-      const t = COPY[lang];
-      const [first, ...rest] = p.screenshots;
-      return `
-        <div class="space-y-2 min-w-0">
-          <button type="button" data-shot-project="${p.id}" data-shot-index="0"
-            class="shot-btn block w-full rounded-xl overflow-hidden border cursor-zoom-in"
-            style="border-color: var(--border-strong); background: var(--bg-elevated);">
-            <img src="${first.src}" alt="${first.caption[lang]}" loading="lazy" width="1280" height="800" class="w-full h-auto block" />
-          </button>
-          <div class="grid grid-cols-4 gap-2">
-            ${rest.map((s, i) => `
-              <button type="button" data-shot-project="${p.id}" data-shot-index="${i + 1}" title="${s.caption[lang]}"
-                class="shot-btn block rounded-lg overflow-hidden border cursor-zoom-in"
-                style="border-color: var(--border); background: var(--bg-elevated);">
-                <img src="${s.src}" alt="${s.caption[lang]}" loading="lazy" width="1280" height="800" class="w-full h-auto block" />
-              </button>
-            `).join('')}
-          </div>
-          <p class="text-[12px]" style="color: var(--text-muted);">${t.shot_hint}</p>
-        </div>
-      `;
-    }
-
-    function wireShotButtons(root) {
-      if (!root) return;
-      root.querySelectorAll('[data-shot-project]').forEach(btn => {
-        btn.onclick = () => {
-          const p = PROJECTS.find(x => x.id === btn.dataset.shotProject);
-          if (p) openLightbox(p.screenshots, Number(btn.dataset.shotIndex));
-        };
-      });
-    }
-
-    function showLightboxShot() {
-      const s = lightboxState.shots[lightboxState.index];
-      if (!s) return;
-      const img = document.getElementById('lightbox-img');
-      img.src = s.src;
-      img.alt = s.caption[state.lang];
-      setText(document.getElementById('lightbox-caption'),
-        `${s.caption[state.lang]} · ${lightboxState.index + 1} / ${lightboxState.shots.length}`);
-    }
-
-    function openLightbox(shots, index) {
-      lightboxState.shots = shots;
-      lightboxState.index = index;
-      showLightboxShot();
-      const lb = document.getElementById('lightbox');
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
-
-    function closeLightbox() {
-      const lb = document.getElementById('lightbox');
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
-    }
-
-    function stepLightbox(delta) {
-      const n = lightboxState.shots.length;
-      if (!n) return;
-      lightboxState.index = (lightboxState.index + delta + n) % n;
-      showLightboxShot();
-    }
-
-    /* Project Case Study Modal */
-    function openProjectModal(id) {
-      const p = PROJECTS.find(x => x.id === id);
-      if (!p) return;
-      const t = COPY[state.lang];
-      const lang = state.lang;
-
-      setText(document.getElementById('modal-category'), p.category[lang]);
-      setText(document.getElementById('modal-title'), p.title[lang]);
-
-      document.getElementById('modal-body').innerHTML = `
-        ${renderShotStrip(p, lang)}
-        <p class="text-[15px] leading-relaxed" style="color: var(--text-secondary);">${p.description[lang]}</p>
-
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div class="rounded-xl p-4 border space-y-1.5" style="border-color: var(--border); background: var(--bg-elevated);">
-            <p class="text-[12px] font-semibold uppercase tracking-wider" style="color: var(--warn);">${t.problem_label}</p>
-            <p class="text-[13.5px] leading-relaxed" style="color: var(--text-secondary);">${p.problem[lang]}</p>
-          </div>
-          <div class="rounded-xl p-4 border space-y-1.5" style="border-color: var(--gold-border); background: var(--gold-soft);">
-            <p class="text-[12px] font-semibold uppercase tracking-wider" style="color: var(--gold);">${t.solution_label}</p>
-            <p class="text-[13.5px] leading-relaxed" style="color: var(--text);">${p.solution[lang]}</p>
-          </div>
-        </div>
-
-        <div class="space-y-2.5">
-          <p class="text-[12.5px] font-semibold uppercase tracking-wider" style="color: var(--gold);">${t.roles_label}</p>
-          <div class="flex flex-wrap gap-2">
-            ${p.roles[lang].map(r => `<span class="px-3 py-1 rounded-full text-[12.5px] border" style="border-color: var(--border-strong); color: var(--text); background: var(--bg-elevated);">${r}</span>`).join('')}
-          </div>
-        </div>
-
-        <div class="space-y-2.5">
-          <p class="text-[12.5px] font-semibold uppercase tracking-wider" style="color: var(--gold);">${t.highlights_label}</p>
-          <ul class="grid sm:grid-cols-2 gap-2 text-[13.5px]" style="color: var(--text-secondary);">
-            ${p.features[lang].map(f => `<li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--gold);"></span><span>${f}</span></li>`).join('')}
-          </ul>
-        </div>
-
-        <div class="space-y-2.5 pt-2 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="border-color: var(--border);">
-          <div class="flex flex-wrap gap-1.5">
-            ${p.stack.map(s => `<span class="tech-badge px-2.5 py-1 rounded-md text-[12px]">${s}</span>`).join('')}
-          </div>
-          <div class="flex flex-wrap gap-2 shrink-0">
-            ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener" class="outline-gold-btn px-5 py-2.5 rounded-lg text-[13.5px] font-semibold text-center">${t.live_demo}</a>` : ''}
-            <a href="#contact" id="modal-cta-link" class="gold-btn px-5 py-2.5 rounded-lg text-[13.5px] font-semibold text-center">
-              ${t.modal_cta}
-            </a>
-          </div>
-        </div>
-      `;
-
-      const modal = document.getElementById('project-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('modal-cta-link').onclick = () => closeProjectModal();
-      wireShotButtons(document.getElementById('modal-body'));
-    }
-
-    function closeProjectModal() {
-      const modal = document.getElementById('project-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    /* Quick Upwork Brief Builder */
-    function renderBriefBuilder() {
-      const t = COPY[state.lang];
-      const typeSel = document.getElementById('brief-type');
-      const langSel = document.getElementById('brief-lang');
-
-      typeSel.innerHTML = t.brief_types.map(v => `<option value="${v}">${v}</option>`).join('');
-      langSel.innerHTML = t.brief_langs.map(v => `<option value="${v}">${v}</option>`).join('');
-
-      updateBriefPreview();
-      typeSel.onchange = updateBriefPreview;
-      langSel.onchange = updateBriefPreview;
-    }
-
-    function updateBriefPreview() {
-      const typeVal = document.getElementById('brief-type').value;
-      const langVal = document.getElementById('brief-lang').value;
-      const msg = state.lang === 'ar'
-        ? `مرحبًا نادر، أحتاج بناء ${typeVal} بواجهة (${langVal}). هل يمكنك مشاركة عرض قريب والخطوات المقترحة؟`
-        : `Hi Nader, I need a ${typeVal} (${langVal}). Could we schedule a quick walkthrough of your similar work and discuss timeline?`;
-      document.getElementById('brief-preview').textContent = msg;
-    }
-
-    /* =====================================================================
-       EVENT LISTENERS
-    ===================================================================== */
-    document.getElementById('lang-toggle').onclick = () => {
-      state.lang = state.lang === 'en' ? 'ar' : 'en';
-      applyLanguage();
-    };
-
-    document.getElementById('theme-toggle').onclick = () => {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', state.theme);
-      document.getElementById('theme-icon-sun').classList.toggle('hidden', state.theme === 'dark');
-      document.getElementById('theme-icon-moon').classList.toggle('hidden', state.theme === 'light');
-    };
-
-    document.getElementById('mobile-menu-btn').onclick = () => {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    };
-    document.querySelectorAll('.mobile-link').forEach(a => {
-      a.onclick = () => document.getElementById('mobile-menu').classList.add('hidden');
-    });
-
-    document.querySelectorAll('[data-demo]').forEach(btn => {
-      btn.onclick = () => { state.demoTab = btn.dataset.demo; renderDemo(); };
-    });
-
-    document.getElementById('ba-before').onclick = () => { state.baMode = 'before'; renderBeforeAfter(); };
-    document.getElementById('ba-after').onclick = () => { state.baMode = 'after'; renderBeforeAfter(); };
-
-    document.getElementById('clear-tech-filter').onclick = () => {
-      state.activeTech = null;
-      renderSkills();
-      renderProjects();
-    };
-
-    document.getElementById('modal-close').onclick = closeProjectModal;
-    document.getElementById('project-modal').onclick = (e) => {
-      if (e.target.id === 'project-modal') closeProjectModal();
-    };
-    document.getElementById('lightbox').onclick = (e) => {
-      if (e.target.id === 'lightbox' || e.target.tagName === 'FIGURE') closeLightbox();
-    };
-    document.getElementById('lightbox-prev').onclick = (e) => { e.stopPropagation(); stepLightbox(-1); };
-    document.getElementById('lightbox-next').onclick = (e) => { e.stopPropagation(); stepLightbox(1); };
-
-    document.addEventListener('keydown', (e) => {
-      const lbOpen = !document.getElementById('lightbox').classList.contains('hidden');
-      if (lbOpen) {
-        if (e.key === 'Escape') { closeLightbox(); return; }
-        if (e.key === 'ArrowRight') { stepLightbox(state.lang === 'ar' ? -1 : 1); return; }
-        if (e.key === 'ArrowLeft') { stepLightbox(state.lang === 'ar' ? 1 : -1); return; }
-      }
-      if (e.key === 'Escape') closeProjectModal();
-    });
-
-    document.getElementById('copy-brief-btn').onclick = async () => {
-      const text = document.getElementById('brief-preview').textContent;
-      const toast = document.getElementById('copy-toast');
-      try {
-        await navigator.clipboard.writeText(text);
-        toast.textContent = COPY[state.lang].copied_msg;
-      } catch {
-        toast.textContent = text;
-      }
-      setTimeout(() => { toast.textContent = ''; }, 3200);
-    };
-
-    // Initial render (uses inline fallback if opened via file://)
-    applyLanguage();
-
-    // Load live project catalog from projects.json when served over HTTP/HTTPS
-    async function loadProjectsCatalog() {
-      try {
-        const res = await fetch('./projects.json', { cache: 'no-cache' });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          PROJECTS = data;
-          renderWorkFilters();
-          renderProjects();
-        }
-      } catch (_) {
-        // Silently keep inline fallback when offline or opened directly from disk
-      }
-    }
-    loadProjectsCatalog();
-  </script>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Nader Soliman</span>
+  <span data-i18n="footer_note">Founder of Workflow Systems · Arabic RTL / English</span>
+</div></footer>
+
+<script>
+"use strict";
+const I18N = {
+en:{},
+ar:{
+  nav_work:"الشغل",nav_preview:"معاينة",nav_approach:"طريقتي",nav_faq:"أسئلة",nav_contact:"تواصل",
+  founder_badge:"مؤسس Workflow Systems",founder_sub:"· مطوّر أنظمة أعمال متكامل",
+  hero_lead:"ببني <b>الأنظمة اللي الشركات الصغيرة بتشتغل بيها</b> — بحوّل الملفات الورقية وشاتات الواتساب وشيتات الإكسل لنظام واحد واضح: أنظمة إدارة ولوحات متابعة للمالك وتطبيقات طلبات، بالعربي RTL أو بالإنجليزي.",
+  cta_work:"شوف الأنظمة",cta_workflow:"Workflow Systems ↗",cta_upwork:"وظّفني على Upwork",
+  stat_systems:"أنظمة أعمال مبنية",stat_daftar_tests:"اختبار آلي في دفتر",stat_clinic_tests:"اختبار آلي في نظام العيادة",stat_rtl:"عربي أولًا، وجاهز للإنجليزي",
+  work_kicker:"شغل مختار",work_title:"أنظمة حقيقية مبنية لشغل حقيقي",
+  work_sub:"كل نظام تحت ده كود حقيقي كتبته وسلّمته. الديموهات الحية بتفتح ببيانات تجريبية — جرّبها. والأنظمة اللي شغالة عند عميل بشكل خاص، أقدر أفرجك عليها في مكالمة.",
+  badge_demo:"ديمو حي",badge_demo2:"ديمو حي",badge_platform:"منصة توصيل",badge_client:"عميل حقيقي",
+  cat_education:"سناتر الدروس",cat_gym:"الجيمات",cat_food:"مطاعم وتوصيل",cat_health:"الرعاية الصحية",
+  daftar_desc:"نظام عربي متكامل لإدارة سناتر الدروس: طلاب ومجموعات ومدرسين وحضور واشتراكات شهرية ومدفوعات ومرتبات مدرسين وتقارير — شاشة واحدة بدل الدفتر وشيت الإكسل، ومعاه إيصال واتساب لولي الأمر.",
+  addad_desc:"نظام عربي لاستقبال الجيم: تسجيل حضور الأعضاء، ومعرفة الاشتراكات اللي قربت تخلص، وتحصيل اليوم، وتذكيرات تجديد — مصمم أولًا لموبايل أو تابلت الاستقبال.",
+  bagour_desc:"منصة طلب طعام متعددة المطاعم: تطبيق للعميل ولوحات منفصلة للمطاعم والمندوبين وإدارة المنصة — أربع تطبيقات متصلة بقاعدة بيانات حية واحدة، مع حماية ضد تكرار الطلبات عند ضعف الشبكة.",
+  clinic_title:"نظام إدارة عيادة علاج طبيعي",
+  clinic_desc:"نظام إدارة متكامل مبني لعيادة علاج طبيعي خاصة حقيقية: ملفات مرضى وحجز جلسات وباقات اشتراك ومدفوعات ومستحقات أطباء في نظام عربي واحد للمالك والاستقبال والأطباء — أوفلاين على شبكة العيادة، أو مستضاف أونلاين.",
+  m_tests:"اختبار آلي",m_tests2:"اختبار آلي",m_modules:"وحدة في النظام",m_designs:"تصميمات قابلة للتبديل",
+  m_checkin:"تسجيل حضور فوري",m_reminders:"تذكيرات واتساب جاهزة",m_apps:"تطبيقات متصلة",
+  m_order_ways:"طريقتين للطلب: توصيل أو استلام",m_screens:"شاشة",m_roles:"صلاحيات",
+  shot_dashboard:"لوحة المدير",shot_students:"قائمة الطلاب",shot_timetable:"الجدول الأسبوعي",shot_overdue:"المتأخرات حسب المدة",shot_payroll:"مرتبات المدرسين",
+  try_demo:"جرّب الديمو الحي ↗",try_demo2:"جرّب الديمو الحي ↗",ask_walkthrough:"اطلب عرضًا مباشرًا",ask_walkthrough2:"اطلب عرضًا مباشرًا",
+  quote_text:"«قبل النظام كانت الحجوزات والجلسات والفلوس مكتوبة في كشكول والحسابات متلخبطة. دلوقتي كل اسم بيظهر في المواعيد، وعارف مين بيدفع شهري ومين بالجلسة، والإلغاءات بتتعرف قبلها. التعديلات بتتعمل فورًا من غير ما تضيع أي بيانات — وأنصح أي زميل ياخده من غير قلق.»",
+  quote_who:"دكتور علاج طبيعي — عميل حقيقي",
+  preview_kicker:"معاينة تفاعلية",preview_title:"أنواع الشاشات اللي ببنيها",
+  preview_sub:"بيانات تجريبية وبنية حقيقية. بدّل بين الأنظمة وشوف كل واحد بيجاوب على أسئلة المالك اليومية إزاي.",
+  tab_clinic:"العيادة",tab_daftar:"دفتر",tab_addad:"عدّاد",
+  approach_kicker:"طريقتي",approach_title:"إزاي ببني النظام",
+  approach_sub:"الشركات الصغيرة بتخسر فلوس في الفجوات بين الورق والواتساب والإكسل. ببدأ من طريقة شغل المالك الفعلية وبحوّلها لنظام واحد الفريق كله بيستخدمه.",
+  step1_t:"نفهم شغلك",step1_p:"مكالمة، وأشوف الورق والإكسل اللي بتشتغل بيه. أهم سؤال: إيه الحاجة اللي بتاخد منك وقت كل يوم؟",
+  step2_t:"نتفق على الشكل",step2_p:"شاشات توافق عليها الأول، ونطاق مكتوب وسعر ثابت — قبل أي سطر كود.",
+  step3_t:"نبني على مراحل",step3_p:"كل مرحلة بتوصلك على لينك تجربه من موبايلك، ورأيك بييجي قبل اللي بعدها.",
+  step4_t:"تسليم ودعم",step4_p:"النظام على حسابك، وتدريب للفريق، ومتابعة بعد التسليم لحد ما الشغل يستقر.",
+  faq_title:"أسئلة أصحاب الشغل بيسألوهالي",
+  faq1_q:"أونلاين ولا أوفلاين — أنا محتاج إيه؟",
+  faq1_a:"الأوفلاين بيخلي كل حاجة جوه مكانك وبيفضل شغال لوحده؛ والأونلاين بيخليك تتابع الشغل من أي مكان وهو الاختيار اللي بنصح بيه أغلب الشركات. نظام العيادة اللي فوق شغال أوفلاين لأن ده كان طلب الدكتور نفسه — وهو بينصح زمايله ياخدوه أونلاين.",
+  faq2_q:"أقدر أجرّب النظام قبل ما أقرر؟",
+  faq2_a:"أيوه. دفتر وعدّاد ليهم ديموهات حية ببيانات تجريبية مربوطة فوق — افتح وجرّب بنفسك. ولباجور ونظام العيادة، اطلب مني عرضًا مباشرًا.",
+  faq3_q:"لو شغلي مش ماشي مع نظام جاهز؟",
+  faq3_a:"ساعتها بنبنيه مخصص: ويب أو موبايل أو الاتنين، على مقاس طريقة شغل فريقك. الشاشات بتترسم وتتوافق عليها قبل البناء، وبنطاق مكتوب.",
+  faq4_q:"مين مالك النظام والبيانات؟",
+  faq4_a:"انت. النظام بيتسلّم على حسابك، وبياناتك بتفضل بتاعتك، والتعديلات بتتعمل من غير ما تعطل أو تمسح اللي متسجل أصلًا.",
+  faq5_q:"بتشتغل بالعربي؟",
+  faq5_a:"عربي أولًا، من اليمين لليسار، وبالإنجليزي لما تحتاجه. كل الأنظمة اللي فوق اتبنت لفرق بتتكلم عربي الأول.",
+  contact_title:"عندك نظام أعمال في بالك؟",
+  contact_sub:"قولّي فريقك لسه شغال بالورق في إيه. كلّمني عن طريق Workflow Systems للأنظمة الجاهزة، أو على Upwork لمشاريع الفريلانس، أو شوف الكود على GitHub.",
+  footer_note:"مؤسس Workflow Systems · عربي RTL / إنجليزي"
+}};
+const SCREENS = {
+  clinic:{en:{t:"Clinic — today's appointments",h:"Every name in its slot; monthly vs per-session at a glance.",rows:[["09:00 — Session 4 of 12","Monthly"],["10:30 — First visit","Per session"],["12:00 — Cancelled, known in advance","Rebooked"],["Collected today","Clear, no notebook"]]},
+          ar:{t:"العيادة — مواعيد النهاردة",h:"كل اسم في معاده؛ الشهري والجلسة باينين من نظرة واحدة.",rows:[["09:00 — جلسة 4 من 12","شهري"],["10:30 — أول زيارة","بالجلسة"],["12:00 — إلغاء معروف قبلها","اتحجز بداله"],["محصّل النهاردة","واضح، من غير كشكول"]]}},
+  daftar:{en:{t:"Daftar — centre today",h:"Groups, attendance and who still owes, on one screen.",rows:[["Groups running today","Attendance open"],["Collected today","Receipts on WhatsApp"],["Overdue fees","By age, one tap to remind"],["Teacher pay","Percentage or per session"]]},
+          ar:{t:"دفتر — السنتر النهاردة",h:"المجموعات والحضور ومين عليه فلوس، في شاشة واحدة.",rows:[["مجموعات شغالة النهاردة","الحضور مفتوح"],["محصّل النهاردة","إيصالات على واتساب"],["متأخرات","حسب المدة، وتذكير بضغطة"],["مرتبات المدرسين","بالنسبة أو بالحصة"]]}},
+  addad:{en:{t:"Addad — gym reception",h:"Check-in in one tap; renewals never slip quietly.",rows:[["Member check-in","1 tap"],["Subscriptions expiring this week","WhatsApp reminder ready"],["Collected today","Cash + expected"],["Packages & single sessions","Both supported"]]},
+         ar:{t:"عدّاد — استقبال الجيم",h:"حضور بضغطة واحدة؛ والتجديدات ما بتعديش في صمت.",rows:[["تسجيل حضور عضو","ضغطة واحدة"],["اشتراكات بتخلص الأسبوع ده","تذكير واتساب جاهز"],["محصّل النهاردة","كاش ومتوقع"],["باقات وحصص فردية","الاتنين مدعومين"]]}}
+};
+const TICKER = ["دفتر Daftar","عدّاد Addad","باجور Bagour","Clinic systems","Arabic RTL","Owner dashboards","WhatsApp receipts","Offline-first","React Native","SQL Server","Django","Cloudflare"];
+let lang = "en", screen = "clinic";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+function buildTicker(){
+  const items = TICKER.map(t=>`<span><b>◆</b> ${t}</span>`).join("");
+  $("#ticker").innerHTML = items + items;
+}
+function renderScreen(){
+  const s = SCREENS[screen][lang];
+  $("#screenTitle").textContent = s.t;
+  $("#screenHint").textContent = s.h;
+  $("#screenRows").innerHTML = s.rows.map(r=>`<div class="row"><span>${r[0]}</span><span class="v">${r[1]}</span></div>`).join("");
+  $$(".preview .tabs button").forEach(b=>b.classList.toggle("on", b.dataset.screen===screen));
+}
+function setLang(next){
+  lang = next;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  $("#langBtn").textContent = lang==="ar" ? "English" : "العربية";
+  $$("[data-i18n]").forEach(el=>{
+    const key = el.dataset.i18n;
+    if(!el.dataset.en) el.dataset.en = el.textContent;
+    el.textContent = lang==="ar" && I18N.ar[key] ? I18N.ar[key] : el.dataset.en;
+  });
+  $$("[data-i18n-html]").forEach(el=>{
+    const key = el.dataset.i18nHtml;
+    if(!el.dataset.en) el.dataset.en = el.innerHTML;
+    el.innerHTML = lang==="ar" && I18N.ar[key] ? I18N.ar[key] : el.dataset.en;
+  });
+  renderScreen();
+  try{ localStorage.setItem("portfolio-lang", lang); }catch(e){}
+}
+$("#langBtn").addEventListener("click", ()=>setLang(lang==="ar"?"en":"ar"));
+$$(".preview .tabs button").forEach(b=>b.addEventListener("click", ()=>{ screen=b.dataset.screen; renderScreen(); }));
+const menuBtn=$("#menuBtn"), mainNav=$("#mainNav");
+menuBtn.addEventListener("click", ()=>{
+  const open = mainNav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+mainNav.querySelectorAll("a").forEach(a=>a.addEventListener("click", ()=>{
+  mainNav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false");
+}));
+/* carousel */
+(function(){
+  const root=$("#daftarCarousel"), slides=root.querySelector(".slides"),
+        figs=root.querySelectorAll("figure"), dots=root.querySelector(".dots");
+  let i=0;
+  figs.forEach((_,k)=>{ const d=document.createElement("i"); if(k===0)d.className="on"; dots.appendChild(d); });
+  function go(n){
+    i=(n+figs.length)%figs.length;
+    const rtl=document.documentElement.dir==="rtl";
+    slides.style.transform=`translateX(${(rtl?1:-1)*i*100}%)`;
+    dots.querySelectorAll("i").forEach((d,k)=>d.classList.toggle("on",k===i));
+  }
+  root.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("click",()=>go(i+Number(b.dataset.dir))));
+  let x0=null;
+  root.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});
+  root.addEventListener("touchend",e=>{
+    if(x0===null)return;
+    const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>40) go(i+(dx<0?1:-1));
+    x0=null;
+  },{passive:true});
+  window.__carouselGo=go;
+})();
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+$$(".reveal").forEach(el=>io.observe(el));
+buildTicker();
+let saved=null; try{ saved=localStorage.getItem("portfolio-lang"); }catch(e){}
+setLang(saved==="ar" ? "ar" : "en");
+</script>
 </body>
 </html>
